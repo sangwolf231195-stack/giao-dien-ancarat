@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANCARAT — Trang Sức Vàng 24K &amp; Kim Loại Quý Tích Trữ</title>
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+
+<body>
+  <!-- =========================================================
+       THANH TIỆN ÍCH TRÊN CÙNG (MẢNH & GỌN)
+  ========================================================== -->
+  <div class="thanh-tren">
+    <div class="khung-chinh thanh-tren-noi-dung">
+      <div class="thanh-tren-nhom">
+        <a href="#khuVucCuaHang" class="thanh-tren-nut" onclick="return cuonXuongCuaHang(event)">Hệ thống 9 cửa hàng</a>
+        <span>Đường dây nóng: <strong>0902 972 972</strong></span>
+      </div>
+      <div class="thanh-tren-nhom">
+        <a href="#khoiBangGia" class="thanh-tren-nut thanh-tren-gia" onclick="return diToiBangGia(event)">Bảng giá vàng
+          &amp; bạc hôm nay</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ĐẦU TRANG & THANH ĐIỀU HƯỚNG 7 MỤC CẤP 1
+  ========================================================== -->
+  <header class="dau-trang">
+    <div class="khung-chinh">
+      <div class="dau-trang-tren">
+        <!-- Trái: Ô tìm kiếm sạch -->
+        <div class="dau-trang-trai">
+          <form class="o-tim-kiem" id="formTimKiem" role="search">
+            <input type="search" id="oNhapTimKiem" placeholder="Tìm nhẫn, charm, quà vàng, bạc miếng..."
+              aria-label="Tìm kiếm sản phẩm" />
+            <button type="submit" class="nut-tim-kiem" aria-label="Tìm kiếm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Giữa: Biểu trưng chính thức ANCARAT -->
+        <a href="index.html" class="bieu-tuong-thuong-hieu" title="Về Trang Chủ Ancarat">
+          <img src="assets/images/brand/logo-ancarat.png" alt="ANCARAT" />
+        </a>
+
+        <!-- Phải: Tác vụ cơ bản (khóa click ngoài phạm vi) -->
+        <div class="dau-trang-phai">
+          <span class="tac-vu-nho khoa-lien-ket">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            Tài khoản
+          </span>
+          <button type="button" class="tac-vu-nho nut-gio-hang-header" onclick="moGioHang()" aria-label="Mở giỏ hàng">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span>Giỏ hàng</span>
+            <span class="dem-gio-hang" id="demGioHang">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng 7 mục cấp 1 -->
+    <nav class="thanh-menu" aria-label="Điều hướng chính">
+      <div class="khung-chinh">
+        <ul class="danh-sach-menu">
+          <!-- 1. Trang Chủ -->
+          <li class="muc-menu">
+            <a href="index.html" class="lien-ket-menu lien-ket-chinh dang-xem" id="menuTrangChu">Trang Chủ</a>
+          </li>
+
+          <!-- 2. Trang Sức (Đầy đủ Chủng loại, Chất liệu, Khám phá theo danh mục Ancarat) -->
+          <li class="muc-menu">
+            <a href="san-pham.html" class="lien-ket-menu lien-ket-chinh" id="menuTrangSuc"
+              onclick="return dieuHuongDanhMuc(event, {}, 'san-pham.html')">
+              Trang Sức
+              <svg class="mui-ten-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="khung-menu-con">
+              <div class="noi-dung-menu-con">
+                <div class="luoi-menu-anh ba-cot">
+                  <div>
+                    <div class="tieu-de-cot-menu">Chủng Loại</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="san-pham.html" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, {}, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','tat-ca')">Tất cả sản phẩm</a></li>
+                      <li><a href="san-pham.html?loai=Charm" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Charm' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','charm')">Charm</a></li>
+                      <li><a href="san-pham.html?loai=M%E1%BA%B7t%20d%C3%A2y%20chuy%E1%BB%81n" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Mặt dây chuyền' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','mat-day')">Mặt dây chuyền</a></li>
+                      <li><a href="san-pham.html?loai=D%C3%A2y%20chuy%E1%BB%81n" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Dây chuyền' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','day-chuyen')">Dây chuyền</a></li>
+                      <li><a href="san-pham.html?loai=V%C3%B2ng%20tay" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Vòng tay' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','vong-tay')">Vòng tay</a></li>
+                      <li><a href="san-pham.html?loai=L%E1%BA%AFc%20tay" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Lắc tay' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','lac-tay')">Lắc tay</a></li>
+                      <li><a href="san-pham.html?loai=Nh%E1%BA%ABn" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Nhẫn' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','nhan')">Nhẫn</a></li>
+                      <li><a href="san-pham.html?loai=B%C3%B4ng%20tai" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bông tai' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','bong-tai')">Bông tai</a></li>
+                      <li><a href="san-pham.html?loai=V%C3%B2ng%20c%E1%BB%95%20%26%20Ki%E1%BB%81ng%20c%E1%BB%95"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Vòng cổ & Kiềng cổ' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','vong-co')">Vòng cổ &amp; Kiềng cổ</a></li>
+                      <li><a href="san-pham.html?loai=B%E1%BB%93%20%C4%90%E1%BB%81" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bồ Đề' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','bo-de')">Bồ Đề</a></li>
+                      <li><a href="san-pham.html?loai=Trang%20s%E1%BB%A9c%20c%C6%B0%E1%BB%9Bi" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Trang sức cưới' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','cuoi')">Trang sức cưới</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="tieu-de-cot-menu">Chất Liệu</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="san-pham.html?chatLieu=V%C3%A0ng%2024K" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { chatLieu: 'Vàng 24K' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','vang-24k')">Vàng 24K (9999 / 999)</a></li>
+                      <li><a href="san-pham.html?chatLieu=V%C3%A0ng%2018K" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { chatLieu: 'Vàng 18K' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','vang-18k')">Vàng 18K (750)</a></li>
+                      <li><a href="san-pham.html?chatLieu=B%E1%BA%A1c" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { chatLieu: 'Bạc' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','bac')">Bạc 999 &amp; Bạc 925</a></li>
+                      <li><a href="san-pham.html?chatLieu=B%E1%BA%A1ch%20kim" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { chatLieu: 'Bạch kim' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','bach-kim')">Bạch kim</a></li>
+                      <li><a href="san-pham.html?chatLieu=%C4%90%C3%A1%20qu%C3%BD%20%26%20Ng%E1%BB%8Dc%20trai"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { chatLieu: 'Đá quý & Ngọc trai' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','da-quy')">Đá quý &amp; Ngọc trai</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="tieu-de-cot-menu">Khám Phá</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="san-pham.html?tinhTrang=san-hang" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { tinhTrang: 'san-hang' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','san-hang')">Hàng sẵn giao ngay</a></li>
+                      <li><a href="san-pham.html?sapXep=ban-chay" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { sapXep: 'ban-chay' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','ban-chay')">Sản phẩm bán chạy</a></li>
+                      <li><a href="san-pham.html?gia=duoi-5" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { gia: 'duoi-5' }, 'san-pham.html')"
+                          onmouseenter="doiAnhMenu('ts','duoi-5')">Trang sức dưới 5 triệu</a></li>
+                    </ul>
+                  </div>
+                  <div class="khung-xem-truoc-anh">
+                    <div class="vung-anh-menu" id="khungAnhTs">
+                      <img id="anhMenuTs" src="assets/images/products/cat-charms.png" alt="Trang sức Ancarat" />
+                    </div>
+                    <div class="chu-thich-anh-menu">
+                      <div class="ten-dong" id="tenMenuTs">Charm</div>
+                      <div class="mo-ta-dong" id="moTaMenuTs">Chế tác công nghệ 3D sắc nét, dễ phối vòng tay dây tết và
+                        lắc tay.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="chan-menu-con">
+                  <a href="san-pham.html" class="nut-xem-tat-ca lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, {}, 'san-pham.html')">Xem tất cả Trang Sức →</a>
+                  <span class="chan-menu-huong-dan">Rê chuột vào từng mục để xem hình ảnh minh họa</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. Quà Tặng & Mỹ Nghệ -->
+          <li class="muc-menu">
+            <a href="qua-tang.html" class="lien-ket-menu lien-ket-chinh" id="menuQuaTang"
+              onclick="return dieuHuongDanhMuc(event, {}, 'qua-tang.html')">
+              Quà Tặng &amp; Mỹ Nghệ
+              <svg class="mui-ten-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="khung-menu-con">
+              <div class="noi-dung-menu-con">
+                <div class="luoi-menu-anh">
+                  <div>
+                    <div class="tieu-de-cot-menu">Loại Sản Phẩm Mỹ Nghệ</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="qua-tang.html?loai=V%C3%A0ng%20m%E1%BB%B9%20ngh%E1%BB%87%201%20ph%C3%A2n"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Vàng mỹ nghệ 1 phân' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','vang-1-phan')">Vàng mỹ nghệ 1 phân</a></li>
+                      <li><a href="qua-tang.html?loai=T%C6%B0%E1%BB%A3ng%20m%E1%BA%A1%20v%C3%A0ng%2024K"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Tượng mạ vàng 24K' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','tuong-vang')">Tượng mạ vàng 24K</a></li>
+                      <li><a href="qua-tang.html?loai=Tranh%20m%E1%BA%A1%20v%C3%A0ng%2024K" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Tranh mạ vàng 24K' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','tranh-vang')">Tranh mạ vàng 24K</a></li>
+                      <li><a
+                          href="qua-tang.html?loai=%C4%90%E1%BB%93%20d%C3%B9ng%20%26%20T%C3%A1c%20ph%E1%BA%A9m%20b%E1%BA%A1c"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Đồ dùng & Tác phẩm bạc' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','do-dung-bac')">Đồ dùng &amp; Tác phẩm bạc</a></li>
+                      <li><a href="qua-tang.html?loai=L%C3%A1%20b%E1%BB%93%20%C4%91%E1%BB%81%20%26%20Linh%20ph%C3%B9"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Lá bồ đề & Linh phù' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','linh-phu')">Lá bồ đề &amp; Linh phù</a></li>
+                      <li><a href="qua-tang.html?loai=Bao%20l%C3%AC%20x%C3%AC%20m%E1%BA%A1%20v%C3%A0ng"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bao lì xì mạ vàng' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','bao-li-xi')">Bao lì xì mạ vàng</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="tieu-de-cot-menu">Theo Dịp Tặng &amp; Đối Tượng</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="qua-tang.html?dipTang=Qu%C3%A0%20t%E1%BA%B7ng%20doanh%20nghi%E1%BB%87p"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà tặng doanh nghiệp' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','doanh-nghiep')">Quà tặng doanh nghiệp</a></li>
+                      <li><a
+                          href="qua-tang.html?dipTang=Qu%C3%A0%20bi%E1%BA%BFu%20s%E1%BA%BFp%20%26%20%C4%91%E1%BB%91i%20t%C3%A1c"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà biếu sếp & đối tác' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','bieu-sep')">Quà biếu sếp &amp; đối tác</a></li>
+                      <li><a href="qua-tang.html?dipTang=Qu%C3%A0%20c%C6%B0%E1%BB%9Bi%20%26%20K%E1%BB%B7%20ni%E1%BB%87m"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà cưới & Kỷ niệm' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','qua-cuoi')">Quà cưới &amp; Kỷ niệm</a></li>
+                      <li><a
+                          href="qua-tang.html?dipTang=Qu%C3%A0%20sinh%20nh%E1%BA%ADt%20%26%20T%E1%BB%91t%20nghi%E1%BB%87p"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà sinh nhật & Tốt nghiệp' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','sinh-nhat')">Quà sinh nhật &amp; Tốt nghiệp</a></li>
+                      <li><a
+                          href="qua-tang.html?dipTang=Qu%C3%A0%20m%E1%BB%ABng%20th%E1%BB%8D%20%26%20Th%C3%B4i%20n%C3%B4i"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà mừng thọ & Thôi nôi' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','mung-tho')">Quà mừng thọ &amp; Thôi nôi</a></li>
+                      <li><a
+                          href="qua-tang.html?dipTang=Qu%C3%A0%20t%E1%BA%B7ng%20b%E1%BB%91%20m%E1%BA%B9%20%26%20ng%C6%B0%E1%BB%9Di%20th%C3%A2n"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dipTang: 'Quà tặng bố mẹ & người thân' }, 'qua-tang.html')"
+                          onmouseenter="doiAnhMenu('qt','nguoi-than')">Quà tặng bố mẹ &amp; người thân</a></li>
+                    </ul>
+                  </div>
+                  <div class="khung-xem-truoc-anh">
+                    <div class="vung-anh-menu anh-nen-trang" id="khungAnhQt">
+                      <img id="anhMenuQt" src="assets/images/products/vang-1-phan-xuan-hoa-dao.png"
+                        alt="Quà tặng & Mỹ nghệ Ancarat" />
+                    </div>
+                    <div class="chu-thich-anh-menu">
+                      <div class="ten-dong" id="tenMenuQt">Vàng Mỹ Nghệ 1 Phân</div>
+                      <div class="mo-ta-dong" id="moTaMenuQt">Vàng 9999 trọng lượng 1 phân ép vỉ nghệ thuật sang trọng.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="chan-menu-con">
+                  <a href="qua-tang.html" class="nut-xem-tat-ca lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, {}, 'qua-tang.html')">Xem tất cả Quà Tặng &amp; Mỹ Nghệ
+                    →</a>
+                  <span class="chan-menu-huong-dan">Phân tách rõ loại sản phẩm và dịp biếu tặng</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. Tích Trữ -->
+          <li class="muc-menu">
+            <a href="tich-tru.html" class="lien-ket-menu lien-ket-chinh" id="menuTichTru"
+              onclick="return dieuHuongDanhMuc(event, {}, 'tich-tru.html')">
+              Tích Trữ
+              <svg class="mui-ten-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="khung-menu-con">
+              <div class="noi-dung-menu-con">
+                <div class="luoi-menu-anh">
+                  <div>
+                    <div class="tieu-de-cot-menu">Dòng Tích Trữ</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="tich-tru.html?loai=V%C3%A0ng%20m%E1%BB%B9%20ngh%E1%BB%87%209999" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Vàng mỹ nghệ 9999' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','vang-my-nghe')">Vàng mỹ nghệ 9999</a></li>
+                      <li><a href="tich-tru.html?loai=Nh%E1%BA%ABn%20tr%C3%B2n%20tr%C6%A1n%20%C3%A9p%20v%E1%BB%89%2024K"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Nhẫn tròn trơn ép vỉ 24K' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','nhan-tron')">Nhẫn tròn trơn ép vỉ 24K</a></li>
+                      <li><a href="tich-tru.html?loai=B%E1%BA%A1c%20mi%E1%BA%BFng%20t%C3%ADch%20tr%E1%BB%AF%20999"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bạc miếng tích trữ 999' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','bac-mieng')">Bạc miếng tích trữ 999</a></li>
+                      <li><a
+                          href="tich-tru.html?loai=B%E1%BA%A1c%20t%C3%ADch%20tr%E1%BB%AF%20n%C6%B0%E1%BB%9Bc%20ngo%C3%A0i"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bạc tích trữ nước ngoài' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','bac-nuoc-ngoai')">Bạc tích trữ nước ngoài</a></li>
+                      <li><a
+                          href="tich-tru.html?loai=B%E1%BA%A1c%20m%E1%BB%B9%20ngh%E1%BB%87%20phi%C3%AAn%20b%E1%BA%A3n%20gi%E1%BB%9Bi%20h%E1%BA%A1n"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { loai: 'Bạc mỹ nghệ phiên bản giới hạn' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','bac-gioi-han')">Bạc mỹ nghệ phiên bản giới hạn</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="tieu-de-cot-menu">Theo Định Lượng</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="tich-tru.html?dinhLuong=1%20ph%C3%A2n%20%E2%80%93%205%20ph%C3%A2n"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dinhLuong: '1 phân – 5 phân' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','dl-phan')">1 phân – 5 phân</a></li>
+                      <li><a href="tich-tru.html?dinhLuong=1%20ch%E1%BB%89%20%E2%80%93%205%20ch%E1%BB%89"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dinhLuong: '1 chỉ – 5 chỉ' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','dl-chi')">1 chỉ – 5 chỉ</a></li>
+                      <li><a href="tich-tru.html?dinhLuong=1%20l%C6%B0%E1%BB%A3ng" class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dinhLuong: '1 lượng' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','dl-luong')">1 lượng</a></li>
+                      <li><a href="tich-tru.html?dinhLuong=5%20l%C6%B0%E1%BB%A3ng%20%E2%80%93%201%20kg"
+                          class="lien-ket-chinh"
+                          onclick="return dieuHuongDanhMuc(event, { dinhLuong: '5 lượng – 1 kg' }, 'tich-tru.html')"
+                          onmouseenter="doiAnhMenu('tt','dl-kg')">5 lượng – 1 kg</a></li>
+                    </ul>
+                  </div>
+                  <div class="khung-xem-truoc-anh">
+                    <div class="vung-anh-menu anh-nen-trang" id="khungAnhTt">
+                      <img id="anhMenuTt" src="assets/images/products/bac-ngan-long-1-luong.jpg"
+                        alt="Kim loại quý tích trữ Ancarat" />
+                    </div>
+                    <div class="chu-thich-anh-menu">
+                      <div class="ten-dong" id="tenMenuTt">Bạc Miếng Tích Trữ 999</div>
+                      <div class="mo-ta-dong" id="moTaMenuTt">Chuẩn hàm lượng 999, định lượng đa dạng từ 1 lượng đến 1
+                        kg.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="chan-menu-con">
+                  <a href="tich-tru.html" class="nut-xem-tat-ca lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, {}, 'tich-tru.html')">Xem tất cả Sản Phẩm Tích Trữ →</a>
+                  <span class="chan-menu-huong-dan">Minh bạch tuổi vàng bạc, thu mua trọn đời</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5. Biểu Đồ Giá Vàng - Bạc (Gộp nhất 1 liên kết trực tiếp) -->
+          <li class="muc-menu">
+            <a href="bieu-do-gia-vang-bac.html" class="lien-ket-menu lien-ket-chinh">
+              Biểu Đồ Giá Vàng - Bạc
+            </a>
+          </li>
+
+          <!-- 6. Bộ Sưu Tập (4 thẻ ảnh ngang) -->
+          <li class="muc-menu">
+            <a href="javascript:void(0)" class="lien-ket-menu khoa-lien-ket">
+              Bộ Sưu Tập
+              <svg class="mui-ten-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="khung-menu-con">
+              <div class="noi-dung-menu-con">
+                <div class="luoi-bo-suu-tap">
+                  <a href="san-pham.html?loai=Charm" class="the-bo-suu-tap lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, { loai: 'Charm' }, 'san-pham.html')">
+                    <img src="assets/images/products/cat-charms.png" alt="Bộ sưu tập Charm" />
+                    <div class="the-bo-suu-tap-chu">
+                      <h4>Charm</h4>
+                      <p class="chu-bo-suu-tap-chinh">Xem bộ sưu tập →</p>
+                    </div>
+                  </a>
+                  <a href="tich-tru.html?boSuuTap=%C4%90%C3%B4ng%20S%C6%A1n%20T%E1%BB%A5%20B%E1%BA%A3o"
+                    class="the-bo-suu-tap lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, { boSuuTap: 'Đông Sơn Tụ Bảo' }, 'tich-tru.html')">
+                    <img src="assets/images/products/cat-bo-de.webp" alt="Bộ sưu tập Đông Sơn Tụ Bảo 2026" />
+                    <div class="the-bo-suu-tap-chu">
+                      <h4>Đông Sơn Tụ Bảo 2026</h4>
+                      <p class="chu-bo-suu-tap-chinh">Xem bộ sưu tập →</p>
+                    </div>
+                  </a>
+                  <a href="san-pham.html?loai=Trang%20s%E1%BB%A9c%20c%C6%B0%E1%BB%9Bi"
+                    class="the-bo-suu-tap lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, { loai: 'Trang sức cưới' }, 'san-pham.html')">
+                    <img src="assets/images/products/cat-nhan.png" alt="Bộ sưu tập Mùa Cưới 2026" />
+                    <div class="the-bo-suu-tap-chu">
+                      <h4>Mùa Cưới 2026</h4>
+                      <p class="chu-bo-suu-tap-chinh">Xem bộ sưu tập →</p>
+                    </div>
+                  </a>
+                  <a href="qua-tang.html" class="the-bo-suu-tap lien-ket-chinh"
+                    onclick="return dieuHuongDanhMuc(event, {}, 'qua-tang.html')">
+                    <img src="assets/images/products/bac-phung-cat-tuong.png" alt="Quà Tặng &amp; Mỹ Nghệ 2026" />
+                    <div class="the-bo-suu-tap-chu">
+                      <h4>Quà Tặng &amp; Mỹ Nghệ</h4>
+                      <p class="chu-bo-suu-tap-chinh">Xem bộ sưu tập →</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- 7. Tin Tức -->
+          <li class="muc-menu">
+            <a href="javascript:void(0)" class="lien-ket-menu khoa-lien-ket">
+              Tin Tức
+              <svg class="mui-ten-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </a>
+            <div class="khung-menu-con">
+              <div class="noi-dung-menu-con">
+                <div class="luoi-menu-2-cot">
+                  <div>
+                    <div class="tieu-de-cot-menu">Tin Tức &amp; Kiến Thức</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Tin thị trường vàng &amp; bạc</a></li>
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Cẩm nang trang sức &amp; phong thủy</a>
+                      </li>
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Tin tức thương hiệu Ancarat</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="tieu-de-cot-menu">Chính Sách &amp; Hệ Thống Cửa Hàng</div>
+                    <ul class="danh-sach-cap-2">
+                      <li><a href="#khuVucCuaHang" class="lien-ket-chinh" onclick="return cuonXuongCuaHang(event)">Hệ
+                          thống 9 cửa hàng toàn quốc →</a></li>
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Chính sách thu mua &amp; thu đổi</a></li>
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Chính sách bảo hành &amp; hậu mãi</a></li>
+                      <li><a href="javascript:void(0)" class="khoa-lien-ket">Hướng dẫn đo ni tay tại nhà</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       TRANG 1: TRANG CHỦ
+  ========================================================================== -->
+  <main id="trang-chu">
+    <!-- Phần 1: Ảnh bìa tràn ngang tự chuyển động -->
+    <section class="khung-anh-bia" aria-label="Ảnh bìa nổi bật">
+      <div class="day-slide-bia" id="daySlideBia">
+        <!-- Slide 1 -->
+        <div class="slide-bia">
+          <div class="slide-bia-noi-dung">
+            <div class="slide-bia-chu">
+              <div class="nhan-nho-bia">Ancarat — Tích Tài Hưng Gia</div>
+              <h1 class="tieu-de-bia">Trang Sức Vàng 24K<br />Chế Tác Tinh Xảo</h1>
+              <p class="mo-ta-bia">
+                Đa dạng dòng charm, nhẫn, dây chuyền, vòng tay và trang sức cưới chuẩn tuổi vàng, kết hợp thẩm mỹ đương
+                đại và giá trị bền vững.
+              </p>
+              <div class="nhom-nut-bia">
+                <a href="san-pham.html" class="nut-bia-chinh">Xem trang sức vàng</a>
+                <a href="#khoiBangGia" class="nut-bia-phu" onclick="return diToiBangGia(event)">Xem bảng giá hôm nay</a>
+              </div>
+            </div>
+            <div class="slide-bia-anh">
+              <img src="assets/images/banners/banner-trang-suc-ancarat.webp" alt="Trang sức Vàng Ancarat" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide-bia">
+          <div class="slide-bia-noi-dung">
+            <div class="slide-bia-chu">
+              <div class="nhan-nho-bia">Tích Sản Kim Loại Quý</div>
+              <h2 class="tieu-de-bia">Vàng &amp; Bạc Tích Trữ<br />Chuẩn Hàm Lượng 9999</h2>
+              <p class="mo-ta-bia">
+                Vàng mỹ nghệ 9999, nhẫn tròn trơn ép vỉ và bạc miếng Ngân Long Quảng Tiến 999 — minh bạch giá mua bán
+                tại hệ thống 9 cửa hàng.
+              </p>
+              <div class="nhom-nut-bia">
+                <a href="tich-tru.html" class="nut-bia-chinh">Xem sản phẩm tích trữ</a>
+                <a href="#khoiBangGia" class="nut-bia-phu" onclick="return diToiBangGia(event)">Theo dõi bảng giá</a>
+              </div>
+            </div>
+            <div class="slide-bia-anh">
+              <img src="assets/images/banners/banner-tich-tru-anmint.webp" alt="Bạc tích trữ Trống Đồng Ancarat" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide-bia">
+          <div class="slide-bia-noi-dung">
+            <div class="slide-bia-chu">
+              <div class="nhan-nho-bia">Quà Tặng &amp; Mỹ Nghệ 2026</div>
+              <h2 class="tieu-de-bia">Vàng Mỹ Nghệ &amp; Quà Biếu<br />Dấu Ấn Văn Hóa Việt</h2>
+              <p class="mo-ta-bia">
+                Vàng mỹ nghệ 1 phân, tượng &amp; tranh mạ vàng 24K, phù điêu bạc 999 hộp trưng bày trang trọng cho dịp
+                biếu tặng và tri ân.
+              </p>
+              <div class="nhom-nut-bia">
+                <a href="qua-tang.html" class="nut-bia-chinh">Khám phá quà tặng</a>
+                <a href="#khuVucCuaHang" class="nut-bia-phu" onclick="return cuonXuongCuaHang(event)">Tìm cửa hàng gần
+                  nhất</a>
+              </div>
+            </div>
+            <div class="slide-bia-anh">
+              <img src="assets/images/products/bac-phung-cat-tuong.png" alt="Hộp quà tặng vàng bạc mỹ nghệ Ancarat" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="nut-chuyen-bia trai" onclick="chuyenSlideBia(-1)" aria-label="Ảnh trước">‹</button>
+      <button type="button" class="nut-chuyen-bia phai" onclick="chuyenSlideBia(1)"
+        aria-label="Ảnh tiếp theo">›</button>
+      <div class="cham-bia" id="chamBia">
+        <button type="button" class="dang-chon" onclick="chonSlideBia(0, true)" aria-label="Slide 1"></button>
+        <button type="button" onclick="chonSlideBia(1, true)" aria-label="Slide 2"></button>
+        <button type="button" onclick="chonSlideBia(2, true)" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- Phần 2: Danh Mục Trang Sức (Slide ngang tự động trượt) -->
+    <section class="khoi-muc">
+      <div class="khung-chinh">
+        <div class="dau-khoi">
+          <h2 class="tieu-de-khoi">Danh Mục Trang Sức</h2>
+          <div class="gach-trang-tri"></div>
+          <p class="mo-ta-khoi">Khám phá các dòng trang sức chế tác tinh xảo theo từng chủng loại</p>
+        </div>
+
+        <div class="khung-slider-danh-muc" onmouseenter="tamDungSliderDanhMuc()" onmouseleave="batLaiSliderDanhMuc()">
+          <button type="button" class="nut-mui-ten-slider" onclick="truotDanhMuc(-1)"
+            aria-label="Trượt sang trái">‹</button>
+          <div class="vung-cat-slider">
+            <div class="day-danh-muc" id="dayDanhMucTrangSuc"></div>
+          </div>
+          <button type="button" class="nut-mui-ten-slider" onclick="truotDanhMuc(1)"
+            aria-label="Trượt sang phải">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 3: Trang Sức Vàng Nổi Bật -->
+    <section class="khoi-muc nen-kem">
+      <div class="khung-chinh">
+        <div class="dau-khoi-ngang">
+          <div>
+            <h2 class="tieu-de-khoi">Trang Sức Vàng Nổi Bật</h2>
+            <p class="mo-ta-khoi">Các mẫu thiết kế được khách hàng lựa chọn nhiều nhất trong tháng</p>
+          </div>
+          <a href="san-pham.html" class="nut-xem-tat-ca">Xem tất cả →</a>
+        </div>
+
+        <div class="luoi-san-pham" id="luoiSanPhamTrangChu"></div>
+
+        <div class="vung-nut-xem-them">
+          <a href="san-pham.html" class="nut-vien-do">Xem toàn bộ Trang Sức</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 3B: Mỹ Nghệ & Tích Trữ (Gọn, điều hướng trực tiếp sang 2 trang danh mục) -->
+    <section class="khoi-my-nghe-tich-tru" aria-label="Mỹ Nghệ và Tích Trữ">
+      <div class="khung-chinh">
+        <div class="dau-khoi">
+          <h2 class="tieu-de-khoi">Mỹ Nghệ &amp; Tích Trữ</h2>
+          <div class="gach-trang-tri"></div>
+          <p class="mo-ta-khoi">Vật phẩm quà tặng chế tác tinh xảo và các dòng kim loại quý tích trữ chuẩn tuổi tại Ancarat</p>
+        </div>
+
+        <div class="luoi-hai-nhom">
+          <!-- Khối trái: Quà Tặng & Mỹ Nghệ -->
+          <div class="khung-nhom-phu">
+            <div class="dau-nhom-phu">
+              <div>
+                <h3>Quà Tặng &amp; Mỹ Nghệ</h3>
+                <p>Vàng mỹ nghệ 1 phân, tượng &amp; tranh mạ vàng 24K, đồ dùng bạc</p>
+              </div>
+              <a href="qua-tang.html" class="nut-dieu-huong-phu">Xem Quà Tặng →</a>
+            </div>
+            <div class="lien-ket-nhanh-nhom">
+              <a href="qua-tang.html?loai=V%C3%A0ng%20m%E1%BB%B9%20ngh%E1%BB%87%201%20ph%C3%A2n">Vàng mỹ nghệ 1 phân</a>
+              <a href="qua-tang.html?loai=T%C6%B0%E1%BB%A3ng%20m%E1%BA%A1%20v%C3%A0ng%2024K">Tượng mạ vàng 24K</a>
+              <a href="qua-tang.html?dipTang=Qu%C3%A0%20t%E1%BA%B7ng%20doanh%20nghi%E1%BB%87p">Quà doanh nghiệp</a>
+            </div>
+            <div class="danh-sach-sp-gon" id="luoiQuaTangTrangChu"></div>
+          </div>
+
+          <!-- Khối phải: Tích Trữ -->
+          <div class="khung-nhom-phu">
+            <div class="dau-nhom-phu">
+              <div>
+                <h3>Kim Loại Quý Tích Trữ</h3>
+                <p>Vàng mỹ nghệ 9999, nhẫn tròn trơn ép vỉ và bạc tích trữ 999</p>
+              </div>
+              <a href="tich-tru.html" class="nut-dieu-huong-phu">Xem Tích Trữ →</a>
+            </div>
+            <div class="lien-ket-nhanh-nhom">
+              <a href="tich-tru.html?loai=V%C3%A0ng%20m%E1%BB%B9%20ngh%E1%BB%87%209999">Vàng mỹ nghệ 9999</a>
+              <a href="tich-tru.html?loai=Nh%E1%BA%ABn%20tr%C3%B2n%20tr%C6%A1n%20%C3%A9p%20v%E1%BB%89%2024K">Nhẫn tròn trơn ép vỉ</a>
+              <a href="tich-tru.html?loai=B%E1%BA%A1c%20mi%E1%BA%BFng%20t%C3%ADch%20tr%E1%BB%AF%20999">Bạc miếng 999</a>
+            </div>
+            <div class="danh-sach-sp-gon" id="luoiTichTruTrangChu"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 4: Bảng Giá Vàng & Bạc (Quốc tế + Các loại tích trữ tiêu chuẩn Ancarat) -->
+    <section class="khoi-muc" id="khoiBangGia">
+      <div class="khung-chinh">
+        <div class="dau-khoi">
+          <h2 class="tieu-de-khoi">Bảng Giá Vàng &amp; Bạc Hôm Nay</h2>
+          <div class="gach-trang-tri"></div>
+          <p class="mo-ta-khoi">Cập nhật liên tục theo giá vàng bạc quốc tế và bảng giá niêm yết các dòng tích trữ tiêu
+            chuẩn tại Ancarat</p>
+        </div>
+
+        <!-- Khối trên: Giá Vàng & Bạc Quốc Tế (Đồng bộ Live API) -->
+        <div class="hang-gia-quoc-te so-thang-hang">
+          <div class="the-gia-quoc-te">
+            <div>
+              <div class="qt-tieu-de">Giá Vàng Quốc Tế (XAU/USD)</div>
+              <div class="qt-quy-doi">Quy đổi tham chiếu: <strong id="homeVangQtVnd">118,32 triệu đ / lượng</strong></div>
+            </div>
+            <div class="qt-so-lieu">
+              <div class="qt-gia-chinh" id="homeVangQtUsd">$3.774,67 / oz</div>
+              <div class="qt-bien-dong" id="homeVangQtPct">▲ +0,18% so với phiên trước</div>
+            </div>
+          </div>
+
+          <div class="the-gia-quoc-te">
+            <div>
+              <div class="qt-tieu-de">Giá Bạc Quốc Tế (XAG/USD)</div>
+              <div class="qt-quy-doi">Quy đổi tham chiếu: <strong id="homeBacQtVnd">1,425 triệu đ / lượng</strong></div>
+            </div>
+            <div class="qt-so-lieu">
+              <div class="qt-gia-chinh" id="homeBacQtUsd">$45,46 / oz</div>
+              <div class="qt-bien-dong" id="homeBacQtPct">▲ +0,35% so với phiên trước</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khối dưới: Bảng giá tích trữ tiêu chuẩn Ancarat + Biểu đồ so sánh Ancarat vs Thế giới -->
+        <div class="luoi-bang-gia">
+          <!-- Cột trái: Bảng giá các loại tích trữ tiêu chuẩn Ancarat -->
+          <div class="khung-bang-gia">
+            <div class="dau-bang-gia">
+              <h3>Bảng Giá Tích Trữ Tiêu Chuẩn Ancarat</h3>
+              <span class="so-thang-hang">Cập nhật lúc: <strong id="gioCapNhat">17:05:00</strong> · <span
+                  id="ngayCapNhat">08/12/2026</span></span>
+            </div>
+            <div class="khung-cuon-bang">
+              <table class="bang-so-lieu so-thang-hang">
+                <thead>
+                  <tr>
+                    <th>Chủng loại kim loại quý</th>
+                    <th>Đơn vị</th>
+                    <th class="can-phai">Mua vào</th>
+                    <th class="can-phai">Bán ra</th>
+                  </tr>
+                </thead>
+                <tbody id="thanBangGiaTrangChu">
+                  <tr class="nhom-hang-bang">
+                    <td colspan="4">Nhóm Bạc Tích Trữ Tiêu Chuẩn Ancarat (999)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bạc miếng Ngân Long Quảng Tiến 999 (1 lượng)</strong></td>
+                    <td>Nghìn/lượng</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">1.560</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">1.604</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bạc thỏi tích trữ 999 Ancarat (5 lượng – 1 kg)</strong></td>
+                    <td>Nghìn/lượng</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">1.562</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">1.602</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bạc tích trữ Kim Ngân Mã 999</strong></td>
+                    <td>Nghìn/lượng</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">1.565</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">1.621</span></td>
+                  </tr>
+                  <tr class="nhom-hang-bang">
+                    <td colspan="4">Nhóm Vàng Tiêu Chuẩn Ancarat (9999)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vàng mỹ nghệ 9999 Ancarat (1 lượng)</strong></td>
+                    <td>Triệu/lượng</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">133,51</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">137,51</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vàng nhẫn tròn trơn 9999 ép vỉ (1 chỉ)</strong></td>
+                    <td>Triệu/chỉ</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">13,33</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">13,73</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vàng trang sức 24K (999)</strong></td>
+                    <td>Triệu/chỉ</td>
+                    <td class="can-phai gia-mua"><span class="gia-noi-line">13,23</span></td>
+                    <td class="can-phai gia-ban"><span class="gia-noi-line">13,73</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ghi-chu-bang-gia">
+              <span>Thu đổi minh bạch, kiểm định quang phổ trực tiếp tại 9 cửa hàng.</span>
+              <a href="bieu-do-gia-vang-bac.html#congCuTinhGia" class="lien-ket-cong-cu">Tính giá quy đổi →</a>
+            </div>
+          </div>
+
+          <!-- Cột phải: Biểu đồ so sánh Ancarat vs Thế giới (Real-Time) -->
+          <div class="khung-bang-gia">
+            <div class="dau-bieu-do">
+              <div>
+                <h3>Biểu Đồ Giá Vàng - Bạc (Ancarat vs Thế Giới)</h3>
+              </div>
+              <div class="nhom-tab-bieu-do-home">
+                <div class="tab-bieu-do">
+                  <button type="button" class="dang-chon" data-metal="bac" onclick="doiBieuDo('bac', this)">Giá Bạc</button>
+                  <button type="button" data-metal="vang" onclick="doiBieuDo('vang', this)">Giá Vàng</button>
+                </div>
+                <div class="tab-ky-home">
+                  <button type="button" data-range="1d" onclick="doiKyBieuDoHome('1d', this)">1D</button>
+                  <button type="button" class="dang-chon" data-range="1mo" onclick="doiKyBieuDoHome('1mo', this)">1M</button>
+                  <button type="button" data-range="3mo" onclick="doiKyBieuDoHome('3mo', this)">3M</button>
+                </div>
+              </div>
+            </div>
+            <div class="than-bieu-do">
+              <div class="thong-so-bieu-do so-thang-hang">
+                <div>
+                  <div class="gia-bieu-do-chinh" id="giaBieuDo">1.604.000 đ / lượng</div>
+                  <div class="mo-ta-bieu-do" id="moTaBieuDo">Thế giới quy đổi: 1.425.000 đ · Lệch nội/ngoại: +179.000 đ (+12,5%)</div>
+                </div>
+                <span class="phan-tram-bieu-do" id="phanTramBieuDo">▲ +0,35%</span>
+              </div>
+
+              <div class="chu-giai-home-chart">
+                <span><i class="cham-home ban"></i> Bán ra Ancarat</span>
+                <span><i class="cham-home mua"></i> Mua vào Ancarat</span>
+                <span><i class="cham-home world"></i> Thế giới quy đổi</span>
+              </div>
+
+              <div class="vung-svg-home">
+                <svg viewBox="0 0 540 220" class="khung-svg-bieu-do" id="svgBieuDoHome"></svg>
+                <div class="tooltip-home-chart so-thang-hang" id="tooltipHomeChart" hidden></div>
+              </div>
+
+              <div class="chu-thich-bieu-do" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span id="trangThaiApiHome">Đang đồng bộ API thực tế...</span>
+                <a href="bieu-do-gia-vang-bac.html" class="lien-ket-cong-cu">Mở Biểu Đồ Chi Tiết &amp; Công Cụ Tính →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dải cam kết tinh gọn -->
+    <section class="dai-cam-ket">
+      <div class="khung-chinh">
+        <div class="luoi-cam-ket">
+          <div class="muc-cam-ket">
+            <h4>Kiểm Định Chuẩn Tuổi</h4>
+            <p>Đo hàm lượng bằng máy quang phổ trực tiếp tại cửa hàng.</p>
+          </div>
+          <div class="muc-cam-ket">
+            <h4>Xác Thực Minh Bạch</h4>
+            <p>Tem và chip xác thực nguồn gốc cho các dòng tích trữ tiêu chuẩn.</p>
+          </div>
+          <div class="muc-cam-ket">
+            <h4>Thu Mua &amp; Thu Đổi Rõ Ràng</h4>
+            <p>Công khai bảng giá, hỗ trợ thu cũ đổi mới trang sức nhanh chóng.</p>
+          </div>
+          <div class="muc-cam-ket">
+            <h4>Bảo Hành Trọn Đời</h4>
+            <p>Làm sáng, kiểm tra chấu và tét dây miễn phí tại hệ thống 9 cửa hàng.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CHÂN TRANG CHUNG (5 NGÂN HÀNG + 9 CỬA HÀNG + PHÁP LÝ)
+  ========================================================== -->
+  <footer class="chan-trang" id="khuVucCuaHang">
+    <div class="chan-trang-mang-luoi">
+      <div class="khung-chinh">
+        <!-- 5 Đối tác Ngân hàng -->
+        <div class="khoi-ngan-hang">
+          <div class="khoi-ngan-hang-chu">
+            <h4>Đối Tác Phân Phối Chính Thức (5 Ngân Hàng)</h4>
+            <p>Liên kết đặt mua và tích trữ trực tiếp trên ứng dụng các ngân hàng đối tác</p>
+          </div>
+          <div class="danh-sach-ngan-hang">
+            <span class="the-ngan-hang">VietinBank</span>
+            <span class="the-ngan-hang">BIDV</span>
+            <span class="the-ngan-hang">MB Bank</span>
+            <span class="the-ngan-hang">MBV</span>
+            <span class="the-ngan-hang">SHB SAHA</span>
+          </div>
+        </div>
+
+        <!-- 9 Cửa hàng chắt lọc theo 3 khu vực -->
+        <div class="dau-cua-hang">
+          <div>
+            <h3>Hệ Thống 9 Cửa Hàng Ancarat Toàn Quốc</h3>
+            <p class="mo-ta-cua-hang">Giờ mở cửa: 08:30 – 21:00 hằng ngày · Kiểm định tuổi vàng &amp; thu đổi trực tiếp
+            </p>
+          </div>
+          <div class="tab-khu-vuc">
+            <button type="button" class="nut-khu-vuc dang-chon" onclick="chonKhuVuc('hcm', this)">TP. Hồ Chí Minh
+              (5)</button>
+            <button type="button" class="nut-khu-vuc" onclick="chonKhuVuc('hn', this)">Hà Nội (3)</button>
+            <button type="button" class="nut-khu-vuc" onclick="chonKhuVuc('qn', this)">Quảng Ninh (1)</button>
+          </div>
+        </div>
+
+        <div class="luoi-cua-hang" id="danhSachCuaHang"></div>
+      </div>
+    </div>
+
+    <div class="chan-trang-doanh-nghiep">
+      <div class="khung-chinh">
+        <div class="luoi-cot-chan-trang">
+          <div class="chan-trang-thuong-hieu">
+            <img src="assets/images/brand/logo-ancarat.png" alt="ANCARAT" />
+            <p><strong>Ancarat — Tích Tài Hưng Gia</strong>. Tiên phong trong lĩnh vực kim hoàn 24K và giải pháp sở hữu
+              kim loại quý tích trữ hiện đại, minh bạch.</p>
+            <p>Đường dây nóng: <strong>0902 972 972</strong> · Thư điện tử: <strong>mkt@ancarat.com</strong></p>
+          </div>
+          <div class="cot-chan-trang">
+            <h4>Về Ancarat</h4>
+            <ul>
+              <li class="khoa-lien-ket">Thương hiệu Ancarat</li>
+              <li class="khoa-lien-ket">Chất lượng &amp; kiểm định sản phẩm</li>
+              <li class="khoa-lien-ket">Hệ thống hơn 145 điểm giao nhận</li>
+              <li class="khoa-lien-ket">Tuyển dụng</li>
+            </ul>
+          </div>
+          <div class="cot-chan-trang">
+            <h4>Chính Sách &amp; Hậu Mãi</h4>
+            <ul>
+              <li class="khoa-lien-ket">Chính sách thu mua – thu đổi</li>
+              <li class="khoa-lien-ket">Bảo hành trọn đời &amp; tét dây miễn phí</li>
+              <li class="khoa-lien-ket">Hướng dẫn đo kích thước nhẫn &amp; vòng</li>
+              <li class="khoa-lien-ket">Chính sách vận chuyển &amp; bảo hiểm</li>
+            </ul>
+          </div>
+          <div class="cot-chan-trang">
+            <h4>Hỗ Trợ Khách Hàng</h4>
+            <ul>
+              <li class="khoa-lien-ket">Câu hỏi thường gặp</li>
+              <li class="khoa-lien-ket">Hướng dẫn mua hàng trực tuyến</li>
+              <li class="khoa-lien-ket">Quy trình xác thực sản phẩm tích trữ</li>
+              <li class="khoa-lien-ket">Điều khoản &amp; bảo mật thông tin</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="thong-tin-phap-ly">
+          <div>
+            <strong>Công ty Cổ phần Kim loại quý Ancarat</strong> · Mã số doanh nghiệp: 0318100126 · Đại diện: Nguyễn
+            Thị Hiền · Đăng ký lần đầu: 13/10/2023<br />
+            Địa chỉ trụ sở chính: 250 Bis – 261 Nguyễn Trãi, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam
+          </div>
+          <div>© 2026 Bản quyền thuộc về ANCARAT</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/price-api.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</body>
+
+</html>

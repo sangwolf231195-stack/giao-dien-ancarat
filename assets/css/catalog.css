@@ -1,0 +1,343 @@
+/* =======================================================
+   TRANG 2: DANH MỤC SẢN PHẨM (TỐI GIẢN, 1 HÀNG BỘ LỌC)
+======================================================== */
+.dau-danh-muc {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 26px 0 24px;
+}
+
+.duong-dan {
+  font-size: 11.5px;
+  color: var(--color-ink-secondary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.duong-dan .ve-trang-chu {
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.duong-dan .ve-trang-chu:hover {
+  text-decoration: underline;
+}
+
+.duong-dan-hien-tai {
+  color: var(--color-ink);
+}
+
+.tieu-de-danh-muc {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.mo-ta-danh-muc {
+  font-size: 12.5px;
+  color: var(--color-ink-secondary);
+}
+
+.banner-ngang-danh-muc {
+  width: 100%;
+  background-color: #6B0015;
+  border-bottom: 1px solid var(--color-champagne);
+}
+
+.banner-ngang-danh-muc a,
+.banner-ngang-danh-muc .khung-anh-banner-ngang {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 2048 / 492;
+  overflow: hidden;
+}
+
+.banner-ngang-danh-muc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Thanh bộ lọc ĐÚNG 1 HÀNG DUY NHẤT */
+.thanh-bo-loc {
+  position: sticky;
+  top: var(--chieu-cao-header);
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 0;
+}
+
+.hang-bo-loc-chinh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.nhom-loc-trai {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.o-chon-loc {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background-color: #FFFFFF;
+  font-size: 12px;
+  color: var(--color-ink);
+  cursor: pointer;
+  outline: none;
+}
+
+.o-chon-loc:focus,
+.o-chon-loc.dang-loc {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.nut-bo-loc-khac {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: 2px;
+  color: var(--color-primary);
+  background: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.nut-bo-loc-khac:hover,
+.nut-bo-loc-khac.co-bo-loc {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.nhom-sap-xep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nhom-sap-xep label {
+  font-size: 12px;
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+}
+
+.hang-the-dang-loc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  min-height: 22px;
+  flex-wrap: wrap;
+}
+
+.goi-y-loc-trong {
+  font-size: 11.5px;
+  color: var(--color-ink-secondary);
+}
+
+.danh-sach-the-loc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.the-loc-nho {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  background-color: var(--color-pearl-cream);
+  color: var(--color-primary);
+  font-size: 11.5px;
+  border-radius: 2px;
+}
+
+.the-loc-nho button {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nut-xoa-tat-ca {
+  font-size: 11.5px;
+  color: var(--color-ink-secondary);
+  text-decoration: underline;
+}
+
+.nut-xoa-tat-ca:hover {
+  color: var(--color-primary);
+}
+
+.dem-ket-qua {
+  font-size: 12px;
+  color: var(--color-ink-secondary);
+}
+
+.khoi-luoi-danh-muc {
+  padding-top: 30px;
+}
+
+/* Ngăn kéo Bộ lọc khác (trượt bên phải) */
+.lop-phu-drawer {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 27, 24, 0.42);
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.22s;
+}
+
+.lop-phu-drawer.dang-mo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ngan-keo-loc {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  max-width: 92vw;
+  background: #FFFFFF;
+  z-index: 310;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.14);
+}
+
+.ngan-keo-loc.dang-mo {
+  transform: translateX(0);
+}
+
+.dau-ngan-keo {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dau-ngan-keo h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nut-dong-ngan-keo {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border);
+  font-size: 17px;
+  color: var(--color-ink);
+}
+
+.than-ngan-keo {
+  padding: 20px 22px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.nhom-loc-phu h4 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-secondary);
+  margin-bottom: 10px;
+}
+
+.danh-sach-nut-phu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nut-loc-phu {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--color-ink);
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nut-loc-phu.dang-chon {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+.cham-mau {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+.chan-ngan-keo {
+  padding: 16px 22px;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10px;
+}
+
+.nut-dat-lai {
+  border: 1px solid var(--color-border);
+  padding: 10px;
+  font-size: 12px;
+  color: var(--color-ink);
+  border-radius: 2px;
+}
+
+.nut-ap-dung {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 10px 22px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.nut-ap-dung:hover {
+  background-color: var(--color-primary-hover);
+}

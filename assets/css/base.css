@@ -1,0 +1,124 @@
+:root {
+  --color-primary: #7A0019;
+  --color-primary-hover: #A00024;
+  --color-champagne: #E7C27D;
+  --color-pearl-cream: #F5E8D0;
+  --color-background: #FFFFFF;
+
+  --color-surface: #FAF7F2;
+  --color-ink: #1F1B18;
+  --color-ink-secondary: #5C554F;
+  --color-border: #E8E0D5;
+  --color-up: #157347;
+  --color-down: #A00024;
+  --container: 1240px;
+  --chieu-cao-header: 122px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+}
+
+body {
+  font-family: Verdana, sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font-family: Verdana, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Khóa các liên kết ngoài phạm vi 2 trang chính */
+.khoa-lien-ket {
+  cursor: default !important;
+}
+
+.lien-ket-chinh {
+  cursor: pointer !important;
+}
+
+.khung-chinh {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.so-thang-hang {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Các khối nội dung chung */
+.khoi-muc {
+  padding: 56px 0;
+}
+
+.khoi-muc.nen-kem {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dau-khoi {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.dau-khoi-ngang {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 14px;
+}
+
+.tieu-de-khoi {
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.gach-trang-tri {
+  width: 56px;
+  height: 2px;
+  background-color: var(--color-champagne);
+  margin: 12px auto 0;
+}
+
+.mo-ta-khoi {
+  font-size: 12.5px;
+  color: var(--color-ink-secondary);
+  margin-top: 10px;
+}

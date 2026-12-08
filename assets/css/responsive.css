@@ -1,0 +1,153 @@
+/* =======================================================
+   ĐÁP ỨNG ĐA THIẾT BỊ (TABLET & DI ĐỘNG)
+======================================================== */
+@media (max-width: 1080px) {
+  .slide-bia-noi-dung,
+  .luoi-bang-gia {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .slide-bia-noi-dung {
+    min-height: auto;
+  }
+
+  .slide-bia-chu {
+    padding: 32px 0 12px;
+  }
+
+  .slide-bia-anh {
+    height: 280px;
+    justify-content: center;
+  }
+
+  .slide-bia-anh img {
+    border-left: none;
+    border-top: 1px solid rgba(231, 194, 125, 0.35);
+  }
+
+  .luoi-san-pham,
+  .luoi-cam-ket {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .the-loai-trang-suc {
+    flex: 0 0 calc((100% - 36px) / 3);
+  }
+
+  .hang-bo-loc-chinh {
+    flex-wrap: wrap;
+  }
+
+  .luoi-cua-hang,
+  .luoi-cot-chan-trang,
+  .luoi-hai-nhom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .luoi-hai-nhom {
+    grid-template-columns: 1fr;
+  }
+
+  .dau-trang-trai {
+    display: none;
+  }
+
+  .dau-trang-tren {
+    grid-template-columns: auto 1fr;
+    padding: 12px 0;
+  }
+
+  .danh-sach-menu {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  /* Tắt mega menu hover khi menu đang cuộn ngang trên màn nhỏ để tránh bị cắt khung */
+  .muc-menu:hover .khung-menu-con {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .khung-chinh {
+    padding: 0 16px;
+  }
+
+  .thanh-tren {
+    padding: 6px 0;
+  }
+
+  .thanh-tren-noi-dung {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .thanh-tren-nhom {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .bieu-tuong-thuong-hieu img {
+    height: 36px;
+  }
+
+  .dau-trang-phai {
+    gap: 14px;
+    font-size: 11.5px;
+  }
+
+  .luoi-san-pham,
+  .hang-gia-quoc-te,
+  .luoi-cam-ket,
+  .luoi-cua-hang,
+  .luoi-cot-chan-trang,
+  .danh-sach-sp-gon {
+    grid-template-columns: 1fr;
+  }
+
+  .the-loai-trang-suc {
+    flex: 0 0 calc((100% - 18px) / 2);
+  }
+
+  .tieu-de-bia {
+    font-size: 22px;
+  }
+
+  .nut-chuyen-bia {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .nut-chuyen-bia.trai {
+    left: 8px;
+  }
+
+  .nut-chuyen-bia.phai {
+    right: 8px;
+  }
+
+  .bang-so-lieu thead th,
+  .bang-so-lieu tbody td {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .qt-so-lieu {
+    text-align: left;
+  }
+
+  .dau-khoi-ngang {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .o-chon-loc {
+    max-width: 100%;
+  }
+
+  .thanh-bo-loc {
+    position: static;
+  }
+}
