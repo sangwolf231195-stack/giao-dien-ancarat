@@ -15,7 +15,7 @@
 
 .slide-bia {
   min-width: 100%;
-  background: linear-gradient(90deg, #540011 0%, #720013 50%, #74000C 100%);
+  background: linear-gradient(95deg, #2D0009 0%, #7A0019 52%, #7A0019 100%);
   color: #FFFFFF;
 }
 
@@ -69,7 +69,7 @@
   display: inline-block;
   padding: 12px 28px;
   background-color: var(--color-champagne);
-  color: #3D000C;
+  color: var(--color-primary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -524,7 +524,7 @@
   top: 6px;
   left: 8px;
   min-width: 195px;
-  background: rgba(31, 27, 24, 0.94);
+  background: rgba(0, 0, 0, 0.92);
   color: #FFFFFF;
   padding: 8px 10px;
   border-left: 3px solid var(--color-champagne);

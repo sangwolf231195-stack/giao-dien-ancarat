@@ -17,7 +17,7 @@
 
 .the-san-pham:hover {
   border-color: var(--color-champagne);
-  box-shadow: 0 8px 24px rgba(31, 27, 24, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 .khung-anh-sp {
@@ -86,7 +86,7 @@
 }
 
 .nhan-sp.gioi-han {
-  background-color: #2B211B;
+  background-color: #000000;
   color: var(--color-champagne);
   border: 1px solid rgba(231, 194, 125, 0.55);
 }
@@ -324,7 +324,7 @@
 .lop-phu-chung {
   position: fixed;
   inset: 0;
-  background: rgba(31, 27, 24, 0.45);
+  background: rgba(0, 0, 0, 0.45);
   z-index: 400;
   opacity: 0;
   visibility: hidden;
@@ -573,7 +573,7 @@
   bottom: 24px;
   right: 24px;
   z-index: 450;
-  background: #1F1B18;
+  background: var(--color-ink);
   color: #FFFFFF;
   border-left: 3px solid var(--color-champagne);
   padding: 11px 16px;

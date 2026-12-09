@@ -320,7 +320,7 @@ function muaNgay(id, event) {
       <img src="${sp.anh}" alt="${sp.ten}" />
       <div>
         <div style="font-weight:700; margin-bottom:4px;">${sp.ten}</div>
-        <div style="color:#5C554F; font-size:11px; margin-bottom:6px;">${sp.thongSo} · ${sp.chatLieu}</div>
+        <div style="color:#555555; font-size:11px; margin-bottom:6px;">${sp.thongSo} · ${sp.chatLieu}</div>
         ${taoGiaHtml(sp)}
       </div>
     </div>

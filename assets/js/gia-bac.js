@@ -623,7 +623,7 @@ function veBangGiaChiTiet() {
   });
 
   if (loc.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" class="can-giua" style="padding:24px;color:#5C554F;">Không tìm thấy sản phẩm phù hợp.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="can-giua" style="padding:24px;color:#555555;">Không tìm thấy sản phẩm phù hợp.</td></tr>`;
     return;
   }
 

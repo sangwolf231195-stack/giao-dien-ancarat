@@ -6,13 +6,13 @@
   --color-background: #FFFFFF;
 
   --color-surface: #FAF7F2;
-  --color-ink: #1F1B18;
-  --color-ink-secondary: #5C554F;
+  --color-ink: #000000;
+  --color-ink-secondary: #555555;
   --color-border: #E8E0D5;
   --color-up: #157347;
   --color-down: #A00024;
   --container: 1240px;
-  --chieu-cao-header: 122px;
+  --chieu-cao-header: 132px;
 }
 
 * {

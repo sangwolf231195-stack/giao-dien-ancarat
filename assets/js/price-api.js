@@ -249,7 +249,7 @@
 
     if (!svg) return [];
     if (!points || points.length < 2) {
-      svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#5C554F" font-size="13">Không đủ dữ liệu để hiển thị biểu đồ</text>`;
+      svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#555555" font-size="13">Không đủ dữ liệu để hiển thị biểu đồ</text>`;
       return [];
     }
 
@@ -315,7 +315,7 @@
       const val = maxV - ratio * (maxV - minV);
       const dash = i === 4 ? '' : 'stroke-dasharray="3 3"';
       gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="${i === 4 ? '#DFD5C7' : '#EDE5D8'}" ${dash} />`;
-      gridHtml += `<text x="${padL + plotW + 7}" y="${(y + 4).toFixed(1)}" fill="#5C554F" font-size="10.5">${dinhDangGiaTruc(val, donVi)}</text>`;
+      gridHtml += `<text x="${padL + plotW + 7}" y="${(y + 4).toFixed(1)}" fill="#555555" font-size="10.5">${dinhDangGiaTruc(val, donVi)}</text>`;
     }
 
     let xLabelsHtml = '';
@@ -324,7 +324,7 @@
       const idx = Math.round((i / (soMocX - 1)) * (mapped.length - 1));
       const x = toX(idx);
       const anchor = i === 0 ? 'start' : (i === soMocX - 1 ? 'end' : 'middle');
-      xLabelsHtml += `<text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="${anchor}" fill="#5C554F" font-size="10.5">${dinhDangMocThoiGian(mapped[idx].t, range)}</text>`;
+      xLabelsHtml += `<text x="${x.toFixed(1)}" y="${height - 8}" text-anchor="${anchor}" fill="#555555" font-size="10.5">${dinhDangMocThoiGian(mapped[idx].t, range)}</text>`;
     }
 
     let seriesHtml = '';
