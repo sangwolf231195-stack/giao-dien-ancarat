@@ -133,11 +133,13 @@ function taoTheSanPham(sp) {
         <button type="button" class="nut-luu-sp ${daThich ? 'da-thich' : ''}" data-sp-id="${sp.id}" aria-pressed="${daThich}" onclick="chuyenYeuThich(${sp.id}, this, event)" title="Lưu sản phẩm yêu thích">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
-        <img class="${lopAnhChinh}" src="${sp.anh}" alt="${sp.ten}" loading="lazy" />
-        ${anhPhuHtml}
+        <a href="chi-tiet-san-pham.html?id=${sp.id}" class="lien-ket-anh-sp" title="Xem chi tiết ${sp.ten}">
+          <img class="${lopAnhChinh}" src="${sp.anh}" alt="${sp.ten}" loading="lazy" />
+          ${anhPhuHtml}
+        </a>
       </div>
       <div class="thong-tin-sp">
-        <h3 class="ten-sp">${sp.ten}</h3>
+        <h3 class="ten-sp"><a href="chi-tiet-san-pham.html?id=${sp.id}">${sp.ten}</a></h3>
         <div class="thong-so-sp">${sp.thongSo}</div>
         ${trangThaiHtml}
         ${taoGiaHtml(sp)}
@@ -155,9 +157,11 @@ function taoTheSanPhamGon(sp) {
     <article class="the-sp-gon">
       <div class="anh-sp-gon">
         ${nhanHtml}
-        <img src="${sp.anh}" alt="${sp.ten}" loading="lazy" />
+        <a href="chi-tiet-san-pham.html?id=${sp.id}" class="lien-ket-anh-sp" title="Xem chi tiết ${sp.ten}">
+          <img src="${sp.anh}" alt="${sp.ten}" loading="lazy" />
+        </a>
       </div>
-      <h4 class="ten-sp-gon">${sp.ten}</h4>
+      <h4 class="ten-sp-gon"><a href="chi-tiet-san-pham.html?id=${sp.id}">${sp.ten}</a></h4>
       <div class="gia-sp-gon so-thang-hang">${dinhDangTien(sp.gia)}</div>
       ${taoHanhDongHtml(sp)}
     </article>
@@ -207,25 +211,27 @@ function hienThongBao(noiDung) {
   }, 2400);
 }
 
-function themVaoGio(id, event) {
+function themVaoGio(id, event, soLuong = 1, ghiChu = '') {
   if (event) event.stopPropagation();
   const sp = SAN_PHAM.find(item => item.id === id);
   if (!sp) return;
   const ds = layGioHang();
-  const hienCo = ds.find(item => item.id === id);
+  const hienCo = ds.find(item => item.id === id && (item.ghiChu || '') === (ghiChu || ''));
+  const themSl = Math.max(1, parseInt(soLuong, 10) || 1);
   if (hienCo) {
-    hienCo.soLuong += 1;
+    hienCo.soLuong += themSl;
   } else {
-    ds.push({ id, soLuong: 1 });
+    ds.push({ id, soLuong: themSl, ghiChu: ghiChu || '' });
   }
   luuGioHang(ds);
   veGioHang();
-  hienThongBao(`Đã thêm "${sp.ten}" vào giỏ hàng`);
+  const nhanPhu = ghiChu ? ` (${ghiChu})` : '';
+  hienThongBao(`Đã thêm "${sp.ten}"${nhanPhu} vào giỏ hàng`);
 }
 
-function capNhatSoLuongGio(id, delta) {
+function capNhatSoLuongGio(id, delta, ghiChu = '') {
   const ds = layGioHang();
-  const idx = ds.findIndex(item => item.id === id);
+  const idx = ds.findIndex(item => item.id === id && (item.ghiChu || '') === (ghiChu || ''));
   if (idx === -1) return;
   ds[idx].soLuong += delta;
   if (ds[idx].soLuong <= 0) {
@@ -235,8 +241,8 @@ function capNhatSoLuongGio(id, delta) {
   veGioHang();
 }
 
-function xoaKhoiGio(id) {
-  const ds = layGioHang().filter(item => item.id !== id);
+function xoaKhoiGio(id, ghiChu = '') {
+  const ds = layGioHang().filter(item => !(item.id === id && (item.ghiChu || '') === (ghiChu || '')));
   luuGioHang(ds);
   veGioHang();
 }
@@ -258,19 +264,22 @@ function veGioHang() {
     const sp = SAN_PHAM.find(p => p.id === item.id);
     if (!sp) return '';
     tongTien += sp.gia * item.soLuong;
+    const ghiChuEsc = String(item.ghiChu || '').replace(/'/g, "\\'");
+    const ghiChuHtml = item.ghiChu ? `<div style="font-size:11px;color:#555555;margin-bottom:2px;">Phiên bản: ${item.ghiChu}</div>` : '';
     return `
       <div class="muc-gio-hang">
         <img src="${sp.anh}" alt="${sp.ten}" />
         <div>
-          <div class="ten-muc-gio">${sp.ten}</div>
+          <div class="ten-muc-gio"><a href="chi-tiet-san-pham.html?id=${sp.id}">${sp.ten}</a></div>
+          ${ghiChuHtml}
           <div class="gia-muc-gio so-thang-hang">${dinhDangTien(sp.gia)}</div>
           <div class="dieu-khien-sl">
             <div class="nhom-nut-sl">
-              <button type="button" onclick="capNhatSoLuongGio(${sp.id}, -1)" aria-label="Giảm">−</button>
+              <button type="button" onclick="capNhatSoLuongGio(${sp.id}, -1, '${ghiChuEsc}')" aria-label="Giảm">−</button>
               <span>${item.soLuong}</span>
-              <button type="button" onclick="capNhatSoLuongGio(${sp.id}, 1)" aria-label="Tăng">+</button>
+              <button type="button" onclick="capNhatSoLuongGio(${sp.id}, 1, '${ghiChuEsc}')" aria-label="Tăng">+</button>
             </div>
-            <button type="button" class="nut-xoa-muc-gio" onclick="xoaKhoiGio(${sp.id})">Xóa</button>
+            <button type="button" class="nut-xoa-muc-gio" onclick="xoaKhoiGio(${sp.id}, '${ghiChuEsc}')">Xóa</button>
           </div>
         </div>
       </div>

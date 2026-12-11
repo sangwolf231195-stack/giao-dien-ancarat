@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancarat - Hướng dẫn chọn Size Nhẫn (V3 - Chuẩn thước xưởng)</title>
+</head>
+<body style="margin:0;padding:12px;background:#f2f2f2;">
+
+<!-- BEGIN: ANCARAT MODULE 1 - SIZE NHẪN (V3 CALIBRATED) -->
+<div id="anc-ring-guide" class="anc-rg">
+  <style>
+    #anc-ring-guide {
+      --red: #7A0019;
+      --red-soft: #FAF2F4;
+      --bk: #000000;
+      --txt: #1A1A1A;
+      --muted: #5C5C5C;
+      --bd: #E5DADE;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      overflow: hidden;
+      color: var(--txt);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+      box-sizing: border-box;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #anc-ring-guide * { box-sizing: border-box; }
+    #anc-ring-guide button { touch-action: manipulation; font-family: inherit; }
+
+    /* Header */
+    #anc-ring-guide .rg-hd {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 14px;
+      text-align: center;
+    }
+    #anc-ring-guide .rg-hd h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* 3 Tabs */
+    #anc-ring-guide .rg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+    }
+    #anc-ring-guide .rg-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-ring-guide .rg-tab.active {
+      background: #fff;
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    #anc-ring-guide .rg-tab-t {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #anc-ring-guide .rg-tab-s {
+      font-size: 10px;
+      color: #666;
+      background: #EFE9EB;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    #anc-ring-guide .rg-tab.active .rg-tab-s {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Body */
+    #anc-ring-guide .rg-body { padding: 12px; }
+    #anc-ring-guide .rg-panel { display: none; }
+    #anc-ring-guide .rg-panel.active { display: block; animation: ancFade .18s ease; }
+    @keyframes ancFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Custom Range Slider tối ưu chạm Mobile */
+    #anc-ring-guide input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #E7DCE0;
+      border-radius: 4px;
+      outline: none;
+      margin: 7px 0 3px;
+      cursor: pointer;
+    }
+    #anc-ring-guide input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    #anc-ring-guide input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* ===== TAB 1: ƯỚC LƯỢNG NHANH ===== */
+    #anc-ring-guide .est-top {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    #anc-ring-guide .hand-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 6px 4px 4px;
+      text-align: center;
+    }
+    #anc-ring-guide .hand-cap {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    #anc-ring-guide .hand-svg {
+      width: 100%;
+      max-width: 102px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    #anc-ring-guide .f-hit { cursor: pointer; }
+
+    #anc-ring-guide .est-right {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    #anc-ring-guide .lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bk);
+      margin-bottom: 3px;
+    }
+    #anc-ring-guide .seg { display: flex; gap: 4px; }
+    #anc-ring-guide .seg-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    #anc-ring-guide .btn-opt {
+      flex: 1;
+      height: 29px;
+      padding: 0 4px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-ring-guide .btn-opt.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-ring-guide .btn-cloth {
+      flex: 1;
+      height: 27px;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-ring-guide .btn-cloth.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+    #anc-ring-guide .btn-f.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    #anc-ring-guide .est-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    #anc-ring-guide .chip {
+      background: var(--bk);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-ring-guide .shape-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #anc-ring-guide .shape-row > span {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--bk);
+    }
+
+    /* ===== TAB 2: ĐO BẰNG GIẤY / CHỈ ===== */
+    #anc-ring-guide .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #anc-ring-guide .step-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    #anc-ring-guide .step-tag {
+      display: inline-block;
+      background: var(--bk);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+    #anc-ring-guide .step-card svg {
+      width: 100%;
+      max-width: 165px;
+      height: auto;
+      display: block;
+      margin: 0 auto 5px;
+    }
+    #anc-ring-guide .step-card p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--txt);
+      line-height: 1.35;
+    }
+
+    /* Stage đo tương tác */
+    #anc-ring-guide .stage {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #anc-ring-guide .ctrl-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    #anc-ring-guide .ctrl-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bk);
+    }
+    #anc-ring-guide .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--bk);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    #anc-ring-guide .st-btn {
+      width: 28px;
+      height: 26px;
+      border: none;
+      background: var(--bk);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #anc-ring-guide .st-btn:active { background: var(--red); }
+    #anc-ring-guide .st-val {
+      min-width: 62px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--red);
+      padding: 0 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-ring-guide .r-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hộp Kết quả */
+    #anc-ring-guide .res-box {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    #anc-ring-guide .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    #anc-ring-guide .res-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    #anc-ring-guide .res-size {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-ring-guide .res-metrics { display: flex; gap: 6px; }
+    #anc-ring-guide .metric {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+      min-width: 68px;
+    }
+    #anc-ring-guide .metric span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    #anc-ring-guide .metric strong {
+      font-size: 11.5px;
+      color: var(--bk);
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-ring-guide .res-note {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(122, 0, 25, 0.25);
+      font-size: 11px;
+      color: #2B2B2B;
+      line-height: 1.4;
+    }
+
+    /* Footer Drawers */
+    #anc-ring-guide .ft-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #anc-ring-guide .ft-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #FBF9FA;
+      color: var(--bk);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-ring-guide .ft-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-ring-guide .ft-drawer {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #FCFAFB;
+      overflow: hidden;
+    }
+    #anc-ring-guide .ft-drawer.open { display: block; animation: ancFade .18s ease; }
+    #anc-ring-guide .tips-list {
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--txt);
+    }
+    #anc-ring-guide .tips-list div { margin-bottom: 5px; }
+    #anc-ring-guide .tips-list div:last-child { margin-bottom: 0; }
+    #anc-ring-guide .tips-list strong { color: var(--red); }
+
+    #anc-ring-guide .tbl-cap {
+      padding: 6px 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+      text-align: center;
+    }
+    #anc-ring-guide .tbl-wrap { max-height: 195px; overflow-y: auto; }
+    #anc-ring-guide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-ring-guide th {
+      position: sticky;
+      top: 0;
+      background: var(--bk);
+      color: #fff;
+      padding: 6px 4px;
+      font-weight: 600;
+    }
+    #anc-ring-guide td {
+      padding: 5px 4px;
+      text-align: center;
+      border-bottom: 1px solid #EFE7EA;
+    }
+    #anc-ring-guide tr:nth-child(even) td { background: #fff; }
+
+    @media (max-width: 350px) {
+      #anc-ring-guide .rg-body { padding: 10px 8px; }
+      #anc-ring-guide .est-top { grid-template-columns: 96px 1fr; gap: 8px; }
+      #anc-ring-guide .rg-tab-t { font-size: 11px; }
+      #anc-ring-guide .res-size { font-size: 19px; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="rg-hd">
+    <h2>Hướng dẫn chọn Size Nhẫn</h2>
+  </div>
+
+  <!-- 3 TABS -->
+  <div class="rg-tabs" role="tablist">
+    <button type="button" class="rg-tab active" data-tab="estimate" role="tab">
+      <span class="rg-tab-t">1. Ước lượng</span>
+      <span class="rg-tab-s">Không cần thước</span>
+    </button>
+    <button type="button" class="rg-tab" data-tab="paper" role="tab">
+      <span class="rg-tab-t">2. Giấy / Chỉ</span>
+      <span class="rg-tab-s">Chuẩn thước ni</span>
+    </button>
+    <button type="button" class="rg-tab" data-tab="ring" role="tab">
+      <span class="rg-tab-t">3. Nhẫn có sẵn</span>
+      <span class="rg-tab-s">Đo lòng nhẫn</span>
+    </button>
+  </div>
+
+  <div class="rg-body">
+    <!-- ==================== TAB 1: ƯỚC LƯỢNG NHANH ==================== -->
+    <div class="rg-panel active" data-panel="estimate">
+      <div class="est-top">
+        <!-- Bàn tay tương tác chọn ngón -->
+        <div class="hand-card">
+          <div class="hand-cap">Chạm chọn ngón</div>
+          <svg class="hand-svg" viewBox="0 0 180 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 198 L47 148 C43 130 37 116 35 102 L28 66 C26 58 37 55 41 64 L50 96 L53 95 L53 35 C53 26 65 26 65 35 L67 90 L72 89 L76 20 C77 11 90 11 90 20 L90 88 L95 90 L102 32 C103 23 116 25 114 34 L109 100 L114 107 C124 98 136 86 145 81 C153 77 159 86 152 95 L133 128 C126 142 122 158 119 198" fill="#FFFDFD" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="34" cy="65" rx="4" ry="5.5" transform="rotate(-12 34 65)" fill="#FAF2F4" stroke="#bbb" stroke-width="0.9"/>
+            <ellipse cx="59" cy="34" rx="4.5" ry="6" fill="#FAF2F4" stroke="#bbb" stroke-width="0.9"/>
+            <ellipse cx="83" cy="19" rx="5" ry="6.5" fill="#FAF2F4" stroke="#bbb" stroke-width="0.9"/>
+            <ellipse cx="108" cy="32" rx="4.5" ry="6" transform="rotate(6 108 32)" fill="#FAF2F4" stroke="#bbb" stroke-width="0.9"/>
+
+            <g class="f-hit" data-finger="pinky">
+              <rect x="20" y="54" width="26" height="54" fill="transparent"/>
+              <g data-rmark="pinky" opacity="0.16">
+                <rect x="35" y="83" width="15" height="6" rx="3" transform="rotate(-14 35 83)" fill="#7A0019"/>
+              </g>
+            </g>
+            <g class="f-hit" data-finger="ring">
+              <rect x="49" y="24" width="21" height="72" fill="transparent"/>
+              <g data-rmark="ring" opacity="1">
+                <rect x="51" y="75" width="18" height="6.5" rx="3.2" fill="#7A0019"/>
+                <polygon points="60,70 63.5,75 60,80 56.5,75" fill="#fff" stroke="#7A0019" stroke-width="1.2"/>
+              </g>
+            </g>
+            <g class="f-hit" data-finger="middle">
+              <rect x="73" y="10" width="20" height="82" fill="transparent"/>
+              <g data-rmark="middle" opacity="0.16">
+                <rect x="74" y="73" width="18" height="6.5" rx="3.2" fill="#7A0019"/>
+              </g>
+            </g>
+            <g class="f-hit" data-finger="index">
+              <rect x="96" y="22" width="24" height="76" fill="transparent"/>
+              <g data-rmark="index" opacity="0.16">
+                <rect x="96" y="77" width="17" height="6.5" rx="3.2" transform="rotate(6 96 77)" fill="#7A0019"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bộ chọn nhanh -->
+        <div class="est-right">
+          <div>
+            <div class="lbl"><span>Giới tính</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt active" data-gender="female">Nữ</button>
+              <button type="button" class="btn-opt" data-gender="male">Nam</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Ngón đeo nhẫn</span></div>
+            <div class="seg-2x2">
+              <button type="button" class="btn-opt btn-f active" data-fbtn="ring">Áp út</button>
+              <button type="button" class="btn-opt btn-f" data-fbtn="middle">Giữa</button>
+              <button type="button" class="btn-opt btn-f" data-fbtn="index">Trỏ</button>
+              <button type="button" class="btn-opt btn-f" data-fbtn="pinky">Út</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Chọn nhanh theo Size đồ</span></div>
+            <div class="seg">
+              <button type="button" class="btn-cloth" data-cl="XS">XS</button>
+              <button type="button" class="btn-cloth" data-cl="S">S</button>
+              <button type="button" class="btn-cloth active" data-cl="M">M</button>
+              <button type="button" class="btn-cloth" data-cl="L">L</button>
+              <button type="button" class="btn-cloth" data-cl="XL">XL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chiều cao & Cân nặng -->
+      <div class="est-sliders">
+        <div>
+          <div class="lbl"><span>Chiều cao</span><span class="chip" data-el="e-hval">158 cm</span></div>
+          <input type="range" data-el="e-h" min="145" max="188" step="1" value="158">
+        </div>
+        <div>
+          <div class="lbl"><span>Cân nặng</span><span class="chip" data-el="e-wval">50 kg</span></div>
+          <input type="range" data-el="e-w" min="36" max="95" step="1" value="50">
+        </div>
+      </div>
+
+      <!-- Dáng ngón tay -->
+      <div class="shape-row">
+        <span>Dáng ngón:</span>
+        <div class="seg" style="flex:1;">
+          <button type="button" class="btn-opt" data-shape="-1">Thon</button>
+          <button type="button" class="btn-opt active" data-shape="0">Cân đối</button>
+          <button type="button" class="btn-opt" data-shape="1.2">Khớp to</button>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 1 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag" data-el="e-flbl">Ngón áp út • Nữ</div>
+            <div class="res-size" data-el="e-size">Size 8 – 9</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Chu vi (~)</span><strong data-el="e-circ">49 mm</strong></div>
+            <div class="metric"><span>Đường kính</span><strong data-el="e-diam">15.6 mm</strong></div>
+          </div>
+        </div>
+        <div class="res-note">Ước lượng tham khảo theo form tay người Việt. Để chốt ni chuẩn xác cho nhẫn cưới/nhẫn bản dày, hãy đo bằng <strong>Cách 2</strong> hoặc nhắn nhân viên tư vấn.</div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: ĐO BẰNG GIẤY / CHỈ ==================== -->
+    <div class="rg-panel" data-panel="paper">
+      <div class="step-grid">
+        <div class="step-card">
+          <span class="step-tag">Bước 1: Quấn &amp; Đánh dấu</span>
+          <svg viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M56 94 L56 26 C56 12 63 6 74 6 C85 6 92 12 92 26 L92 94" fill="#fff" stroke="#000" stroke-width="1.6"/>
+            <path d="M65 24 C65 14 69 10 74 10 C79 10 83 14 83 24 C79 27 69 27 65 24 Z" fill="#FAF2F4" stroke="#000" stroke-width="1"/>
+            <path d="M64 43 Q74 46 84 43" stroke="#ccc" stroke-width="1.1"/>
+            <path d="M54 61 C54 65 63 67 74 67 C85 67 94 65 94 61 L94 72 C94 76 85 78 74 78 C63 78 54 76 54 72 Z" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.6"/>
+            <path d="M94 62 L114 60 L114 70 L94 72" fill="#fff" stroke="#7A0019" stroke-width="1.3"/>
+            <line x1="87" y1="62" x2="87" y2="77" stroke="#7A0019" stroke-width="2.4"/>
+            <circle cx="87" cy="69.5" r="3" fill="#7A0019"/>
+            <g transform="translate(92, 34) rotate(28)">
+              <rect x="10" y="0" width="46" height="8" rx="2" fill="#000"/>
+              <polygon points="10,0 10,8 0,4" fill="#FAF2F4" stroke="#000" stroke-width="1.2"/>
+              <polygon points="3.5,2.6 3.5,5.4 0,4" fill="#7A0019"/>
+              <rect x="51" y="0" width="6" height="8" rx="1" fill="#7A0019"/>
+            </g>
+          </svg>
+          <p>Quấn giấy bản nhỏ (~5mm) sát ngón, <strong>đánh dấu điểm giao</strong>.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag">Bước 2: Đo thước (cm)</span>
+          <svg viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="16" x2="122" y2="16" stroke="#7A0019" stroke-width="1.6"/>
+            <polygon points="18,16 24,13 24,19" fill="#7A0019"/>
+            <polygon points="124,16 118,13 118,19" fill="#7A0019"/>
+            <rect x="46" y="7" width="50" height="16" rx="8" fill="#7A0019"/>
+            <text x="71" y="18" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Đo (cm)</text>
+            <rect x="18" y="30" width="144" height="13" rx="1.5" fill="#fff" stroke="#000" stroke-width="1.3"/>
+            <rect x="18" y="30" width="106" height="13" fill="#FAF2F4"/>
+            <line x1="124" y1="27" x2="124" y2="85" stroke="#7A0019" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="10" y="48" width="160" height="32" rx="3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+            <g stroke="#000" stroke-width="1.1">
+              <line x1="18" y1="48" x2="18" y2="61"/><line x1="39" y1="48" x2="39" y2="61"/>
+              <line x1="60" y1="48" x2="60" y2="61"/><line x1="81" y1="48" x2="81" y2="61"/>
+              <line x1="102" y1="48" x2="102" y2="61"/><line x1="123" y1="48" x2="123" y2="61"/>
+              <line x1="144" y1="48" x2="144" y2="61"/>
+              <line x1="28.5" y1="48" x2="28.5" y2="55"/><line x1="49.5" y1="48" x2="49.5" y2="55"/>
+              <line x1="70.5" y1="48" x2="70.5" y2="55"/><line x1="91.5" y1="48" x2="91.5" y2="55"/>
+              <line x1="112.5" y1="48" x2="112.5" y2="55"/><line x1="133.5" y1="48" x2="133.5" y2="55"/>
+              <line x1="154.5" y1="48" x2="154.5" y2="55"/>
+            </g>
+            <g font-size="9" font-weight="700" fill="#000" text-anchor="middle">
+              <text x="18" y="73">0</text><text x="39" y="73">1</text><text x="60" y="73">2</text>
+              <text x="81" y="73">3</text><text x="102" y="73">4</text><text x="123" y="73">5</text>
+              <text x="144" y="73">6</text>
+            </g>
+            <text x="160" y="73" font-size="8" fill="#555">cm</text>
+          </svg>
+          <p>Trải giấy lên thước từ vạch <strong>0 cm</strong> rồi kéo thanh trượt dưới.</p>
+        </div>
+      </div>
+
+      <!-- Thước động -->
+      <div class="stage">
+        <div class="ctrl-hd">
+          <span class="ctrl-lbl">Chiều dài dây đo được:</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-act="p-dec">−</button>
+            <span class="st-val" data-el="p-val">4.9 cm</span>
+            <button type="button" class="st-btn" data-act="p-inc">+</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 420 52" style="width:100%;height:auto;display:block;margin-bottom:4px;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="6" width="392" height="12" rx="2" fill="#EFE8EB"/>
+          <rect data-el="p-bar" x="14" y="6" width="274" height="12" rx="2" fill="#7A0019"/>
+          <rect x="8" y="21" width="404" height="26" rx="3" fill="#fff" stroke="#000" stroke-width="1.2"/>
+          <g data-el="p-ticks"></g>
+          <g data-el="p-pin" transform="translate(288,0)">
+            <polygon points="0,22 -4,16 4,16" fill="#000"/>
+            <line x1="0" y1="5" x2="0" y2="47" stroke="#7A0019" stroke-width="1.8"/>
+          </g>
+        </svg>
+        <input type="range" data-el="p-range" min="4.5" max="6.5" step="0.1" value="4.9">
+        <div class="r-marks">
+          <span>4.5 cm</span><span>4.9 (Nữ TB)</span><span>5.6 (Nam TB)</span><span>6.5 cm</span>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 2 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag">Size nhẫn (Chuẩn thước ni)</div>
+            <div class="res-size" data-el="p-size">Size 9</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Chu vi</span><strong data-el="p-circ">49 mm</strong></div>
+            <div class="metric"><span>Đường kính</span><strong data-el="p-diam">15.6 mm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="p-note"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: ĐO NHẪN CÓ SẴN ==================== -->
+    <div class="rg-panel" data-panel="ring">
+      <div class="stage">
+        <svg viewBox="0 0 400 148" style="width:100%;height:auto;display:block;margin:0 auto 6px;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ancGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6E5B8"/><stop offset="50%" stop-color="#D7B26A"/><stop offset="100%" stop-color="#A8823A"/>
+            </linearGradient>
+          </defs>
+          <circle data-el="d-outer" cx="200" cy="60" r="41" fill="url(#ancGold)" stroke="#000" stroke-width="1.4"/>
+          <circle data-el="d-inner" cx="200" cy="60" r="33" fill="#fff" stroke="#7A0019" stroke-width="1.8"/>
+          <line data-el="d-gl" x1="167" y1="60" x2="167" y2="112" stroke="#7A0019" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line data-el="d-gr" x1="233" y1="60" x2="233" y2="112" stroke="#7A0019" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line data-el="d-arrow" x1="170" y1="60" x2="230" y2="60" stroke="#7A0019" stroke-width="2"/>
+          <polygon data-el="d-al" points="167,60 174,56 174,64" fill="#7A0019"/>
+          <polygon data-el="d-ar" points="233,60 226,56 226,64" fill="#7A0019"/>
+          <rect x="171" y="50" width="58" height="20" rx="10" fill="#7A0019"/>
+          <text data-el="d-svg-txt" x="200" y="63.5" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">15.6 mm</text>
+
+          <rect x="4" y="10" width="124" height="32" rx="5" fill="#FAF2F4" stroke="#7A0019" stroke-width="1"/>
+          <text x="11" y="24" font-size="9.5" font-weight="700" fill="#7A0019">✓ ĐO LỌT LÒNG TRONG</text>
+          <text x="11" y="36" font-size="8.5" fill="#333">Tính mép trong lòng nhẫn</text>
+          <path d="M128 28 L168 44" stroke="#7A0019" stroke-width="1.1"/>
+
+          <rect x="272" y="10" width="124" height="32" rx="5" fill="#F4F4F4" stroke="#000" stroke-width="1"/>
+          <text x="279" y="24" font-size="9.5" font-weight="700" fill="#000">✕ KHÔNG TÍNH VIỀN</text>
+          <text x="279" y="36" font-size="8.5" fill="#444">Bỏ qua độ dày vỏ nhẫn</text>
+          <path d="M272 28 L239 42" stroke="#000" stroke-width="1.1"/>
+
+          <rect x="40" y="110" width="320" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-el="d-rticks"></g>
+        </svg>
+
+        <div class="ctrl-hd">
+          <span class="ctrl-lbl">Đường kính lọt lòng (mm):</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-act="d-dec">−</button>
+            <span class="st-val" data-el="d-val">15.6 mm</span>
+            <button type="button" class="st-btn" data-act="d-inc">+</button>
+          </div>
+        </div>
+        <input type="range" data-el="d-range" min="14.3" max="20.7" step="0.1" value="15.6">
+        <div class="r-marks">
+          <span>14.3 mm</span><span>15.6 (Nữ TB)</span><span>17.8 (Nam TB)</span><span>20.7 mm</span>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 3 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag">Size nhẫn (Chuẩn thước ni)</div>
+            <div class="res-size" data-el="d-size">Size 9</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Đường kính</span><strong data-el="d-diam">15.6 mm</strong></div>
+            <div class="metric"><span>Chu vi</span><strong data-el="d-circ">49 mm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="d-note"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER 2 NÚT MỞ GỌN -->
+    <div class="ft-bar">
+      <button type="button" class="ft-btn" data-drawer="tips">✦ 3 Lưu ý đo chuẩn</button>
+      <button type="button" class="ft-btn" data-drawer="table">▦ Bảng Size (5 – 25)</button>
+    </div>
+
+    <div class="ft-drawer" data-dbox="tips">
+      <div class="tips-list">
+        <div><strong>• Nhẫn bản dày (&gt; 4mm):</strong> Nên tăng thêm +1 size so với nhẫn mảnh để đeo không bị bí da.</div>
+        <div><strong>• Thời điểm đo chuẩn:</strong> Đo vào buổi chiều tối khi nhiệt độ cơ thể ổn định (tay lạnh ngón sẽ co nhỏ hơn).</div>
+        <div><strong>• Khớp ngón tay to:</strong> Đo cả khớp và gốc ngón rồi lấy số đo trung bình để luồn qua khớp dễ dàng.</div>
+      </div>
+    </div>
+
+    <div class="ft-drawer" data-dbox="table">
+      <div class="tbl-cap">Quy chuẩn theo thước ni xưởng: <strong>Size = Chu vi lòng (mm) − 40</strong></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Size (Ni)</th><th>Chu vi</th><th>Đường kính</th><th>Tham khảo</th></tr>
+          </thead>
+          <tbody data-el="full-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.getElementById('anc-ring-guide');
+  if (!root) return;
+
+  // Chuẩn 100% theo thước đo ni xưởng: Size = Chu vi (mm) - 40
+  const SIZE_TABLE = [
+    { s: 5,  mm: 45, d: 14.3, tag: 'Nữ ngón út / siêu nhỏ' },
+    { s: 6,  mm: 46, d: 14.6, tag: 'Nữ tay rất mảnh' },
+    { s: 7,  mm: 47, d: 15.0, tag: 'Nữ tay thon nhỏ' },
+    { s: 8,  mm: 48, d: 15.3, tag: 'Nữ áp út phổ biến' },
+    { s: 9,  mm: 49, d: 15.6, tag: 'Nữ áp út phổ biến nhất' },
+    { s: 10, mm: 50, d: 15.9, tag: 'Nữ áp út / giữa nhỏ' },
+    { s: 11, mm: 51, d: 16.2, tag: 'Nữ tiêu chuẩn / giữa' },
+    { s: 12, mm: 52, d: 16.6, tag: 'Nữ ngón giữa / tay đầy' },
+    { s: 13, mm: 53, d: 16.9, tag: 'Nữ ngón trỏ / tay đầy' },
+    { s: 14, mm: 54, d: 17.2, tag: 'Nữ tay to / Nam nhỏ' },
+    { s: 15, mm: 55, d: 17.5, tag: 'Nam áp út thon nhỏ' },
+    { s: 16, mm: 56, d: 17.8, tag: 'Nam áp út phổ biến' },
+    { s: 17, mm: 57, d: 18.1, tag: 'Nam áp út phổ biến nhất' },
+    { s: 18, mm: 58, d: 18.5, tag: 'Nam tiêu chuẩn' },
+    { s: 19, mm: 59, d: 18.8, tag: 'Nam ngón giữa / đầy' },
+    { s: 20, mm: 60, d: 19.1, tag: 'Nam ngón giữa / trỏ' },
+    { s: 21, mm: 61, d: 19.4, tag: 'Nam bàn tay lớn' },
+    { s: 22, mm: 62, d: 19.7, tag: 'Nam bàn tay lớn' },
+    { s: 23, mm: 63, d: 20.1, tag: 'Nam ngón to / ngoại cỡ' },
+    { s: 24, mm: 64, d: 20.4, tag: 'Ngoại cỡ' },
+    { s: 25, mm: 65, d: 20.7, tag: 'Ngoại cỡ' }
+  ];
+
+  const findByKey = (k, v) => SIZE_TABLE.reduce((a, b) => Math.abs(b[k] - v) < Math.abs(a[k] - v) ? b : a);
+  const findBySize = (sz) => SIZE_TABLE.find(x => x.s === Math.max(5, Math.min(25, Math.round(sz)))) || SIZE_TABLE[4];
+
+  // Đổ bảng quy đổi đầy đủ
+  root.querySelector('[data-el="full-table"]').innerHTML = SIZE_TABLE.map(x =>
+    `<tr><td><strong>Size ${x.s}</strong></td><td>${x.mm} mm</td><td>${x.d.toFixed(1)} mm</td><td>${x.tag}</td></tr>`
+  ).join('');
+
+  // Chuyển Tab chính
+  const tabs = root.querySelectorAll('.rg-tab');
+  const panels = root.querySelectorAll('.rg-panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === t.dataset.tab));
+  }));
+
+  // Footer Drawers
+  const ftBtns = root.querySelectorAll('.ft-btn');
+  const ftDrawers = root.querySelectorAll('.ft-drawer');
+  ftBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.drawer;
+    const isOn = btn.classList.contains('active');
+    ftBtns.forEach(b => b.classList.remove('active'));
+    ftDrawers.forEach(d => d.classList.remove('open'));
+    if (!isOn) {
+      btn.classList.add('active');
+      root.querySelector(`[data-dbox="${key}"]`).classList.add('open');
+    }
+  }));
+
+  // ==================== TAB 1: ƯỚC LƯỢNG NHANH (FORM TAY VIỆT) ====================
+  const PRESETS = {
+    female: { XS:{h:150,w:41}, S:{h:154,w:45}, M:{h:158,w:50}, L:{h:163,w:56}, XL:{h:167,w:63} },
+    male:   { XS:{h:162,w:50}, S:{h:166,w:55}, M:{h:170,w:62}, L:{h:175,w:70}, XL:{h:180,w:80} }
+  };
+  const FINGERS = {
+    pinky:  { name:'Ngón út',   off:-3.0 },
+    ring:   { name:'Ngón áp út', off:0 },
+    middle: { name:'Ngón giữa',  off:1.8 },
+    index:  { name:'Ngón trỏ',   off:2.2 }
+  };
+  let st = { gender:'female', finger:'ring', shape:0 };
+  const eH = root.querySelector('[data-el="e-h"]');
+  const eW = root.querySelector('[data-el="e-w"]');
+
+  function updateEst() {
+    const h = parseInt(eH.value, 10), w = parseInt(eW.value, 10);
+    root.querySelector('[data-el="e-hval"]').textContent = h + ' cm';
+    root.querySelector('[data-el="e-wval"]').textContent = w + ' kg';
+
+    // Hiệu chuẩn theo form tay nhỏ người Việt trên hệ thước Size = Chu vi (mm) - 40
+    const base = st.gender === 'female'
+      ? 6.4 + (w - 40) * 0.21 + (h - 150) * 0.05
+      : 13.4 + (w - 50) * 0.17 + (h - 162) * 0.05;
+    const raw = base + FINGERS[st.finger].off + st.shape;
+    const p = findBySize(raw);
+    const alt = raw >= p.s ? Math.min(25, p.s + 1) : Math.max(5, p.s - 1);
+    const lo = Math.min(p.s, alt), hi = Math.max(p.s, alt);
+
+    root.querySelector('[data-el="e-flbl"]').textContent = `${FINGERS[st.finger].name} • ${st.gender === 'female' ? 'Nữ' : 'Nam'}`;
+    root.querySelector('[data-el="e-size"]').textContent = lo === hi ? `Size ${lo}` : `Size ${lo} – ${hi}`;
+    root.querySelector('[data-el="e-circ"]').textContent = p.mm + ' mm';
+    root.querySelector('[data-el="e-diam"]').textContent = p.d.toFixed(1) + ' mm';
+
+    root.querySelectorAll('[data-rmark]').forEach(el => {
+      el.setAttribute('opacity', el.getAttribute('data-rmark') === st.finger ? '1' : '0.16');
+    });
+    root.querySelectorAll('[data-fbtn]').forEach(b => b.classList.toggle('active', b.dataset.fbtn === st.finger));
+  }
+
+  root.querySelectorAll('.f-hit').forEach(g => g.addEventListener('click', () => { st.finger = g.dataset.finger; updateEst(); }));
+  root.querySelectorAll('[data-fbtn]').forEach(b => b.addEventListener('click', () => { st.finger = b.dataset.fbtn; updateEst(); }));
+  root.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => {
+    st.gender = b.dataset.gender;
+    root.querySelectorAll('[data-gender]').forEach(x => x.classList.toggle('active', x === b));
+    const cl = (root.querySelector('.btn-cloth.active') || { dataset:{ cl:'M' } }).dataset.cl;
+    eH.value = PRESETS[st.gender][cl].h;
+    eW.value = PRESETS[st.gender][cl].w;
+    updateEst();
+  }));
+  root.querySelectorAll('.btn-cloth').forEach(b => b.addEventListener('click', () => {
+    root.querySelectorAll('.btn-cloth').forEach(x => x.classList.toggle('active', x === b));
+    eH.value = PRESETS[st.gender][b.dataset.cl].h;
+    eW.value = PRESETS[st.gender][b.dataset.cl].w;
+    updateEst();
+  }));
+  [eH, eW].forEach(inp => inp.addEventListener('input', () => {
+    root.querySelectorAll('.btn-cloth').forEach(x => x.classList.remove('active'));
+    updateEst();
+  }));
+  root.querySelectorAll('[data-shape]').forEach(b => b.addEventListener('click', () => {
+    st.shape = parseFloat(b.dataset.shape);
+    root.querySelectorAll('[data-shape]').forEach(x => x.classList.toggle('active', x === b));
+    updateEst();
+  }));
+  updateEst();
+
+  // ==================== TAB 2: ĐO BẰNG GIẤY / CHỈ ====================
+  let pTickHtml = '';
+  for (let mm = 0; mm <= 70; mm++) {
+    const x = 14 + (mm / 70) * 392;
+    const isCm = mm % 10 === 0, is5 = mm % 5 === 0 && !isCm;
+    const h = isCm ? 11 : (is5 ? 8 : 5);
+    pTickHtml += `<line x1="${x.toFixed(1)}" y1="21" x2="${x.toFixed(1)}" y2="${21 + h}" stroke="#000" stroke-width="${isCm ? 1.2 : 0.7}"/>`;
+    if (isCm) pTickHtml += `<text x="${x.toFixed(1)}" y="43" font-size="9.5" font-weight="700" fill="#000" text-anchor="middle">${mm / 10}${mm === 70 ? 'cm' : ''}</text>`;
+  }
+  root.querySelector('[data-el="p-ticks"]').innerHTML = pTickHtml;
+
+  const pRange = root.querySelector('[data-el="p-range"]');
+  function updatePaper() {
+    const cm = parseFloat(pRange.value);
+    const mm = Math.round(cm * 10);
+    const w = (cm / 7.0) * 392;
+    root.querySelector('[data-el="p-val"]').textContent = cm.toFixed(1) + ' cm';
+    root.querySelector('[data-el="p-bar"]').setAttribute('width', w.toFixed(1));
+    root.querySelector('[data-el="p-pin"]').setAttribute('transform', `translate(${(14 + w).toFixed(1)},0)`);
+
+    const m = findByKey('mm', mm);
+    root.querySelector('[data-el="p-size"]').textContent = 'Size ' + m.s;
+    root.querySelector('[data-el="p-circ"]').textContent = m.mm + ' mm';
+    root.querySelector('[data-el="p-diam"]').textContent = m.d.toFixed(1) + ' mm';
+    root.querySelector('[data-el="p-note"]').innerHTML = `Phân loại: <strong>${m.tag}</strong>. Nếu chọn nhẫn bản dày (&gt; 4mm), cân nhắc tăng lên <strong>Size ${Math.min(25, m.s + 1)}</strong>.`;
+  }
+  pRange.addEventListener('input', updatePaper);
+  root.querySelector('[data-act="p-dec"]').addEventListener('click', () => { pRange.value = Math.max(4.5, +(parseFloat(pRange.value) - 0.1).toFixed(1)); updatePaper(); });
+  root.querySelector('[data-act="p-inc"]').addEventListener('click', () => { pRange.value = Math.min(6.5, +(parseFloat(pRange.value) + 0.1).toFixed(1)); updatePaper(); });
+  updatePaper();
+
+  // ==================== TAB 3: ĐO NHẪN CÓ SẴN ====================
+  let dTickHtml = '';
+  for (let i = -34; i <= 34; i++) {
+    const x = 200 + i * 4.2;
+    if (x < 46 || x > 354) continue;
+    const is5 = i % 5 === 0;
+    dTickHtml += `<line x1="${x.toFixed(1)}" y1="110" x2="${x.toFixed(1)}" y2="${110 + (i === 0 ? 12 : (is5 ? 9 : 5))}" stroke="#000" stroke-width="${is5 ? 1.1 : 0.7}"/>`;
+  }
+  dTickHtml += `<text x="200" y="135" font-size="9" font-weight="700" fill="#555" text-anchor="middle">Thước kẻ (mm) — Đặt tâm nhẫn thẳng vạch thước</text>`;
+  root.querySelector('[data-el="d-rticks"]').innerHTML = dTickHtml;
+
+  const dRange = root.querySelector('[data-el="d-range"]');
+  function updateDiam() {
+    const mm = parseFloat(dRange.value);
+    const rIn = (mm * 4.2) / 2, rOut = rIn + 8;
+    const lx = 200 - rIn, rx = 200 + rIn;
+
+    root.querySelector('[data-el="d-val"]').textContent = mm.toFixed(1) + ' mm';
+    root.querySelector('[data-el="d-inner"]').setAttribute('r', rIn.toFixed(1));
+    root.querySelector('[data-el="d-outer"]').setAttribute('r', rOut.toFixed(1));
+    root.querySelector('[data-el="d-gl"]').setAttribute('x1', lx.toFixed(1));
+    root.querySelector('[data-el="d-gl"]').setAttribute('x2', lx.toFixed(1));
+    root.querySelector('[data-el="d-gr"]').setAttribute('x1', rx.toFixed(1));
+    root.querySelector('[data-el="d-gr"]').setAttribute('x2', rx.toFixed(1));
+    root.querySelector('[data-el="d-arrow"]').setAttribute('x1', (lx + 3).toFixed(1));
+    root.querySelector('[data-el="d-arrow"]').setAttribute('x2', (rx - 3).toFixed(1));
+    root.querySelector('[data-el="d-al"]').setAttribute('points', `${lx.toFixed(1)},60 ${(lx + 7).toFixed(1)},56 ${(lx + 7).toFixed(1)},64`);
+    root.querySelector('[data-el="d-ar"]').setAttribute('points', `${rx.toFixed(1)},60 ${(rx - 7).toFixed(1)},56 ${(rx - 7).toFixed(1)},64`);
+    root.querySelector('[data-el="d-svg-txt"]').textContent = mm.toFixed(1) + ' mm';
+
+    const m = findByKey('d', mm);
+    root.querySelector('[data-el="d-size"]').textContent = 'Size ' + m.s;
+    root.querySelector('[data-el="d-diam"]').textContent = mm.toFixed(1) + ' mm';
+    root.querySelector('[data-el="d-circ"]').textContent = m.mm + ' mm';
+    root.querySelector('[data-el="d-note"]').innerHTML = `Phân loại: <strong>${m.tag}</strong>. Đảm bảo nhẫn mẫu tròn đều, không móp méo khi đo.`;
+  }
+  dRange.addEventListener('input', updateDiam);
+  root.querySelector('[data-act="d-dec"]').addEventListener('click', () => { dRange.value = Math.max(14.3, +(parseFloat(dRange.value) - 0.1).toFixed(1)); updateDiam(); });
+  root.querySelector('[data-act="d-inc"]').addEventListener('click', () => { dRange.value = Math.min(20.7, +(parseFloat(dRange.value) + 0.1).toFixed(1)); updateDiam(); });
+  updateDiam();
+})();
+</script>
+<!-- END: ANCARAT MODULE 1 - SIZE NHẪN -->
+
+</body>
+</html>

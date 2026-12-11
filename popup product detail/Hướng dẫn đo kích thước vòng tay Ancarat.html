@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancarat - Hướng dẫn chọn Size Vòng Tay (V2 - Hiệu chỉnh tay Việt)</title>
+</head>
+<body style="margin:0;padding:12px;background:#f2f2f2;">
+
+<!-- BEGIN: ANCARAT MODULE 2 - SIZE VÒNG TAY (V2 CALIBRATED) -->
+<div id="anc-bracelet-guide" class="anc-bg">
+  <style>
+    #anc-bracelet-guide {
+      --red: #7A0019;
+      --red-soft: #FAF2F4;
+      --bk: #000000;
+      --txt: #1A1A1A;
+      --muted: #5C5C5C;
+      --bd: #E5DADE;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      overflow: hidden;
+      color: var(--txt);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+      box-sizing: border-box;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #anc-bracelet-guide * { box-sizing: border-box; }
+    #anc-bracelet-guide button { touch-action: manipulation; font-family: inherit; }
+
+    /* Header */
+    #anc-bracelet-guide .bg-hd {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 14px;
+      text-align: center;
+    }
+    #anc-bracelet-guide .bg-hd h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* 3 Tabs */
+    #anc-bracelet-guide .bg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+    }
+    #anc-bracelet-guide .bg-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-bracelet-guide .bg-tab.active {
+      background: #fff;
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    #anc-bracelet-guide .bg-tab-t {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #anc-bracelet-guide .bg-tab-s {
+      font-size: 10px;
+      color: #666;
+      background: #EFE9EB;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    #anc-bracelet-guide .bg-tab.active .bg-tab-s {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Body */
+    #anc-bracelet-guide .bg-body { padding: 12px; }
+    #anc-bracelet-guide .bg-panel { display: none; }
+    #anc-bracelet-guide .bg-panel.active { display: block; animation: ancBgFade .18s ease; }
+    @keyframes ancBgFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Custom Range Slider tối ưu chạm Mobile */
+    #anc-bracelet-guide input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #E7DCE0;
+      border-radius: 4px;
+      outline: none;
+      margin: 7px 0 3px;
+      cursor: pointer;
+    }
+    #anc-bracelet-guide input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    #anc-bracelet-guide input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* ===== TAB 1: ƯỚC LƯỢNG NHANH ===== */
+    #anc-bracelet-guide .est-top {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+    #anc-bracelet-guide .wrist-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #anc-bracelet-guide .wrist-cap {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    #anc-bracelet-guide .wrist-svg {
+      width: 100%;
+      max-width: 102px;
+      height: auto;
+      display: block;
+      margin: 2px auto;
+    }
+    #anc-bracelet-guide .wrist-sub {
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    #anc-bracelet-guide .est-right {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: space-between;
+    }
+    #anc-bracelet-guide .lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bk);
+      margin-bottom: 3px;
+    }
+    #anc-bracelet-guide .seg { display: flex; gap: 4px; }
+    #anc-bracelet-guide .btn-opt {
+      flex: 1;
+      height: 29px;
+      padding: 0 4px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    #anc-bracelet-guide .btn-opt.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-bracelet-guide .btn-type.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    #anc-bracelet-guide .btn-cloth {
+      flex: 1;
+      height: 27px;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-bracelet-guide .btn-cloth.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    #anc-bracelet-guide .est-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+    #anc-bracelet-guide .chip {
+      background: var(--bk);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    #anc-bracelet-guide .inline-row > span {
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 64px;
+      color: var(--bk);
+    }
+
+    /* ===== TAB 2: ĐO BẰNG GIẤY / CHỈ ===== */
+    #anc-bracelet-guide .mode-sw {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #anc-bracelet-guide .mode-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+    #anc-bracelet-guide .mode-btn small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    #anc-bracelet-guide .mode-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-bracelet-guide .mode-btn.active small { color: #d6d6d6; }
+
+    #anc-bracelet-guide .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #anc-bracelet-guide .step-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    #anc-bracelet-guide .step-tag {
+      display: inline-block;
+      background: var(--bk);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+    #anc-bracelet-guide .step-card svg {
+      width: 100%;
+      max-width: 165px;
+      height: auto;
+      display: block;
+      margin: 0 auto 5px;
+    }
+    #anc-bracelet-guide .step-card p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--txt);
+      line-height: 1.35;
+    }
+
+    /* Stage đo tương tác */
+    #anc-bracelet-guide .stage {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #anc-bracelet-guide .ctrl-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    #anc-bracelet-guide .ctrl-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bk);
+    }
+    #anc-bracelet-guide .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--bk);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    #anc-bracelet-guide .st-btn {
+      width: 28px;
+      height: 26px;
+      border: none;
+      background: var(--bk);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #anc-bracelet-guide .st-btn:active { background: var(--red); }
+    #anc-bracelet-guide .st-val {
+      min-width: 64px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--red);
+      padding: 0 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide .r-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide .fit-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--bd);
+    }
+    #anc-bracelet-guide .fit-pill {
+      flex: 1;
+      padding: 5px 4px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #anc-bracelet-guide .fit-pill.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Hộp Kết quả */
+    #anc-bracelet-guide .res-box {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    #anc-bracelet-guide .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    #anc-bracelet-guide .res-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    #anc-bracelet-guide .res-size {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide .res-metrics { display: flex; gap: 6px; }
+    #anc-bracelet-guide .metric {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+      min-width: 70px;
+    }
+    #anc-bracelet-guide .metric span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    #anc-bracelet-guide .metric strong {
+      font-size: 11.5px;
+      color: var(--bk);
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide .res-note {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(122, 0, 25, 0.25);
+      font-size: 11px;
+      color: #2B2B2B;
+      line-height: 1.4;
+    }
+
+    /* Footer Drawers */
+    #anc-bracelet-guide .ft-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #anc-bracelet-guide .ft-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #FBF9FA;
+      color: var(--bk);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-bracelet-guide .ft-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-bracelet-guide .ft-drawer {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #FCFAFB;
+      overflow: hidden;
+    }
+    #anc-bracelet-guide .ft-drawer.open { display: block; animation: ancBgFade .18s ease; }
+    #anc-bracelet-guide .tips-list {
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--txt);
+    }
+    #anc-bracelet-guide .tips-list div { margin-bottom: 5px; }
+    #anc-bracelet-guide .tips-list div:last-child { margin-bottom: 0; }
+    #anc-bracelet-guide .tips-list strong { color: var(--red); }
+
+    #anc-bracelet-guide .tbl-cap {
+      padding: 6px 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+      text-align: center;
+    }
+    #anc-bracelet-guide .tbl-wrap { max-height: 195px; overflow-y: auto; }
+    #anc-bracelet-guide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-bracelet-guide th {
+      position: sticky;
+      top: 0;
+      background: var(--bk);
+      color: #fff;
+      padding: 6px 4px;
+      font-weight: 600;
+    }
+    #anc-bracelet-guide td {
+      padding: 5px 4px;
+      text-align: center;
+      border-bottom: 1px solid #EFE7EA;
+    }
+    #anc-bracelet-guide tr:nth-child(even) td { background: #fff; }
+
+    @media (max-width: 350px) {
+      #anc-bracelet-guide .bg-body { padding: 10px 8px; }
+      #anc-bracelet-guide .est-top { grid-template-columns: 96px 1fr; gap: 8px; }
+      #anc-bracelet-guide .bg-tab-t { font-size: 11px; }
+      #anc-bracelet-guide .res-size { font-size: 18px; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="bg-hd">
+    <h2>Hướng dẫn chọn Size Vòng Tay</h2>
+  </div>
+
+  <!-- 3 TABS -->
+  <div class="bg-tabs" role="tablist">
+    <button type="button" class="bg-tab active" data-tab="estimate" role="tab">
+      <span class="bg-tab-t">1. Ước lượng</span>
+      <span class="bg-tab-s">Không cần thước</span>
+    </button>
+    <button type="button" class="bg-tab" data-tab="paper" role="tab">
+      <span class="bg-tab-t">2. Giấy / Chỉ</span>
+      <span class="bg-tab-s">Chuẩn nhất</span>
+    </button>
+    <button type="button" class="bg-tab" data-tab="existing" role="tab">
+      <span class="bg-tab-t">3. Vòng có sẵn</span>
+      <span class="bg-tab-s">Đo lòng vòng</span>
+    </button>
+  </div>
+
+  <div class="bg-body">
+    <!-- ==================== TAB 1 (MẶC ĐỊNH): ƯỚC LƯỢNG NHANH ==================== -->
+    <div class="bg-panel active" data-panel="estimate">
+      <div class="est-top">
+        <!-- Hình minh họa cổ tay & kiểu vòng thay đổi động -->
+        <div class="wrist-card">
+          <div class="wrist-cap" data-el="vis-cap">Vòng dây / Lắc</div>
+          <svg class="wrist-svg" viewBox="0 0 120 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M36 140 L39 86 C39 76 32 66 28 54 L23 36 C21 30 29 27 32 34 L38 52 L42 18 C43 11 52 11 53 18 L55 46 L59 12 C60 5 69 5 70 12 L71 46 L76 18 C77 11 86 12 85 19 L82 54 L88 46 C93 41 99 46 95 53 L83 78 C80 84 79 90 81 140" fill="#FFFDFD" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M42 84 Q45 88 42 92" stroke="#D0C4C8" stroke-width="1.2" stroke-linecap="round"/>
+
+            <!-- NHÓM 1: Vòng dây mềm / Lắc -->
+            <g data-vis="soft">
+              <path data-el="soft-arc" d="M37 92 Q60 103 81 92" stroke="#7A0019" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="48" cy="97" r="2.5" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.4"/>
+              <circle cx="71" cy="97" r="2.5" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.4"/>
+              <circle data-el="soft-charm" cx="60" cy="99" r="4.8" fill="#7A0019" stroke="#fff" stroke-width="1.2"/>
+              <circle data-el="soft-charm2" cx="60" cy="99" r="1.7" fill="#F6E5B8"/>
+            </g>
+
+            <!-- NHÓM 2: Vòng cứng -->
+            <g data-vis="hard" style="display:none;">
+              <path d="M35 89 C32 95 45 103 60 103 C75 103 86 95 83 89" stroke="#000" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+              <path d="M35 89 C32 95 45 103 60 103 C75 103 86 95 83 89" stroke="#D7B26A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+              <line x1="36" y1="115" x2="82" y2="115" stroke="#7A0019" stroke-width="1.3"/>
+              <polygon points="35,115 41,112 41,118" fill="#7A0019"/>
+              <polygon points="83,115 77,112 77,118" fill="#7A0019"/>
+              <rect x="44" y="120" width="32" height="14" rx="7" fill="#7A0019"/>
+              <text data-el="vis-ni" x="60" y="130" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">Ni 52</text>
+            </g>
+          </svg>
+          <div class="wrist-sub" data-el="vis-sub">Đeo ôm (+1.0cm)</div>
+        </div>
+
+        <!-- Bộ chọn nhanh -->
+        <div class="est-right">
+          <div>
+            <div class="lbl"><span>Giới tính</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt active" data-gender="female">Nữ</button>
+              <button type="button" class="btn-opt" data-gender="male">Nam</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Loại vòng muốn mua</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt btn-type active" data-btype="soft">Vòng mềm/Lắc</button>
+              <button type="button" class="btn-opt btn-type" data-btype="hard">Vòng cứng</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Chọn nhanh theo Size đồ</span></div>
+            <div class="seg">
+              <button type="button" class="btn-cloth" data-cl="XS">XS</button>
+              <button type="button" class="btn-cloth" data-cl="S">S</button>
+              <button type="button" class="btn-cloth active" data-cl="M">M</button>
+              <button type="button" class="btn-cloth" data-cl="L">L</button>
+              <button type="button" class="btn-cloth" data-cl="XL">XL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chiều cao & Cân nặng 2 cột -->
+      <div class="est-sliders">
+        <div>
+          <div class="lbl"><span>Chiều cao</span><span class="chip" data-el="e-hval">158 cm</span></div>
+          <input type="range" data-el="e-h" min="145" max="188" step="1" value="158">
+        </div>
+        <div>
+          <div class="lbl"><span>Cân nặng</span><span class="chip" data-el="e-wval">50 kg</span></div>
+          <input type="range" data-el="e-w" min="36" max="95" step="1" value="50">
+        </div>
+      </div>
+
+      <!-- Xương cổ tay -->
+      <div class="inline-row">
+        <span>Cổ tay:</span>
+        <div class="seg" style="flex:1;">
+          <button type="button" class="btn-opt" data-bone="-0.5">Xương nhỏ</button>
+          <button type="button" class="btn-opt active" data-bone="0">Cân đối</button>
+          <button type="button" class="btn-opt" data-bone="0.6">Đầy / To</button>
+        </div>
+      </div>
+
+      <!-- Độ rộng đeo (chỉ hiện khi chọn Vòng mềm / Lắc) -->
+      <div class="inline-row" data-el="fit-row">
+        <span>Kiểu đeo:</span>
+        <div class="seg" style="flex:1;">
+          <button type="button" class="btn-opt active" data-efit="1.0">Ôm vừa (+1.0cm)</button>
+          <button type="button" class="btn-opt" data-efit="2.0">Rủ / Mix Charm (+2.0cm)</button>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 1 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag" data-el="e-tag">Size vòng mềm • Nữ</div>
+            <div class="res-size" data-el="e-size">15 cm</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Cổ tay (~)</span><strong data-el="e-wrist">13.8 cm</strong></div>
+            <div class="metric"><span data-el="e-alt-lbl">Ni vòng cứng</span><strong data-el="e-alt-val">Ni 52 mm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="e-note"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: ĐO BẰNG GIẤY / CHỈ ==================== -->
+    <div class="bg-panel" data-panel="paper">
+      <div class="mode-sw">
+        <button type="button" class="mode-btn active" data-pmode="wrist">
+          Đo cổ tay
+          <small>Vòng dây, Lắc, Vòng mở khóa</small>
+        </button>
+        <button type="button" class="mode-btn" data-pmode="hand">
+          Đo khớp bàn tay
+          <small>Vòng cứng nguyên khối (không khóa)</small>
+        </button>
+      </div>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <span class="step-tag">Bước 1: Quấn &amp; Đánh dấu</span>
+          <!-- SVG 1A: Quấn cổ tay -->
+          <svg data-el="svg-wrist" viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26 L88 30 C106 31 124 22 142 18 C150 16 154 24 146 29 L126 38 L156 36 C164 36 164 44 156 46 L128 49 L154 54 C161 56 159 64 151 64 L124 61 L142 70 C148 73 144 81 136 78 L104 68 C94 65 86 65 6 70" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M62 28 C67 28 70 38 70 48 C70 58 67 68 62 68 L74 68 C79 68 82 58 82 48 C82 38 79 28 74 28 Z" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.6"/>
+            <line x1="65" y1="45" x2="79" y2="45" stroke="#7A0019" stroke-width="2.4"/>
+            <circle cx="72" cy="45" r="2.8" fill="#7A0019"/>
+            <g transform="translate(36, 12) rotate(36)">
+              <rect x="0" y="0" width="36" height="7" rx="1.5" fill="#000"/>
+              <polygon points="36,0 36,7 45,3.5" fill="#FAF2F4" stroke="#000" stroke-width="1.1"/>
+              <polygon points="41.5,2.2 41.5,4.8 45,3.5" fill="#7A0019"/>
+            </g>
+          </svg>
+          <!-- SVG 1B: Chụm 5 ngón tay đo vòng cứng nguyên khối -->
+          <svg data-el="svg-hand" style="display:none;" viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 34 L48 34 C66 34 86 24 108 26 C128 28 152 38 164 46 C168 49 165 56 158 56 C140 58 118 70 98 70 C78 70 64 62 48 62 L10 62" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M74 64 C92 54 114 48 134 50" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M112 36 C128 38 144 43 156 47" stroke="#bbb" stroke-width="1" stroke-linecap="round"/>
+            <path d="M88 26 C94 26 98 37 98 48 C98 59 94 70 88 70 L100 70 C106 70 110 59 110 48 C110 37 106 26 100 26 Z" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.6"/>
+            <line x1="91" y1="48" x2="107" y2="48" stroke="#7A0019" stroke-width="2.4"/>
+            <circle cx="99" cy="48" r="2.8" fill="#7A0019"/>
+            <text x="95" y="16" font-size="9" font-weight="700" fill="#7A0019" text-anchor="middle">Chụm 5 ngón, đo khớp to nhất</text>
+          </svg>
+          <p data-el="p-step1-txt">Quấn giấy <strong>sát xương cổ tay</strong> (không siết chặt) rồi đánh dấu điểm giao.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-tag">Bước 2: Đo thước (cm)</span>
+          <svg viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="18" y1="16" x2="132" y2="16" stroke="#7A0019" stroke-width="1.6"/>
+            <polygon points="16,16 22,13 22,19" fill="#7A0019"/>
+            <polygon points="134,16 128,13 128,19" fill="#7A0019"/>
+            <rect x="48" y="7" width="54" height="16" rx="8" fill="#7A0019"/>
+            <text x="75" y="18" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">Đo (cm)</text>
+            <rect x="16" y="30" width="148" height="13" rx="1.5" fill="#fff" stroke="#000" stroke-width="1.3"/>
+            <rect x="16" y="30" width="118" height="13" fill="#FAF2F4"/>
+            <line x1="134" y1="27" x2="134" y2="84" stroke="#7A0019" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="8" y="48" width="164" height="32" rx="3" fill="#fff" stroke="#000" stroke-width="1.4"/>
+            <g stroke="#000" stroke-width="1.1">
+              <line x1="16" y1="48" x2="16" y2="61"/><line x1="48" y1="48" x2="48" y2="61"/>
+              <line x1="80" y1="48" x2="80" y2="61"/><line x1="112" y1="48" x2="112" y2="61"/>
+              <line x1="144" y1="48" x2="144" y2="61"/>
+              <line x1="32" y1="48" x2="32" y2="55"/><line x1="64" y1="48" x2="64" y2="55"/>
+              <line x1="96" y1="48" x2="96" y2="55"/><line x1="128" y1="48" x2="128" y2="55"/>
+              <line x1="160" y1="48" x2="160" y2="55"/>
+            </g>
+            <g font-size="9" font-weight="700" fill="#000" text-anchor="middle">
+              <text x="16" y="73">0</text><text x="48" y="73">5</text>
+              <text x="80" y="73">10</text><text x="112" y="73">15</text>
+              <text x="144" y="73">20</text>
+            </g>
+            <text x="162" y="73" font-size="8" fill="#555">cm</text>
+          </svg>
+          <p>Trải giấy lên thước từ vạch <strong>0 cm</strong> rồi kéo thanh trượt bên dưới.</p>
+        </div>
+      </div>
+
+      <!-- Thước động 0 - 22 cm -->
+      <div class="stage">
+        <div class="ctrl-hd">
+          <span class="ctrl-lbl" data-el="p-lbl">Chu vi cổ tay đo sát:</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-act="p-dec">−</button>
+            <span class="st-val" data-el="p-val">14.0 cm</span>
+            <button type="button" class="st-btn" data-act="p-inc">+</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 420 52" style="width:100%;height:auto;display:block;margin-bottom:4px;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="6" width="392" height="12" rx="2" fill="#EFE8EB"/>
+          <rect data-el="p-bar" x="14" y="6" width="249" height="12" rx="2" fill="#7A0019"/>
+          <rect x="8" y="21" width="404" height="26" rx="3" fill="#fff" stroke="#000" stroke-width="1.2"/>
+          <g data-el="p-ticks"></g>
+          <g data-el="p-pin" transform="translate(263,0)">
+            <polygon points="0,22 -4,16 4,16" fill="#000"/>
+            <line x1="0" y1="5" x2="0" y2="47" stroke="#7A0019" stroke-width="1.8"/>
+          </g>
+        </svg>
+        <input type="range" data-el="p-range" min="11.5" max="20.5" step="0.5" value="14.0">
+        <div class="r-marks" data-el="p-marks">
+          <span>11.5 cm</span><span>13.8 (Nữ TB)</span><span>16.0 (Nam TB)</span><span>20.5 cm</span>
+        </div>
+
+        <div class="fit-pills" data-el="p-fit-wrap">
+          <button type="button" class="fit-pill active" data-pfit="1.0">Đeo ôm vừa (+1.0 cm)</button>
+          <button type="button" class="fit-pill" data-pfit="2.0">Thoải mái / Mix Charm (+2.0 cm)</button>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 2 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag" data-el="p-tag">Size vòng mềm gợi ý</div>
+            <div class="res-size" data-el="p-size">15 cm</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span data-el="p-m1-lbl">Cổ tay sát</span><strong data-el="p-m1-val">14.0 cm</strong></div>
+            <div class="metric"><span data-el="p-m2-lbl">Ni vòng cứng</span><strong data-el="p-m2-val">Ni 52 mm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="p-note"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: ĐO VÒNG CÓ SẴN ==================== -->
+    <div class="bg-panel" data-panel="existing">
+      <div class="stage">
+        <svg viewBox="0 0 400 152" style="width:100%;height:auto;display:block;margin:0 auto 6px;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ancBangleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6E5B8"/><stop offset="50%" stop-color="#D7B26A"/><stop offset="100%" stop-color="#A8823A"/>
+            </linearGradient>
+          </defs>
+          <circle data-el="d-outer" cx="200" cy="64" r="42" fill="url(#ancBangleGold)" stroke="#000" stroke-width="1.4"/>
+          <circle data-el="d-inner" cx="200" cy="64" r="35" fill="#fff" stroke="#7A0019" stroke-width="1.8"/>
+          <line data-el="d-gl" x1="165" y1="64" x2="165" y2="116" stroke="#7A0019" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line data-el="d-gr" x1="235" y1="64" x2="235" y2="116" stroke="#7A0019" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line data-el="d-arrow" x1="168" y1="64" x2="232" y2="64" stroke="#7A0019" stroke-width="2"/>
+          <polygon data-el="d-al" points="165,64 172,60 172,68" fill="#7A0019"/>
+          <polygon data-el="d-ar" points="235,64 228,60 228,68" fill="#7A0019"/>
+          <rect x="172" y="54" width="56" height="20" rx="10" fill="#7A0019"/>
+          <text data-el="d-svg-txt" x="200" y="67.5" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">52 mm</text>
+
+          <rect x="4" y="10" width="124" height="32" rx="5" fill="#FAF2F4" stroke="#7A0019" stroke-width="1"/>
+          <text x="11" y="24" font-size="9.5" font-weight="700" fill="#7A0019">✓ ĐO LỌT LÒNG TRONG</text>
+          <text x="11" y="36" font-size="8.5" fill="#333">Đặt thước ngang tâm vòng</text>
+          <path d="M128 28 L165 48" stroke="#7A0019" stroke-width="1.1"/>
+
+          <rect x="272" y="10" width="124" height="32" rx="5" fill="#F4F4F4" stroke="#000" stroke-width="1"/>
+          <text x="279" y="24" font-size="9.5" font-weight="700" fill="#000">✕ KHÔNG TÍNH VIỀN</text>
+          <text x="279" y="36" font-size="8.5" fill="#444">Trừ độ dày thân vòng</text>
+          <path d="M272 28 L242 46" stroke="#000" stroke-width="1.1"/>
+
+          <rect x="40" y="114" width="320" height="30" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g data-el="d-rticks"></g>
+        </svg>
+
+        <div class="ctrl-hd">
+          <span class="ctrl-lbl">Đường kính lọt lòng vòng (mm):</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-act="d-dec">−</button>
+            <span class="st-val" data-el="d-val">52 mm</span>
+            <button type="button" class="st-btn" data-act="d-inc">+</button>
+          </div>
+        </div>
+        <input type="range" data-el="d-range" min="46" max="64" step="1" value="52">
+        <div class="r-marks">
+          <span>46 mm</span><span>52 (Nữ TB)</span><span>58 (Nam TB)</span><span>64 mm</span>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 3 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag">Ni vòng chuẩn của bạn</div>
+            <div class="res-size" data-el="d-size">Ni 52 mm</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Chu vi lòng</span><strong data-el="d-circ">16.3 cm</strong></div>
+            <div class="metric"><span>Vòng mềm (~)</span><strong data-el="d-soft">15 cm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="d-note"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER 2 NÚT MỞ GỌN -->
+    <div class="ft-bar">
+      <button type="button" class="ft-btn" data-drawer="tips">✦ 3 Lưu ý chọn vòng</button>
+      <button type="button" class="ft-btn" data-drawer="table">▦ Bảng Size Vòng</button>
+    </div>
+
+    <div class="ft-drawer" data-dbox="tips">
+      <div class="tips-list">
+        <div><strong>• Phối thêm Charm:</strong> Nếu dự định xỏ từ 3 hạt Charm trở lên, hãy cộng thêm <strong>+1.5 đến +2.0 cm</strong> so với số đo sát cổ tay.</div>
+        <div><strong>• Vòng cứng hình Oval:</strong> Vòng bầu dục ôm dáng tay đẹp hơn vòng tròn; hãy đo chiều ngang dài nhất ở lòng trong.</div>
+        <div><strong>• Chọn cỡ hạt (Vòng đá/Bi vàng):</strong> Cổ tay nhỏ (&lt;14cm) hợp hạt <strong>6–8 mm</strong>; trung bình hợp <strong>8–10 mm</strong>; nam hợp <strong>10–12 mm</strong>.</div>
+      </div>
+    </div>
+
+    <div class="ft-drawer" data-dbox="table">
+      <div class="tbl-cap">Quy chuẩn form cổ tay Việt Nam (vòng mềm đã cộng +1.0 cm ôm vừa)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Cổ tay sát</th><th>Vòng mềm</th><th>Ni vòng cứng</th><th>Tham khảo</th></tr>
+          </thead>
+          <tbody data-el="full-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.getElementById('anc-bracelet-guide');
+  if (!root) return;
+
+  // Bảng chuẩn form cổ tay Việt Nam (đồng bộ công thức cả 3 tab)
+  const BRACELET_TABLE = [
+    { w: '12.5 – 12.8 cm', s: '14.0 cm', ni: 'Ni 48', tag: 'Nữ tay rất mảnh' },
+    { w: '13.0 – 13.4 cm', s: '14.5 cm', ni: 'Ni 50', tag: 'Nữ cổ tay nhỏ' },
+    { w: '13.5 – 14.0 cm', s: '15.0 cm', ni: 'Ni 52', tag: 'Nữ phổ biến nhất' },
+    { w: '14.2 – 14.6 cm', s: '15.5 cm', ni: 'Ni 54', tag: 'Nữ tiêu chuẩn' },
+    { w: '14.8 – 15.3 cm', s: '16.0 cm', ni: 'Ni 56', tag: 'Nữ đầy / Nam nhỏ' },
+    { w: '15.5 – 16.0 cm', s: '17.0 cm', ni: 'Ni 58', tag: 'Nam phổ biến nhất' },
+    { w: '16.2 – 16.8 cm', s: '17.5 cm', ni: 'Ni 60', tag: 'Nam tiêu chuẩn' },
+    { w: '17.0 – 17.5 cm', s: '18.5 cm', ni: 'Ni 62', tag: 'Nam cổ tay lớn' },
+    { w: '17.8+ cm',       s: '19.0 cm', ni: 'Ni 64', tag: 'Nam ngoại cỡ' }
+  ];
+
+  root.querySelector('[data-el="full-table"]').innerHTML = BRACELET_TABLE.map(x =>
+    `<tr><td>${x.w}</td><td><strong>${x.s}</strong></td><td><strong>${x.ni}</strong></td><td>${x.tag}</td></tr>`
+  ).join('');
+
+  // Helpers quy đổi nhất quán giữa cả 3 tab
+  const roundHalf = v => Math.round(v * 2) / 2;
+  const wristToNi = w => Math.max(46, Math.min(64, Math.round(((w + 2.4) * 10) / Math.PI)));
+  const handToNi  = h => Math.max(46, Math.min(64, Math.round((h * 10) / Math.PI)));
+  const niToSoft  = mm => roundHalf(((mm * Math.PI) / 10) - 2.4 + 1.0);
+  const getNiTag  = ni => {
+    if (ni <= 50) return 'Nữ cổ tay mảnh, nhỏ gọn';
+    if (ni <= 54) return 'Size Nữ phổ biến nhất';
+    if (ni <= 56) return 'Nữ cổ tay đầy hoặc Nam tay nhỏ';
+    if (ni <= 60) return 'Size Nam phổ biến nhất';
+    return 'Nam dáng cao to / cổ tay lớn';
+  };
+
+  // Chuyển Tab chính
+  const tabs = root.querySelectorAll('.bg-tab');
+  const panels = root.querySelectorAll('.bg-panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === t.dataset.tab));
+  }));
+
+  // Footer Drawers
+  const ftBtns = root.querySelectorAll('.ft-btn');
+  const ftDrawers = root.querySelectorAll('.ft-drawer');
+  ftBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.drawer;
+    const isOn = btn.classList.contains('active');
+    ftBtns.forEach(b => b.classList.remove('active'));
+    ftDrawers.forEach(d => d.classList.remove('open'));
+    if (!isOn) {
+      btn.classList.add('active');
+      root.querySelector(`[data-dbox="${key}"]`).classList.add('open');
+    }
+  }));
+
+  // ==================== TAB 1: ƯỚC LƯỢNG NHANH (FORM TAY VIỆT) ====================
+  const PRESETS = {
+    female: { XS:{h:150,w:41}, S:{h:154,w:45}, M:{h:158,w:50}, L:{h:163,w:56}, XL:{h:167,w:63} },
+    male:   { XS:{h:162,w:50}, S:{h:166,w:55}, M:{h:170,w:62}, L:{h:175,w:70}, XL:{h:180,w:80} }
+  };
+  let st = { gender:'female', btype:'soft', bone:0, fit:1.0 };
+  const eH = root.querySelector('[data-el="e-h"]');
+  const eW = root.querySelector('[data-el="e-w"]');
+
+  function updateEst() {
+    const h = parseInt(eH.value, 10), w = parseInt(eW.value, 10);
+    root.querySelector('[data-el="e-hval"]').textContent = h + ' cm';
+    root.querySelector('[data-el="e-wval"]').textContent = w + ' kg';
+
+    let wrist = st.gender === 'female'
+      ? 12.6 + (w - 40) * 0.10 + (h - 150) * 0.025 + st.bone
+      : 14.5 + (w - 50) * 0.095 + (h - 162) * 0.025 + st.bone;
+    wrist = Math.max(11.8, Math.min(20.0, wrist));
+
+    const softLen = roundHalf(wrist + st.fit);
+    const ni = wristToNi(wrist);
+
+    const isSoft = st.btype === 'soft';
+    root.querySelector('[data-vis="soft"]').style.display = isSoft ? '' : 'none';
+    root.querySelector('[data-vis="hard"]').style.display = isSoft ? 'none' : '';
+    root.querySelector('[data-el="fit-row"]').style.display = isSoft ? 'flex' : 'none';
+    root.querySelector('[data-el="vis-cap"]').textContent = isSoft ? 'Vòng dây / Lắc' : 'Vòng cứng (Ni)';
+    root.querySelector('[data-el="vis-ni"]').textContent = 'Ni ' + ni;
+
+    if (isSoft) {
+      const droop = st.fit > 1.5 ? 112 : 103;
+      const cy = st.fit > 1.5 ? 104 : 99;
+      root.querySelector('[data-el="soft-arc"]').setAttribute('d', `M37 92 Q60 ${droop} 81 92`);
+      root.querySelector('[data-el="soft-charm"]').setAttribute('cy', cy);
+      root.querySelector('[data-el="soft-charm2"]').setAttribute('cy', cy);
+      root.querySelector('[data-el="vis-sub"]').textContent = st.fit > 1.5 ? 'Đeo rủ (+2.0cm)' : 'Đeo ôm (+1.0cm)';
+
+      root.querySelector('[data-el="e-tag"]').textContent = `Size vòng mềm • ${st.gender === 'female' ? 'Nữ' : 'Nam'}`;
+      root.querySelector('[data-el="e-size"]').textContent = `${softLen} cm`;
+      root.querySelector('[data-el="e-wrist"]').textContent = wrist.toFixed(1) + ' cm';
+      root.querySelector('[data-el="e-alt-lbl"]').textContent = 'Ni vòng cứng';
+      root.querySelector('[data-el="e-alt-val"]').textContent = `Ni ${ni} mm`;
+      root.querySelector('[data-el="e-note"]').innerHTML = `Đã cộng <strong>+${st.fit.toFixed(1)} cm</strong> theo form cổ tay Việt. Muốn chốt size chuẩn tuyệt đối, đo thêm ở <strong>Cách 2</strong> hoặc nhắn nhân viên tư vấn.`;
+    } else {
+      root.querySelector('[data-el="vis-sub"]').textContent = 'Đường kính lòng';
+      root.querySelector('[data-el="e-tag"]').textContent = `Ni vòng cứng • ${st.gender === 'female' ? 'Nữ' : 'Nam'}`;
+      root.querySelector('[data-el="e-size"]').textContent = `Ni ${ni} – ${Math.min(64, ni + 1)}`;
+      root.querySelector('[data-el="e-wrist"]').textContent = wrist.toFixed(1) + ' cm';
+      root.querySelector('[data-el="e-alt-lbl"]').textContent = 'Vòng mềm (~)';
+      root.querySelector('[data-el="e-alt-val"]').textContent = `${roundHalf(wrist + 1.0)} cm`;
+      root.querySelector('[data-el="e-note"]').innerHTML = `Phân loại: <strong>${getNiTag(ni)}</strong>. Với vòng nguyên khối không chốt mở, nên đo khớp bàn tay ở <strong>Cách 2</strong> để luồn tay vừa vặn.`;
+    }
+  }
+
+  root.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => {
+    st.gender = b.dataset.gender;
+    root.querySelectorAll('[data-gender]').forEach(x => x.classList.toggle('active', x === b));
+    const cl = (root.querySelector('.btn-cloth.active') || { dataset:{ cl:'M' } }).dataset.cl;
+    eH.value = PRESETS[st.gender][cl].h;
+    eW.value = PRESETS[st.gender][cl].w;
+    updateEst();
+  }));
+  root.querySelectorAll('[data-btype]').forEach(b => b.addEventListener('click', () => {
+    st.btype = b.dataset.btype;
+    root.querySelectorAll('[data-btype]').forEach(x => x.classList.toggle('active', x === b));
+    updateEst();
+  }));
+  root.querySelectorAll('.btn-cloth').forEach(b => b.addEventListener('click', () => {
+    root.querySelectorAll('.btn-cloth').forEach(x => x.classList.toggle('active', x === b));
+    eH.value = PRESETS[st.gender][b.dataset.cl].h;
+    eW.value = PRESETS[st.gender][b.dataset.cl].w;
+    updateEst();
+  }));
+  [eH, eW].forEach(inp => inp.addEventListener('input', () => {
+    root.querySelectorAll('.btn-cloth').forEach(x => x.classList.remove('active'));
+    updateEst();
+  }));
+  root.querySelectorAll('[data-bone]').forEach(b => b.addEventListener('click', () => {
+    st.bone = parseFloat(b.dataset.bone);
+    root.querySelectorAll('[data-bone]').forEach(x => x.classList.toggle('active', x === b));
+    updateEst();
+  }));
+  root.querySelectorAll('[data-efit]').forEach(b => b.addEventListener('click', () => {
+    st.fit = parseFloat(b.dataset.efit);
+    root.querySelectorAll('[data-efit]').forEach(x => x.classList.toggle('active', x === b));
+    updateEst();
+  }));
+  updateEst();
+
+  // ==================== TAB 2: ĐO BẰNG GIẤY / CHỈ ====================
+  let pTickHtml = '';
+  for (let cm = 0; cm <= 22; cm += 0.5) {
+    const x = 14 + (cm / 22) * 392;
+    const isEven = cm % 2 === 0, isInt = cm % 1 === 0;
+    const h = isEven ? 11 : (isInt ? 8 : 5);
+    pTickHtml += `<line x1="${x.toFixed(1)}" y1="21" x2="${x.toFixed(1)}" y2="${21 + h}" stroke="#000" stroke-width="${isEven ? 1.2 : 0.7}"/>`;
+    if (isEven) pTickHtml += `<text x="${x.toFixed(1)}" y="43" font-size="8.5" font-weight="700" fill="#000" text-anchor="middle">${cm}${cm === 22 ? 'cm' : ''}</text>`;
+  }
+  root.querySelector('[data-el="p-ticks"]').innerHTML = pTickHtml;
+
+  let pMode = 'wrist', pFit = 1.0;
+  const pRange = root.querySelector('[data-el="p-range"]');
+
+  function updatePaper() {
+    const cm = parseFloat(pRange.value);
+    const w = (cm / 22) * 392;
+    root.querySelector('[data-el="p-val"]').textContent = cm.toFixed(1) + ' cm';
+    root.querySelector('[data-el="p-bar"]').setAttribute('width', w.toFixed(1));
+    root.querySelector('[data-el="p-pin"]').setAttribute('transform', `translate(${(14 + w).toFixed(1)},0)`);
+
+    if (pMode === 'wrist') {
+      const len = roundHalf(cm + pFit);
+      const ni = wristToNi(cm);
+      root.querySelector('[data-el="p-tag"]').textContent = 'Size vòng mềm gợi ý';
+      root.querySelector('[data-el="p-size"]').textContent = len + ' cm';
+      root.querySelector('[data-el="p-m1-lbl"]').textContent = 'Cổ tay sát';
+      root.querySelector('[data-el="p-m1-val"]').textContent = cm.toFixed(1) + ' cm';
+      root.querySelector('[data-el="p-m2-lbl"]').textContent = 'Ni vòng cứng';
+      root.querySelector('[data-el="p-m2-val"]').textContent = 'Ni ' + ni + ' mm';
+      root.querySelector('[data-el="p-note"]').innerHTML = `Đã cộng trừ hao <strong>+${pFit.toFixed(1)} cm</strong> giúp đeo êm tay, không hằn da. Với vòng dây tết rút, có thể tăng giảm linh hoạt mọi cỡ tay.`;
+    } else {
+      const ni = handToNi(cm);
+      root.querySelector('[data-el="p-tag"]').textContent = 'Ni vòng nguyên khối gợi ý';
+      root.querySelector('[data-el="p-size"]').textContent = 'Ni ' + ni + ' mm';
+      root.querySelector('[data-el="p-m1-lbl"]').textContent = 'Khớp bàn tay';
+      root.querySelector('[data-el="p-m1-val"]').textContent = cm.toFixed(1) + ' cm';
+      root.querySelector('[data-el="p-m2-lbl"]').textContent = 'Vòng mềm (~)';
+      root.querySelector('[data-el="p-m2-val"]').textContent = niToSoft(ni) + ' cm';
+      root.querySelector('[data-el="p-note"]').innerHTML = `Đường kính lọt lòng <strong>${ni} mm</strong> giúp luồn qua khớp tay vừa vặn. Phân loại: <strong>${getNiTag(ni)}</strong>.`;
+    }
+  }
+
+  root.querySelectorAll('[data-pmode]').forEach(b => b.addEventListener('click', () => {
+    pMode = b.dataset.pmode;
+    root.querySelectorAll('[data-pmode]').forEach(x => x.classList.toggle('active', x === b));
+    const isWrist = pMode === 'wrist';
+    root.querySelector('[data-el="svg-wrist"]').style.display = isWrist ? '' : 'none';
+    root.querySelector('[data-el="svg-hand"]').style.display = isWrist ? 'none' : '';
+    root.querySelector('[data-el="p-fit-wrap"]').style.display = isWrist ? 'flex' : 'none';
+    if (isWrist) {
+      pRange.min = 11.5; pRange.max = 20.5; pRange.step = 0.5; pRange.value = 14.0;
+      root.querySelector('[data-el="p-lbl"]').textContent = 'Chu vi cổ tay đo sát:';
+      root.querySelector('[data-el="p-step1-txt"]').innerHTML = 'Quấn giấy <strong>sát xương cổ tay</strong> (không siết chặt) rồi đánh dấu điểm giao.';
+      root.querySelector('[data-el="p-marks"]').innerHTML = '<span>11.5 cm</span><span>13.8 (Nữ TB)</span><span>16.0 (Nam TB)</span><span>20.5 cm</span>';
+    } else {
+      pRange.min = 14.5; pRange.max = 20.5; pRange.step = 0.2; pRange.value = 16.3;
+      root.querySelector('[data-el="p-lbl"]').textContent = 'Chu vi khớp bàn tay chụm:';
+      root.querySelector('[data-el="p-step1-txt"]').innerHTML = 'Chụm 5 ngón (ngón cái áp lòng), quấn giấy qua <strong>khớp rộng nhất</strong>.';
+      root.querySelector('[data-el="p-marks"]').innerHTML = '<span>14.5 cm</span><span>16.3 (Ni 52)</span><span>18.2 (Ni 58)</span><span>20.5 cm</span>';
+    }
+    updatePaper();
+  }));
+
+  root.querySelectorAll('[data-pfit]').forEach(b => b.addEventListener('click', () => {
+    pFit = parseFloat(b.dataset.pfit);
+    root.querySelectorAll('[data-pfit]').forEach(x => x.classList.toggle('active', x === b));
+    updatePaper();
+  }));
+
+  pRange.addEventListener('input', updatePaper);
+  root.querySelector('[data-act="p-dec"]').addEventListener('click', () => {
+    const step = parseFloat(pRange.step), min = parseFloat(pRange.min);
+    pRange.value = Math.max(min, +(parseFloat(pRange.value) - step).toFixed(1));
+    updatePaper();
+  });
+  root.querySelector('[data-act="p-inc"]').addEventListener('click', () => {
+    const step = parseFloat(pRange.step), max = parseFloat(pRange.max);
+    pRange.value = Math.min(max, +(parseFloat(pRange.value) + step).toFixed(1));
+    updatePaper();
+  });
+  updatePaper();
+
+  // ==================== TAB 3: ĐO VÒNG CÓ SẴN ====================
+  let dTickHtml = '';
+  for (let i = -34; i <= 34; i++) {
+    const x = 200 + i * 4.2;
+    if (x < 46 || x > 354) continue;
+    const is5 = i % 5 === 0;
+    dTickHtml += `<line x1="${x.toFixed(1)}" y1="114" x2="${x.toFixed(1)}" y2="${114 + (i === 0 ? 12 : (is5 ? 9 : 5))}" stroke="#000" stroke-width="${is5 ? 1.1 : 0.7}"/>`;
+  }
+  dTickHtml += `<text x="200" y="139" font-size="9" font-weight="700" fill="#555" text-anchor="middle">Thước kẻ (mm) — Căn thẳng đường kính lớn nhất</text>`;
+  root.querySelector('[data-el="d-rticks"]').innerHTML = dTickHtml;
+
+  const dRange = root.querySelector('[data-el="d-range"]');
+  function updateDiam() {
+    const mm = parseInt(dRange.value, 10);
+    const rIn = 30 + ((mm - 46) / 18) * 14;
+    const rOut = rIn + 7;
+    const lx = 200 - rIn, rx = 200 + rIn;
+
+    root.querySelector('[data-el="d-val"]').textContent = mm + ' mm';
+    root.querySelector('[data-el="d-inner"]').setAttribute('r', rIn.toFixed(1));
+    root.querySelector('[data-el="d-outer"]').setAttribute('r', rOut.toFixed(1));
+    root.querySelector('[data-el="d-gl"]').setAttribute('x1', lx.toFixed(1));
+    root.querySelector('[data-el="d-gl"]').setAttribute('x2', lx.toFixed(1));
+    root.querySelector('[data-el="d-gr"]').setAttribute('x1', rx.toFixed(1));
+    root.querySelector('[data-el="d-gr"]').setAttribute('x2', rx.toFixed(1));
+    root.querySelector('[data-el="d-arrow"]').setAttribute('x1', (lx + 3).toFixed(1));
+    root.querySelector('[data-el="d-arrow"]').setAttribute('x2', (rx - 3).toFixed(1));
+    root.querySelector('[data-el="d-al"]').setAttribute('points', `${lx.toFixed(1)},64 ${(lx + 7).toFixed(1)},60 ${(lx + 7).toFixed(1)},68`);
+    root.querySelector('[data-el="d-ar"]').setAttribute('points', `${rx.toFixed(1)},64 ${(rx - 7).toFixed(1)},60 ${(rx - 7).toFixed(1)},68`);
+    root.querySelector('[data-el="d-svg-txt"]').textContent = mm + ' mm';
+
+    const circ = (mm * Math.PI) / 10;
+    root.querySelector('[data-el="d-size"]').textContent = `Ni ${mm} mm`;
+    root.querySelector('[data-el="d-circ"]').textContent = circ.toFixed(1) + ' cm';
+    root.querySelector('[data-el="d-soft"]').textContent = niToSoft(mm) + ' cm';
+    root.querySelector('[data-el="d-note"]').innerHTML = `Phân loại: <strong>${getNiTag(mm)}</strong>. Với vòng bầu dục (Oval), hãy đo chiều ngang dài nhất của lòng trong.`;
+  }
+  dRange.addEventListener('input', updateDiam);
+  root.querySelector('[data-act="d-dec"]').addEventListener('click', () => { dRange.value = Math.max(46, parseInt(dRange.value, 10) - 1); updateDiam(); });
+  root.querySelector('[data-act="d-inc"]').addEventListener('click', () => { dRange.value = Math.min(64, parseInt(dRange.value, 10) + 1); updateDiam(); });
+  updateDiam();
+})();
+</script>
+<!-- END: ANCARAT MODULE 2 - SIZE VÒNG TAY -->
+
+</body>
+</html>

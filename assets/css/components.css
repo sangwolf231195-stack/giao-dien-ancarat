@@ -28,6 +28,12 @@
   border-bottom: 1px solid #F3EDE4;
 }
 
+.lien-ket-anh-sp {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .khung-anh-sp img {
   position: absolute;
   inset: 0;
@@ -152,6 +158,11 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 37px;
+}
+
+.ten-sp a:hover,
+.ten-sp-gon a:hover {
+  color: var(--color-primary);
 }
 
 .thong-so-sp {

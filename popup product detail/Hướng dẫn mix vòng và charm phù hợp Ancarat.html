@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancarat - Phối Vòng Mix &amp; Charm 24K Hợp Mệnh (V2 Mobile-First)</title>
+</head>
+<body style="margin:0;padding:12px;background:#f2f2f2;">
+
+<!-- BEGIN: ANCARAT MODULE CHARM V2 - PHỐI VÒNG MIX & 13 CHỦ ĐỀ -->
+<div id="anc-charm-guide" class="anc-cg">
+  <style>
+    #anc-charm-guide {
+      --red: #7A0019;
+      --red-soft: #FAF2F4;
+      --bk: #000000;
+      --txt: #1A1A1A;
+      --muted: #5C5C5C;
+      --bd: #E5DADE;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      overflow: hidden;
+      color: var(--txt);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+      box-sizing: border-box;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #anc-charm-guide * { box-sizing: border-box; }
+    #anc-charm-guide button { touch-action: manipulation; font-family: inherit; }
+
+    /* Header */
+    #anc-charm-guide .cg-hd {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 14px;
+      text-align: center;
+    }
+    #anc-charm-guide .cg-hd h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* 2 Tabs */
+    #anc-charm-guide .cg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+    }
+    #anc-charm-guide .cg-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 6px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-charm-guide .cg-tab.active {
+      background: #fff;
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    #anc-charm-guide .cg-tab-t {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #anc-charm-guide .cg-tab-s {
+      font-size: 10px;
+      color: #666;
+      background: #EFE9EB;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    #anc-charm-guide .cg-tab.active .cg-tab-s {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Body */
+    #anc-charm-guide .cg-body { padding: 12px; }
+    #anc-charm-guide .cg-panel { display: none; }
+    #anc-charm-guide .cg-panel.active { display: block; animation: ancCgFade .18s ease; }
+    @keyframes ancCgFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Hàng nhập Năm sinh (1960-2040) + Giới tính */
+    #anc-charm-guide .top-bar {
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    #anc-charm-guide .yr-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 3px 5px 3px 9px;
+    }
+    #anc-charm-guide .yr-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bk);
+      white-space: nowrap;
+    }
+    #anc-charm-guide .yr-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--bk);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    #anc-charm-guide .yr-btn {
+      width: 25px;
+      height: 25px;
+      border: none;
+      background: var(--bk);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-charm-guide .yr-btn:active { background: var(--red); }
+    #anc-charm-guide .yr-inp {
+      width: 52px;
+      height: 25px;
+      border: none;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--red);
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    #anc-charm-guide .yr-inp::-webkit-outer-spin-button,
+    #anc-charm-guide .yr-inp::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    #anc-charm-guide .seg { display: flex; gap: 4px; }
+    #anc-charm-guide .btn-opt {
+      flex: 1;
+      height: 29px;
+      padding: 0 4px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    #anc-charm-guide .btn-opt.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-charm-guide .btn-red.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Dải thông tin Can Chi + Nạp Âm */
+    #anc-charm-guide .menh-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--red-soft);
+      border: 1px solid rgba(122, 0, 25, 0.22);
+      border-radius: 8px;
+      padding: 5px 9px;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+    #anc-charm-guide .menh-main { min-width: 0; }
+    #anc-charm-guide .menh-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.25;
+    }
+    #anc-charm-guide .menh-nap {
+      display: block;
+      font-size: 10px;
+      color: #4A383C;
+      font-weight: 600;
+    }
+    #anc-charm-guide .menh-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bk);
+      background: #fff;
+      padding: 2px 7px;
+      border-radius: 12px;
+      border: 1px solid var(--bd);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Khung mô phỏng SVG nhỏ gọn */
+    #anc-charm-guide .stage {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+    }
+    #anc-charm-guide .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    #anc-charm-guide .stage-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--bk);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #anc-charm-guide .status-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #anc-charm-guide .status-pill.warn {
+      background: var(--bk);
+      color: #fff;
+    }
+
+    /* Lưới 6 màu gọn 3 cột x 2 hàng */
+    #anc-charm-guide .sec-lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--bk);
+      margin: 7px 0 4px;
+    }
+    #anc-charm-guide .sec-lbl span:last-child {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--red);
+    }
+    #anc-charm-guide .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    #anc-charm-guide .sw-card {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 5px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s;
+      min-width: 0;
+    }
+    #anc-charm-guide .sw-card.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+      box-shadow: inset 0 0 0 1px var(--red);
+    }
+    #anc-charm-guide .sw-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow: inset -1.5px -1.5px 3px rgba(0, 0, 0, 0.22), inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.45);
+    }
+    #anc-charm-guide .sw-info { min-width: 0; flex: 1; }
+    #anc-charm-guide .sw-name {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bk);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    #anc-charm-guide .sw-tag {
+      display: block;
+      font-size: 8.8px;
+      font-weight: 600;
+      color: var(--red);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hàng tùy chọn cỡ hạt / kiểu dây + nút đệm gọn 1 dòng */
+    #anc-charm-guide .opt-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    #anc-charm-guide .opt-row > span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--bk);
+      min-width: 52px;
+    }
+    #anc-charm-guide .sz-btn {
+      flex: 1;
+      height: 26px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-charm-guide .sz-btn.rec { border-color: rgba(122, 0, 25, 0.45); color: var(--red); }
+    #anc-charm-guide .sz-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    /* Thanh chọn nhanh 13 Chủ đề (cuộn ngang siêu gọn) */
+    #anc-charm-guide .theme-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 2px 0 6px;
+      margin-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #D7C5CA transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    #anc-charm-guide .theme-strip::-webkit-scrollbar { height: 4px; }
+    #anc-charm-guide .theme-strip::-webkit-scrollbar-thumb { background: #D7C5CA; border-radius: 4px; }
+    #anc-charm-guide .th-chip {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #anc-charm-guide .th-chip.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+
+    /* Nút gạt bảo vệ 1 dòng gọn */
+    #anc-charm-guide .guard-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #FCFAFB;
+      cursor: pointer;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    #anc-charm-guide .guard-toggle.active { border-color: var(--bk); background: #fff; }
+    #anc-charm-guide .guard-txt strong { display: block; font-size: 11px; color: var(--bk); }
+    #anc-charm-guide .guard-txt span { display: block; font-size: 9.5px; color: var(--muted); }
+    #anc-charm-guide .switch-ui {
+      width: 32px;
+      height: 18px;
+      border-radius: 12px;
+      background: #CFC5C9;
+      position: relative;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+    #anc-charm-guide .switch-ui::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    #anc-charm-guide .guard-toggle.active .switch-ui { background: var(--red); }
+    #anc-charm-guide .guard-toggle.active .switch-ui::after { transform: translateX(14px); }
+
+    /* Hộp Kết quả & Sao chép */
+    #anc-charm-guide .res-box {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+    #anc-charm-guide .res-note {
+      font-size: 11px;
+      color: #242424;
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+    #anc-charm-guide .copy-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 7px;
+      background: var(--bk);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-charm-guide .copy-btn:active,
+    #anc-charm-guide .copy-btn.copied { background: var(--red); }
+
+    /* ===== TAB 2: TRA CỨU 13 CHỦ ĐỀ THEO 5 MỤC ĐÍCH ĐEO ===== */
+    #anc-charm-guide .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+    #anc-charm-guide .goal-btn {
+      padding: 6px 2px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    #anc-charm-guide .goal-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    #anc-charm-guide .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+    #anc-charm-guide .cat-pill {
+      flex: 1 1 auto;
+      padding: 6px 8px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #FCFAFB;
+      color: var(--bk);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    #anc-charm-guide .cat-pill.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+
+    #anc-charm-guide .topic-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #anc-charm-guide .topic-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--bd);
+    }
+    #anc-charm-guide .topic-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      border: 1px solid rgba(122, 0, 25, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #anc-charm-guide .topic-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.25;
+    }
+    #anc-charm-guide .topic-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    #anc-charm-guide .topic-line {
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      color: var(--txt);
+    }
+    #anc-charm-guide .topic-line:last-child { margin-bottom: 0; }
+    #anc-charm-guide .topic-line strong { color: var(--bk); }
+
+    #anc-charm-guide .apply-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-charm-guide .apply-btn:active { background: var(--bk); }
+
+    #anc-charm-guide .all13-box {
+      margin-top: 9px;
+      padding: 8px 9px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #fff;
+    }
+    #anc-charm-guide .all13-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    #anc-charm-guide .all13-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    #anc-charm-guide .mini-tag {
+      padding: 3px 7px;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      background: #FCFAFB;
+      color: var(--txt);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #anc-charm-guide .mini-tag.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Footer 2 nút mở gọn */
+    #anc-charm-guide .ft-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    #anc-charm-guide .ft-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #FBF9FA;
+      color: var(--bk);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-charm-guide .ft-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-charm-guide .ft-drawer {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #FCFAFB;
+      overflow: hidden;
+    }
+    #anc-charm-guide .ft-drawer.open { display: block; animation: ancCgFade .18s ease; }
+    #anc-charm-guide .tips-list {
+      padding: 9px 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--txt);
+    }
+    #anc-charm-guide .tips-list div { margin-bottom: 5px; }
+    #anc-charm-guide .tips-list div:last-child { margin-bottom: 0; }
+    #anc-charm-guide .tips-list strong { color: var(--red); }
+
+    #anc-charm-guide .tbl-wrap { max-height: 190px; overflow-y: auto; }
+    #anc-charm-guide table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    #anc-charm-guide th {
+      position: sticky;
+      top: 0;
+      background: var(--bk);
+      color: #fff;
+      padding: 6px 4px;
+      font-weight: 600;
+    }
+    #anc-charm-guide td {
+      padding: 5px;
+      border-bottom: 1px solid #EFE7EA;
+      vertical-align: top;
+    }
+    #anc-charm-guide tr:nth-child(even) td { background: #fff; }
+
+    @media (max-width: 360px) {
+      #anc-charm-guide .cg-body { padding: 10px 8px; }
+      #anc-charm-guide .top-bar { grid-template-columns: 1fr 90px; gap: 5px; }
+      #anc-charm-guide .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+      #anc-charm-guide .goal-btn { font-size: 9.5px; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="cg-hd">
+    <h2>Phối Vòng Mix &amp; Charm 24K Hợp Mệnh</h2>
+  </div>
+
+  <!-- 2 TABS -->
+  <div class="cg-tabs" role="tablist">
+    <button type="button" class="cg-tab active" data-tab="mix" role="tab">
+      <span class="cg-tab-t">1. Phối vòng hợp Mệnh</span>
+      <span class="cg-tab-s">Tuổi 1960–2040 &amp; Màu sắc</span>
+    </button>
+    <button type="button" class="cg-tab" data-tab="topics" role="tab">
+      <span class="cg-tab-t">2. Chọn theo Chủ đề</span>
+      <span class="cg-tab-s">13 dòng Vòng Mix</span>
+    </button>
+  </div>
+
+  <div class="cg-body">
+    <!-- ==================== TAB 1: PHỐI VÒNG HỢP MỆNH ==================== -->
+    <div class="cg-panel active" data-panel="mix">
+      <!-- Năm sinh (1960-2040, mặc định 2000) & Giới tính -->
+      <div class="top-bar">
+        <div class="yr-wrap">
+          <span class="yr-lbl">Năm sinh:</span>
+          <div class="yr-ctrl">
+            <button type="button" class="yr-btn" data-act="yr-dec">−</button>
+            <input type="number" class="yr-inp" data-el="yr-inp" min="1960" max="2040" value="2000">
+            <button type="button" class="yr-btn" data-act="yr-inc">+</button>
+          </div>
+        </div>
+        <div class="seg">
+          <button type="button" class="btn-opt active" data-gender="female">Nữ</button>
+          <button type="button" class="btn-opt" data-gender="male">Nam</button>
+        </div>
+      </div>
+
+      <!-- Dải Can Chi + Nạp Âm chuẩn Lục Thập Hoa Giáp -->
+      <div class="menh-strip">
+        <div class="menh-main">
+          <span class="menh-name" data-el="menh-title">Mệnh Kim • Canh Thìn (2000)</span>
+          <span class="menh-nap" data-el="menh-nap">Nạp âm: Bạch Lạp Kim</span>
+        </div>
+        <span class="menh-sub" data-el="menh-gold">Rất hợp Vàng 24K ★</span>
+      </div>
+
+      <!-- Khung mô phỏng SVG 3 kiểu vòng thực tế -->
+      <div class="stage">
+        <div class="stage-top">
+          <span class="stage-title" data-el="vis-lbl">Mix Xen Kẽ • Thạch anh tóc vàng (6mm)</span>
+          <span class="status-pill" data-el="vis-pill">✓ Cân đối &amp; An toàn</span>
+        </div>
+        <svg viewBox="0 0 380 86" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ancV2Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2B2"/>
+              <stop offset="50%" stop-color="#E5B43B"/>
+              <stop offset="100%" stop-color="#9E6B0C"/>
+            </linearGradient>
+            <radialGradient id="ancV2Bead" cx="35%" cy="30%" r="70%">
+              <stop data-el="bg-hi" offset="0%" stop-color="#FFE999"/>
+              <stop data-el="bg-mid" offset="55%" stop-color="#D4A017"/>
+              <stop data-el="bg-lo" offset="100%" stop-color="#785605"/>
+            </radialGradient>
+            <radialGradient id="ancV2Spacer" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFF7D1"/>
+              <stop offset="65%" stop-color="#D9A52D"/>
+              <stop offset="100%" stop-color="#8C5E0B"/>
+            </radialGradient>
+          </defs>
+          <g data-el="bracelet-layer"></g>
+          <text data-el="svg-cap" x="190" y="79" font-size="9" font-weight="700" fill="#7A0019" text-anchor="middle">Vòng Mix Vàng 24K 999</text>
+        </svg>
+      </div>
+
+      <!-- Chọn 3 kiểu nền vòng -->
+      <div class="seg" style="margin-bottom:5px;">
+        <button type="button" class="btn-opt btn-red active" data-bmode="mix">Mix Xen Kẽ</button>
+        <button type="button" class="btn-opt btn-red" data-bmode="bead">Vòng Đá / Ngọc</button>
+        <button type="button" class="btn-opt btn-red" data-bmode="cord">Tết Dây Chỉ</button>
+      </div>
+
+      <!-- Lưới 6 màu hợp mệnh (3 cột x 2 hàng) -->
+      <div class="sec-lbl">
+        <span data-el="sw-lbl">6 màu Đá / Pháp lam hợp Mệnh Kim:</span>
+        <span>★ Tốt nhất</span>
+      </div>
+      <div class="swatch-grid" data-el="sw-grid"></div>
+
+      <!-- Cỡ hạt (cho Mix Xen Kẽ & Vòng Đá) -->
+      <div class="opt-row" data-el="bead-sz-row">
+        <span>Cỡ hạt:</span>
+        <div class="seg" style="flex:1;">
+          <button type="button" class="sz-btn" data-bsz="4">4mm</button>
+          <button type="button" class="sz-btn rec active" data-bsz="6">6mm ★</button>
+          <button type="button" class="sz-btn rec" data-bsz="8">8mm ★</button>
+          <button type="button" class="sz-btn" data-bsz="10">10mm</button>
+        </div>
+      </div>
+
+      <!-- Kiểu dây (cho Tết Dây Chỉ) -->
+      <div class="opt-row" data-el="cord-st-row" style="display:none;">
+        <span>Kiểu dây:</span>
+        <div class="seg" style="flex:1;">
+          <button type="button" class="btn-opt active" data-cst="braid">Dây bện (Chống xoay)</button>
+          <button type="button" class="btn-opt" data-cst="slim">Dây trơn mảnh</button>
+        </div>
+      </div>
+
+      <!-- Chọn nhanh 1 trong 13 Chủ đề Vòng Mix (cuộn ngang 1 dòng) -->
+      <div class="sec-lbl" style="margin-top:4px;">
+        <span>Chủ đề Charm yêu thích (13 dòng):</span>
+        <span data-el="active-th-lbl">Hoa - Thiên nhiên</span>
+      </div>
+      <div class="theme-strip" data-el="theme-strip"></div>
+
+      <!-- Nút gạt đệm bảo vệ vàng 24K mềm -->
+      <button type="button" class="guard-toggle active" data-el="guard-btn">
+        <div class="guard-txt">
+          <strong data-el="guard-title">Chêm Bi vàng / Khâu đệm hai bên Charm</strong>
+          <span data-el="guard-sub">Giữ form đẹp &amp; hạn chế va đập làm móp vàng 24K mềm</span>
+        </div>
+        <span class="switch-ui"></span>
+      </button>
+
+      <!-- Hộp Tư vấn & Sao chép cấu hình -->
+      <div class="res-box">
+        <div class="res-note" data-el="res-note"></div>
+        <button type="button" class="copy-btn" data-el="copy-btn">📋 Sao chép cấu hình gửi nhân viên tết vòng</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2 (PHƯƠNG ÁN B): 13 CHỦ ĐỀ & MỤC ĐÍCH ĐEO ==================== -->
+    <div class="cg-panel" data-panel="topics">
+      <!-- 5 Mục đích đeo -->
+      <div class="sec-lbl" style="margin-top:0;">
+        <span>Chọn mục đích đeo / tặng quà:</span>
+        <span>13 chủ đề</span>
+      </div>
+      <div class="goal-grid">
+        <button type="button" class="goal-btn active" data-goal="wealth">Tài lộc</button>
+        <button type="button" class="goal-btn" data-goal="peace">Bình an</button>
+        <button type="button" class="goal-btn" data-goal="love">Tình yêu</button>
+        <button type="button" class="goal-btn" data-goal="style">Thời trang</button>
+        <button type="button" class="goal-btn" data-goal="fun">Cá tính</button>
+      </div>
+
+      <!-- Các chủ đề con thuộc mục đích đang chọn -->
+      <div class="cat-pills" data-el="cat-pills"></div>
+
+      <!-- Thẻ tư vấn trực quan chủ đề -->
+      <div class="topic-card">
+        <div class="topic-head">
+          <div class="topic-ico" data-el="tp-ico"></div>
+          <div>
+            <div class="topic-title" data-el="tp-title">Tài lộc - Thần Tài</div>
+            <div class="topic-sub" data-el="tp-sub">Kinh doanh • Khai trương • Kích vượng tài khí</div>
+          </div>
+        </div>
+        <div class="topic-line"><strong>Charm tiêu biểu:</strong> <span data-el="tp-items"></span></div>
+        <div class="topic-line"><strong>Kiểu phối đẹp nhất:</strong> <span data-el="tp-pair"></span></div>
+        <div class="topic-line"><strong>Lưu ý chọn vòng:</strong> <span data-el="tp-tip"></span></div>
+      </div>
+
+      <button type="button" class="apply-btn" data-el="apply-topic">→ Áp dụng chủ đề này sang Phối vòng (Tab 1)</button>
+
+      <!-- Danh mục đầy đủ 13 chủ đề bấm nhanh -->
+      <div class="all13-box">
+        <div class="all13-lbl">Tra nhanh tất cả 13 dòng Vòng Mix:</div>
+        <div class="all13-wrap" data-el="all13-wrap"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER 2 NÚT MỞ GỌN -->
+    <div class="ft-bar">
+      <button type="button" class="ft-btn" data-drawer="gold">✦ Vàng 24K &amp; Ngũ hành</button>
+      <button type="button" class="ft-btn" data-drawer="table">▦ Bảng Màu 5 Mệnh</button>
+    </div>
+
+    <div class="ft-drawer" data-dbox="gold">
+      <div class="tips-list">
+        <div><strong>• Mệnh Kim, Thủy, Thổ:</strong> Hợp trực tiếp với Charm Vàng 24K (hành Kim), dễ phối đá/dây tương sinh để kích tài lộc.</div>
+        <div><strong>• Mệnh Mộc (Kim khắc Mộc):</strong> Phối Charm Vàng 24K cùng nền <strong>Đen / Xanh dương / Ngọc Lam (Thủy)</strong> tạo cầu nối <em>Kim → Thủy → Mộc</em> hài hòa.</div>
+        <div><strong>• Mệnh Hỏa (Hỏa khắc Kim):</strong> Phối cùng <strong>Ngọc Xanh lá (Mộc)</strong> hoặc <strong>Đỏ / Hồng / Tím (Hỏa)</strong> giúp vượng mệnh và "Hỏa luyện thành Kim" sinh tài.</div>
+      </div>
+    </div>
+
+    <div class="ft-drawer" data-dbox="table">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Mệnh</th><th>Đá / Ngọc / Pháp lam hợp</th><th>Màu dây tết</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Kim</strong></td><td>Tóc vàng, Mắt hổ, Trầm hương, Ngọc trai trắng, Xám bạc, Citrine</td><td>Vàng đồng, Nâu đất, Trắng kem, Xám, Đen</td></tr>
+            <tr><td><strong>Thủy</strong></td><td>Ngọc trai trắng, Aquamarine, Ngọc Lam, Obsidian đen, Xanh navy, Moonstone</td><td>Đen, Xanh dương, Xanh navy, Xám bạc, Trắng</td></tr>
+            <tr><td><strong>Hỏa</strong></td><td>Ngọc Cẩm thạch, Ngọc Bích xanh, Mã não đỏ, Garnet, Thạch anh hồng, Tím</td><td>Đỏ Bordeaux, Xanh lá, Hồng đất, Tím trầm, Nâu gỗ</td></tr>
+            <tr><td><strong>Thổ</strong></td><td>Mã não đỏ, Thạch anh hồng, Tím, Tóc vàng, Mắt hổ nâu, Trầm hương</td><td>Đỏ Bordeaux, Nâu đất, Vàng đồng, Tím, Cam đất</td></tr>
+            <tr><td><strong>Mộc</strong></td><td>Obsidian đen, Aquamarine, Xanh navy, Cẩm thạch, Ngọc Bích, Tóc xanh</td><td>Đen, Xanh navy, Xanh dương, Xanh lá, Nâu gỗ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.getElementById('anc-charm-guide');
+  if (!root) return;
+
+  // ==================== 1. LỤC THẬP HOA GIÁP CHUẨN (1960 - 2040) ====================
+  const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+  const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+  // 30 Nạp Âm theo thứ tự chuẩn (mỗi cặp 2 năm liên tiếp 1 Nạp Âm, gốc 1984 = Giáp Tý = index 0)
+  // m: 1=Kim, 2=Thủy, 3=Hỏa, 4=Thổ, 5=Mộc
+  const NAP_AM = [
+    { n:'Hải Trung Kim', m:1 },   { n:'Lư Trung Hỏa', m:3 },    { n:'Đại Lâm Mộc', m:5 },
+    { n:'Lộ Bàng Thổ', m:4 },     { n:'Kiếm Phong Kim', m:1 },  { n:'Sơn Đầu Hỏa', m:3 },
+    { n:'Giản Hạ Thủy', m:2 },    { n:'Thành Đầu Thổ', m:4 },   { n:'Bạch Lạp Kim', m:1 },
+    { n:'Dương Liễu Mộc', m:5 },  { n:'Tuyền Trung Thủy', m:2 },{ n:'Ốc Thượng Thổ', m:4 },
+    { n:'Tích Lịch Hỏa', m:3 },   { n:'Tùng Bách Mộc', m:5 },   { n:'Trường Lưu Thủy', m:2 },
+    { n:'Sa Trung Kim', m:1 },    { n:'Sơn Hạ Hỏa', m:3 },      { n:'Bình Địa Mộc', m:5 },
+    { n:'Bích Thượng Thổ', m:4 }, { n:'Kim Bạch Kim', m:1 },    { n:'Phú Đăng Hỏa', m:3 },
+    { n:'Thiên Hà Thủy', m:2 },   { n:'Đại Trạch Thổ', m:4 },   { n:'Thoa Xuyến Kim', m:1 },
+    { n:'Tang Đố Mộc', m:5 },     { n:'Đại Khê Thủy', m:2 },    { n:'Sa Trung Thổ', m:4 },
+    { n:'Thiên Thượng Hỏa', m:3 },{ n:'Thạch Lựu Mộc', m:5 },   { n:'Đại Hải Thủy', m:2 }
+  ];
+
+  function getCanChiNapAm(y) {
+    const idx = ((y - 1984) % 60 + 60) % 60;
+    const nap = NAP_AM[Math.floor(idx / 2)];
+    return {
+      canChi: `${CAN[idx % 10]} ${CHI[idx % 12]}`,
+      napAm: nap.n,
+      menhKey: nap.m,
+      data: MENH_DB[nap.m]
+    };
+  }
+
+  // ==================== 2. DỮ LIỆU 6 MÀU ĐÁ/NGỌC & 6 MÀU DÂY CHO 5 MỆNH ====================
+  const MENH_DB = {
+    1: {
+      name: 'Mệnh Kim',
+      goldRel: 'Rất hợp Vàng 24K ★',
+      logic: 'Vàng 24K thuộc hành <strong>Kim</strong> — tương hợp trực tiếp bản mệnh. Phối cùng nhóm màu <strong>Thổ (Vàng, Nâu)</strong> hoặc <strong>Kim (Trắng, Bạc)</strong> sẽ kích vượng tài lộc mạnh nhất.',
+      beads: [
+        { name:'Tóc vàng',     tag:'Tương sinh ★', hi:'#FFF0A8', mid:'#D4A017', lo:'#785605' },
+        { name:'Mắt hổ nâu',   tag:'Tương sinh ★', hi:'#D99F60', mid:'#8C5319', lo:'#3D2207' },
+        { name:'Citrine vàng', tag:'Tương sinh ★', hi:'#FFE57F', mid:'#E0A800', lo:'#8A6200' },
+        { name:'Trầm hương',   tag:'Tương sinh',   hi:'#AD7D56', mid:'#6B4423', lo:'#331E0D' },
+        { name:'Ngọc trai trắng', tag:'Tương hợp', hi:'#FFFFFF', mid:'#E5E2DA', lo:'#A6A197' },
+        { name:'Thạch anh khói',  tag:'Tương hợp', hi:'#BDBBB8', mid:'#787470', lo:'#3D3A37' }
+      ],
+      cords: [
+        { name:'Vàng đồng',  tag:'Tương sinh ★', hex:'#B88924' },
+        { name:'Nâu đất',    tag:'Tương sinh ★', hex:'#7A4B2A' },
+        { name:'Nâu cà phê', tag:'Tương sinh',   hex:'#4E3222' },
+        { name:'Trắng kem',  tag:'Tương hợp',    hex:'#CFC8BE' },
+        { name:'Xám bạc',    tag:'Tương hợp',    hex:'#7A8087' },
+        { name:'Đen tuyền',  tag:'Trung hòa',    hex:'#1E1E1E' }
+      ]
+    },
+    2: {
+      name: 'Mệnh Thủy',
+      goldRel: 'Kim sinh Thủy ★',
+      logic: '<strong>Kim sinh Thủy</strong> — Vàng 24K cực kỳ vượng khí cho người mệnh Thủy. Phối đẹp nhất với tông <strong>Trắng/Bạc (Kim)</strong> hoặc <strong>Xanh Lam, Ngọc Biển, Đen (Thủy)</strong>.',
+      beads: [
+        { name:'Ngọc trai trắng', tag:'Tương sinh ★', hi:'#FFFFFF', mid:'#E5E2DA', lo:'#A6A197' },
+        { name:'Đá Mặt trăng',    tag:'Tương sinh ★', hi:'#F5F8FC', mid:'#C5D2E0', lo:'#788799' },
+        { name:'Ngọc Lam / Pháp', tag:'Tương hợp ★',  hi:'#9EEAF7', mid:'#349EB8', lo:'#125669' },
+        { name:'Aquamarine',      tag:'Tương hợp ★',  hi:'#B8E6FA', mid:'#4DA3C9', lo:'#1D5A78' },
+        { name:'Sapphire / Navy', tag:'Tương hợp',    hi:'#5B84C4', mid:'#1E427A', lo:'#0C1D3B' },
+        { name:'Obsidian đen',    tag:'Tương hợp',    hi:'#6B7280', mid:'#23272E', lo:'#090A0D' }
+      ],
+      cords: [
+        { name:'Đen tuyền',  tag:'Tương hợp ★',  hex:'#1C1E21' },
+        { name:'Xanh dương', tag:'Tương hợp ★',  hex:'#1F5A8A' },
+        { name:'Xanh navy',  tag:'Tương hợp',    hex:'#162F52' },
+        { name:'Xanh ngọc',  tag:'Tương hợp',    hex:'#2A8296' },
+        { name:'Xám bạc',    tag:'Tương sinh ★', hex:'#868D96' },
+        { name:'Trắng kem',  tag:'Tương sinh',   hex:'#CFC8BE' }
+      ]
+    },
+    3: {
+      name: 'Mệnh Hỏa',
+      goldRel: 'Phối Mộc/Hỏa cân bằng',
+      logic: 'Mệnh Hỏa đeo Vàng 24K ("Hỏa luyện thành Kim" — sinh tài) hài hòa nhất khi phối cùng <strong>Ngọc Xanh lá (Mộc sinh Hỏa)</strong> hoặc tông <strong>Đỏ, Hồng, Tím</strong>.',
+      beads: [
+        { name:'Cẩm thạch xanh', tag:'Tương sinh ★', hi:'#7AD4A0', mid:'#2E8B57', lo:'#134228' },
+        { name:'Ngọc Bích xanh', tag:'Tương sinh ★', hi:'#52B37D', mid:'#1B6B40', lo:'#0B361F' },
+        { name:'Tóc xanh / Peridot', tag:'Tương sinh', hi:'#B4E37D', mid:'#6BA336', lo:'#335415' },
+        { name:'Mã não đỏ',      tag:'Tương hợp ★',  hi:'#E3546A', mid:'#9A142B', lo:'#4D0612' },
+        { name:'Thạch anh hồng', tag:'Tương hợp',    hi:'#FCD5E1', mid:'#DF8FA8', lo:'#9C4C66' },
+        { name:'Thạch anh tím',  tag:'Tương hợp',    hi:'#C29CE0', mid:'#784699', lo:'#3C1E52' }
+      ],
+      cords: [
+        { name:'Đỏ Bordeaux', tag:'Tương hợp ★',  hex:'#7A0019' },
+        { name:'Đỏ tươi',     tag:'Tương hợp ★',  hex:'#B81D24' },
+        { name:'Xanh lá đậm', tag:'Tương sinh ★', hex:'#1E6B43' },
+        { name:'Xanh rêu',    tag:'Tương sinh',   hex:'#4D6B3C' },
+        { name:'Tím trầm',    tag:'Tương hợp',    hex:'#613478' },
+        { name:'Hồng đất',    tag:'Tương hợp',    hex:'#B5687A' }
+      ]
+    },
+    4: {
+      name: 'Mệnh Thổ',
+      goldRel: 'Thổ sinh Kim ★',
+      logic: '<strong>Thổ sinh Kim</strong> — Charm Vàng 24K kích tài lộc mạnh; kết hợp thêm <strong>Đỏ, Hồng, Tím (Hỏa sinh Thổ)</strong> hoặc <strong>Vàng, Nâu</strong> giúp dưỡng bản mệnh vững chắc.',
+      beads: [
+        { name:'Mã não đỏ',      tag:'Tương sinh ★', hi:'#E3546A', mid:'#9A142B', lo:'#4D0612' },
+        { name:'Thạch anh hồng', tag:'Tương sinh ★', hi:'#FCD5E1', mid:'#DF8FA8', lo:'#9C4C66' },
+        { name:'Thạch anh tím',  tag:'Tương sinh ★', hi:'#C29CE0', mid:'#784699', lo:'#3C1E52' },
+        { name:'Tóc vàng',       tag:'Tương hợp',    hi:'#FFF0A8', mid:'#D4A017', lo:'#785605' },
+        { name:'Mắt hổ nâu',     tag:'Tương hợp',    hi:'#D99F60', mid:'#8C5319', lo:'#3D2207' },
+        { name:'Trầm hương',     tag:'Tương hợp',    hi:'#AD7D56', mid:'#6B4423', lo:'#331E0D' }
+      ],
+      cords: [
+        { name:'Đỏ Bordeaux', tag:'Tương sinh ★', hex:'#7A0019' },
+        { name:'Tím trầm',    tag:'Tương sinh ★', hex:'#613478' },
+        { name:'Hồng đất',    tag:'Tương sinh',   hex:'#B5687A' },
+        { name:'Nâu đất',     tag:'Tương hợp ★',  hex:'#7A4B2A' },
+        { name:'Vàng đồng',   tag:'Tương hợp',    hex:'#B88924' },
+        { name:'Cam đất',     tag:'Tương sinh',   hex:'#B8552E' }
+      ]
+    },
+    5: {
+      name: 'Mệnh Mộc',
+      goldRel: 'Cầu nối Thủy cân bằng',
+      logic: 'Kim khắc Mộc, nhưng khi phối Charm Vàng 24K trên nền <strong>Đen / Xanh Lam / Ngọc Biển (Thủy)</strong> sẽ tạo chuỗi <strong>Kim → Thủy → Mộc</strong> thông quan cực đẹp và vượng mệnh.',
+      beads: [
+        { name:'Obsidian đen',   tag:'Cầu nối ★', hi:'#6B7280', mid:'#23272E', lo:'#090A0D' },
+        { name:'Ngọc Lam / Pháp',tag:'Cầu nối ★', hi:'#9EEAF7', mid:'#349EB8', lo:'#125669' },
+        { name:'Aquamarine',     tag:'Cầu nối ★', hi:'#B8E6FA', mid:'#4DA3C9', lo:'#1D5A78' },
+        { name:'Sapphire / Navy',tag:'Cầu nối',   hi:'#5B84C4', mid:'#1E427A', lo:'#0C1D3B' },
+        { name:'Cẩm thạch xanh', tag:'Tương hợp', hi:'#7AD4A0', mid:'#2E8B57', lo:'#134228' },
+        { name:'Ngọc Bích xanh', tag:'Tương hợp', hi:'#52B37D', mid:'#1B6B40', lo:'#0B361F' }
+      ],
+      cords: [
+        { name:'Đen tuyền',  tag:'Cầu nối ★', hex:'#1C1E21' },
+        { name:'Xanh navy',  tag:'Cầu nối ★', hex:'#162F52' },
+        { name:'Xanh dương', tag:'Cầu nối ★', hex:'#1F5A8A' },
+        { name:'Xanh ngọc',  tag:'Cầu nối',   hex:'#2A8296' },
+        { name:'Xanh lá đậm',tag:'Tương hợp', hex:'#1E6B43' },
+        { name:'Nâu gỗ',     tag:'Tương hợp', hex:'#6E472B' }
+      ]
+    }
+  };
+
+  // ==================== 3. ĐỦ 13 CHỦ ĐỀ VÒNG MIX PHÂN NHÓM THEO 5 MỤC ĐÍCH ====================
+  const TOPICS = [
+    // Tài lộc (wealth)
+    {
+      id:'tailoc', goal:'wealth', name:'Tài lộc - Thần Tài',
+      sub:'Kinh doanh • Khai trương • Kích vượng tài khí',
+      recMode:'cord',
+      items:'Túi tiền, Kim nguyên bảo, Thỏi vàng, Đồng xu, Mèo Thần Tài, Bàn tính vàng.',
+      pair:'Tết dây chỉ Đỏ/Nâu bản bện hoặc Mix vòng đá Tóc vàng / Mắt hổ 6–8mm kèm 2 bi vàng chặn.',
+      tip:'Rất hợp chọn đeo vào dịp vía Thần Tài, đầu năm mới hoặc tặng đối tác làm ăn.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><path d="M4 13c0-3 3.5-5 8-5s8 2 8 5c0 4-3.5 6-8 6s-8-2-8-6z"/><path d="M8 9c0-2 1.8-4 4-4s4 2 4 4"/><line x1="12" y1="11" x2="12" y2="16"/></svg>`
+    },
+    {
+      id:'linhvat', goal:'wealth', name:'Linh vật may mắn',
+      sub:'Chiêu tài giữ lộc • Hộ mệnh đi xa',
+      recMode:'bead',
+      items:'Tỳ Hưu chiêu tài, Hồ Lô hút lộc, Thiềm Thừ, Cá Chép hóa rồng, Rồng phượng.',
+      pair:'Mix 1 Linh vật chủ đạo ở tâm cùng vòng đá hợp mệnh (6–8mm) hoặc dây tết nút chặn cố định.',
+      tip:'Nên chêm khâu/bi vàng hai bên Tỳ Hưu để linh vật hướng đúng chiều và không bị đá cứng làm móp.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 14c1-3 7-3 8 0"/><circle cx="9.5" cy="10" r="1" fill="#7A0019"/><circle cx="14.5" cy="10" r="1" fill="#7A0019"/></svg>`
+    },
+    {
+      id:'nguhanh', goal:'wealth', name:'Ngũ hành - Bản mệnh',
+      sub:'Cân bằng năng lượng • Hanh thông công việc',
+      recMode:'bead',
+      items:'Charm Bát quái, Vòng bi ngũ sắc, Hạt đá tự nhiên phối Charm vàng 24K theo Nạp Âm.',
+      pair:'Phối vòng đá tự nhiên 6–8mm chọn chuẩn theo năm sinh ở Tab 1 để tối ưu tương sinh.',
+      tip:'Luôn ưu tiên màu Tương sinh hoặc Cầu nối (như màu Thủy cho Mệnh Mộc) khi đeo vàng 24K.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1.2" fill="#7A0019"/><circle cx="12" cy="16.5" r="1.2"/></svg>`
+    },
+    // Bình an (peace)
+    {
+      id:'phatgiao', goal:'peace', name:'Phật giáo - Tâm linh',
+      sub:'Tĩnh tâm • Bình an • Hộ thân mỗi ngày',
+      recMode:'bead',
+      items:'Hoa Sen, Lục tự đại minh (Om Mani), Bánh xe Pháp luân, Chày Kim Cang, Phật Bản Mệnh.',
+      pair:'Phối cùng vòng Trầm hương, Ngọc Cẩm thạch hoặc đá Obsidian đen 6–8mm tạo vẻ trang nghiêm.',
+      tip:'Kiểu dây tết chỉ trầm màu hoặc chuỗi đá trơn giúp đeo êm nhẹ 24/7 và rất dễ giữ form vàng.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><path d="M12 4c2.5 3.5 2.5 8 0 11-2.5-3-2.5-7.5 0-11z"/><path d="M12 15c3.5-1 6-4.5 6-8-3 1-5 3.5-6 8z"/><path d="M12 15c-3.5-1-6-4.5-6-8 3 1 5 3.5 6 8z"/><path d="M5 18h14"/></svg>`
+    },
+    {
+      id:'phuclanh', goal:'peace', name:'Phúc lành - Chữ cái',
+      sub:'Chúc bình an • Khắc dấu ấn cá nhân',
+      recMode:'mix',
+      items:'Chữ Phúc – Lộc – Thọ – Bình An, Thẻ bài câu chúc, Chữ cái tên riêng (A–Z).',
+      pair:'Mix xen kẽ thẻ chữ/chữ cái với bi vàng 24K và đá màu bản mệnh, hoặc tết dây chỉ tối giản.',
+      tip:'Dòng chữ cái và thẻ chúc cực kỳ dễ phối làm quà tặng ý nghĩa mà không lo kén dáng tay.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16l3-8 3 8M10 13.5h4"/></svg>`
+    },
+    {
+      id:'congiap', goal:'peace', name:'Con giáp',
+      sub:'Hợp tuổi bản mệnh • Tam hợp quý nhân',
+      recMode:'cord',
+      items:'12 Linh vật Con giáp vàng 24K (Tý, Sửu, Dần, Mão... đến Hợi) dáng 3D sắc nét.',
+      pair:'Đeo 1 charm con giáp tuổi mình (hoặc bộ Tam Hợp) trên dây tết màu bản mệnh hoặc vòng đá 6mm.',
+      tip:'Phù hợp cả người lớn và trẻ em (làm quà thôi nôi/đầy tháng với dây tết rút điều chỉnh linh hoạt).',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="1.3" fill="#7A0019"/></svg>`
+    },
+    // Tình yêu (love)
+    {
+      id:'tinhyeu', goal:'love', name:'Tình yêu - Cưới hỏi',
+      sub:'Gắn kết lứa đôi • Cầu duyên lành',
+      recMode:'mix',
+      items:'Trái tim, Khóa tình yêu, Hỷ chữ Song Hỷ, Vòng đôi cặp Nam – Nữ, Cỏ 4 lá.',
+      pair:'Mix xen kẽ Charm tim/hoa cùng Thạch anh hồng, Ngọc trai trắng hoặc cặp dây tết Đỏ – Đen cho đôi.',
+      tip:'Với vòng đôi nam nữ, chọn cùng 1 chủ đề charm nhưng tách cỡ hạt (Nữ 6mm – Nam 8mm) sẽ rất đẹp.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><path d="M12 20s-7-4.5-8.5-8.5C2.3 8.2 4.8 5 8 5c1.8 0 3.2 1 4 2.4C12.8 6 14.2 5 16 5c3.2 0 5.7 3.2 4.5 6.5C19 15.5 12 20 12 20z"/></svg>`
+    },
+    {
+      id:'diple', goal:'love', name:'Dịp lễ - Quà tặng',
+      sub:'Sinh nhật • 8/3 • 20/10 • Lễ Tết • Kỷ niệm',
+      recMode:'mix',
+      items:'Hộp quà, Nơ xinh, Hoa hồng, Bao lì xì vàng, Quả cầu may mắn, Charm chúc phúc.',
+      pair:'Phối sẵn dạng Vòng Mix Xen Kẽ bi vàng + đá sáng hoặc dây chỉ rút tăng giảm (tặng không sợ lệch size).',
+      tip:'Nếu không biết chính xác cỡ cổ tay người nhận, chọn <strong>Tết dây chỉ rút</strong> là an toàn 100%.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><rect x="3" y="9" width="18" height="11" rx="2"/><line x1="12" y1="9" x2="12" y2="20"/><line x1="3" y1="13" x2="21" y2="13"/><path d="M12 9c-2-3-5-3-5-1s3 1 5 1zm0 0c2-3 5-3 5-1s-3 1-5 1z"/></svg>`
+    },
+    // Thời trang (style)
+    {
+      id:'hoa', goal:'style', name:'Hoa - Thiên nhiên',
+      sub:'Nữ tính • Thanh lịch • Dòng bán chạy nhất',
+      recMode:'mix',
+      items:'Hoa 5 cánh pháp lam, Cánh bướm, Hoa Mai, Hoa Anh Đào, Lá bốn mùa, Ngọc trai.',
+      pair:'Đẹp nổi bật nhất khi làm <strong>Mix Xen Kẽ</strong>: nhiều charm hoa pháp lam + ống/bi vàng 24K + hạt đá 6mm.',
+      tip:'Chọn tông màu men pháp lam (Xanh ngọc, Hồng, Đỏ, Trắng) đồng điệu với đá bản mệnh để tôn da tay.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="6.5" r="2.5"/><circle cx="17.2" cy="10.2" r="2.5"/><circle cx="15.2" cy="16.3" r="2.5"/><circle cx="8.8" cy="16.3" r="2.5"/><circle cx="6.8" cy="10.2" r="2.5"/></svg>`
+    },
+    {
+      id:'codien', goal:'style', name:'Hoa văn cổ điển',
+      sub:'Sang trọng • Tinh xảo • Áo dài & Dự tiệc',
+      recMode:'mix',
+      items:'Khóa Trường Mệnh, Chuông cổ, Họa tiết Như Ý, Khâu trụ chạm rồng/mây, Pháp lam cổ.',
+      pair:'Mix xen kẽ ống vàng chạm khắc với Ngọc Bích, Cẩm thạch hoặc Mã não đỏ đậm cực kỳ quý phái.',
+      tip:'Rất hợp phối cùng trang phục truyền thống, áo dài hoặc đeo kết hợp kiềng vàng.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><polygon points="12,3 20,12 12,21 4,12"/><circle cx="12" cy="12" r="3.5"/></svg>`
+    },
+    {
+      id:'toigian', goal:'style', name:'Tối giản - Hình học',
+      sub:'Hiện đại • Công sở • Đeo đẹp mỗi ngày',
+      recMode:'bead',
+      items:'Bi vàng trơn/phay sáng, Khối lập phương, Vòng tròn vô cực, Thanh trụ, Giọt nước.',
+      pair:'Phối cùng hạt đá mảnh 4–6mm hoặc dây chỉ trơn màu trầm (Đen, Xám, Nâu) thanh lịch, dễ phối đồ.',
+      tip:'Dáng bo tròn ít góc cạnh nên rất bền form khi đeo làm việc văn phòng hằng ngày.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><polygon points="12,4 20,19 4,19"/><circle cx="12" cy="14" r="2"/></svg>`
+    },
+    // Cá tính (fun)
+    {
+      id:'hoathinh', goal:'fun', name:'Hoạt hình - Dễ thương',
+      sub:'Trẻ trung • Ngọt ngào • Phong cách Gen Z',
+      recMode:'mix',
+      items:'Nhân vật hoạt hình bản quyền, Gấu xinh, Mèo con, Vương miện, Nơ, Trái cây mini.',
+      pair:'Mix xen kẽ nhiều màu đá pastel (Hồng, Xanh ngọc, Trắng) cùng bi vàng hoặc dây tết nhiều màu.',
+      tip:'Phù hợp làm quà tặng bạn gái, học sinh – sinh viên hoặc bé gái với phong cách vui tươi.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><circle cx="12" cy="13" r="6.5"/><circle cx="7" cy="7.5" r="2.3"/><circle cx="17" cy="7.5" r="2.3"/><circle cx="10" cy="12" r="0.8" fill="#7A0019"/><circle cx="14" cy="12" r="0.8" fill="#7A0019"/><path d="M10 15q2 1.8 4 0"/></svg>`
+    },
+    {
+      id:'sothich', goal:'fun', name:'Sở thích',
+      sub:'Dấu ấn riêng • Thú cưng • Du lịch & Âm nhạc',
+      recMode:'cord',
+      items:'Dấu chân thú cưng, Máy bay, Nốt nhạc, Vợt thể thao, Cà phê, Biểu tượng nghề nghiệp.',
+      pair:'Mix theo bộ sưu tập nhỏ (2–3 charm yêu thích) trên dây tết màu cá tính hoặc vòng đá 6mm.',
+      tip:'Khách có thể bắt đầu từ 1–2 charm rồi tích lũy thêm dần vào các cột mốc đáng nhớ.',
+      ico:`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A0019" stroke-width="1.8"><polygon points="12,3 14.8,8.8 21,9.7 16.5,14 17.6,20.2 12,17.2 6.4,20.2 7.5,14 3,9.7 9.2,8.8"/></svg>`
+    }
+  ];
+
+  // ==================== 4. ĐIỀU HƯỚNG TAB & DRAWER ====================
+  const tabs = root.querySelectorAll('.cg-tab');
+  const panels = root.querySelectorAll('.cg-panel');
+  function switchTab(name) {
+    tabs.forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === name));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+  const ftBtns = root.querySelectorAll('.ft-btn');
+  const ftDrawers = root.querySelectorAll('.ft-drawer');
+  ftBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.drawer;
+    const isOn = btn.classList.contains('active');
+    ftBtns.forEach(b => b.classList.remove('active'));
+    ftDrawers.forEach(d => d.classList.remove('open'));
+    if (!isOn) {
+      btn.classList.add('active');
+      root.querySelector(`[data-dbox="${key}"]`).classList.add('open');
+    }
+  }));
+
+  // ==================== 5. LOGIC TAB 1: PHỐI VÒNG HỢP MỆNH ====================
+  let st = { year: 2000, gender: 'female', bmode: 'mix', itemIdx: 0, bsz: 6, cstyle: 'braid', guard: true, topicId: 'hoa' };
+  const yrInp = root.querySelector('[data-el="yr-inp"]');
+
+  // Render dải 13 chủ đề cuộn ngang ở Tab 1
+  const themeStrip = root.querySelector('[data-el="theme-strip"]');
+  function renderThemeStrip() {
+    themeStrip.innerHTML = TOPICS.map(t =>
+      `<button type="button" class="th-chip ${t.id === st.topicId ? 'active' : ''}" data-th="${t.id}">${t.name}</button>`
+    ).join('');
+    themeStrip.querySelectorAll('.th-chip').forEach(b => b.addEventListener('click', () => {
+      st.topicId = b.dataset.th;
+      renderThemeStrip();
+      renderMix(false);
+    }));
+    const cur = TOPICS.find(t => t.id === st.topicId) || TOPICS[0];
+    root.querySelector('[data-el="active-th-lbl"]').textContent = cur.name;
+  }
+
+  function renderSwatches(info) {
+    const isCord = st.bmode === 'cord';
+    const list = isCord ? info.data.cords : info.data.beads;
+    if (st.itemIdx >= list.length) st.itemIdx = 0;
+
+    root.querySelector('[data-el="sw-lbl"]').textContent = isCord
+      ? `6 màu Dây tết hợp ${info.data.name}:`
+      : `6 màu Đá / Pháp lam hợp ${info.data.name}:`;
+
+    root.querySelector('[data-el="sw-grid"]').innerHTML = list.map((it, idx) => {
+      const bg = isCord
+        ? it.hex
+        : `radial-gradient(circle at 35% 30%, ${it.hi}, ${it.mid} 60%, ${it.lo})`;
+      return `<button type="button" class="sw-card ${idx === st.itemIdx ? 'active' : ''}" data-sw="${idx}">
+        <span class="sw-dot" style="background:${bg};"></span>
+        <span class="sw-info">
+          <span class="sw-name">${it.name}</span>
+          <span class="sw-tag">${it.tag}</span>
+        </span>
+      </button>`;
+    }).join('');
+
+    root.querySelectorAll('.sw-card').forEach(c => c.addEventListener('click', () => {
+      st.itemIdx = parseInt(c.dataset.sw, 10);
+      renderMix(false);
+    }));
+  }
+
+  // Helper vẽ bông hoa vàng pháp lam 5 cánh tinh xảo (giống ảnh sản phẩm thật)
+  function drawFlower(cx, cy, scale, petalCol) {
+    let s = `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${scale})">`;
+    for (let k = 0; k < 5; k++) {
+      const a = (k * 72 - 90) * Math.PI / 180;
+      const px = Math.cos(a) * 6.2, py = Math.sin(a) * 6.2;
+      s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.6" fill="url(#ancV2Gold)" stroke="#7D5408" stroke-width="0.7"/>`;
+      s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="${petalCol}" opacity="0.92"/>`;
+    }
+    s += `<circle cx="0" cy="0" r="3.2" fill="url(#ancV2Gold)" stroke="#7D5408" stroke-width="0.7"/>`;
+    s += `</g>`;
+    return s;
+  }
+
+  function renderMix(rebuildSwatches) {
+    const info = getCanChiNapAm(st.year);
+    root.querySelector('[data-el="menh-title"]').textContent = `${info.data.name} • ${info.canChi} (${st.year})`;
+    root.querySelector('[data-el="menh-nap"]').textContent = `Nạp âm: ${info.napAm}`;
+    root.querySelector('[data-el="menh-gold"]').textContent = info.data.goldRel;
+
+    if (rebuildSwatches) renderSwatches(info);
+    else root.querySelectorAll('.sw-card').forEach((c, i) => c.classList.toggle('active', i === st.itemIdx));
+
+    const isCord = st.bmode === 'cord';
+    const list = isCord ? info.data.cords : info.data.beads;
+    const item = list[st.itemIdx] || list[0];
+    const layer = root.querySelector('[data-el="bracelet-layer"]');
+    const pill = root.querySelector('[data-el="vis-pill"]');
+    const curTopic = TOPICS.find(t => t.id === st.topicId) || TOPICS[0];
+
+    root.querySelector('[data-el="bead-sz-row"]').style.display = isCord ? 'none' : 'flex';
+    root.querySelector('[data-el="cord-st-row"]').style.display = isCord ? 'flex' : 'none';
+    root.querySelector('[data-el="guard-title"]').textContent = isCord
+      ? 'Thêm Bi vàng chốt cạnh Charm'
+      : 'Chêm Bi vàng / Khâu đệm hai bên Charm';
+    root.querySelector('[data-el="guard-sub"]').textContent = isCord
+      ? 'Giữ form sang trọng hơn bên cạnh nút thắt dây chỉ'
+      : 'Tạo điểm nhấn & hạn chế đá cứng va đập làm móp vàng 24K';
+
+    let svgHtml = '';
+    const rMap = { 4: 5.2, 6: 7.4, 8: 9.6, 10: 12.0 };
+
+    if (!isCord) {
+      root.querySelector('[data-el="bg-hi"]').setAttribute('stop-color', item.hi);
+      root.querySelector('[data-el="bg-mid"]').setAttribute('stop-color', item.mid);
+      root.querySelector('[data-el="bg-lo"]').setAttribute('stop-color', item.lo);
+      svgHtml += `<path d="M16 48 Q190 36 364 48" stroke="#CFC6C9" stroke-width="2" fill="none"/>`;
+    }
+
+    if (st.bmode === 'mix') {
+      // CHẾ ĐỘ 1: MIX XEN KẼ (Giống mẫu vòng hoa/pháp lam + bi vàng + đá thực tế)
+      const r = rMap[st.bsz];
+      const tubeW = st.guard ? 9 : 4;
+      // Vẽ đối xứng từ tâm ra 2 phía: [Hoa tâm] - [Khâu vàng] - [Hạt đá] - [Bi vàng] - [Hoa phụ] - [Khâu] - [Hạt đá]...
+      const pattern = [
+        { type:'tube', w: tubeW },
+        { type:'bead', r: r },
+        { type:'tube', w: st.guard ? 8 : 4 },
+        { type:'flower', sc: 0.78 },
+        { type:'tube', w: st.guard ? 8 : 4 },
+        { type:'bead', r: r },
+        { type:'tube', w: st.guard ? 7 : 4 },
+        { type:'bead', r: r },
+        { type:'tube', w: 6 },
+        { type:'bead', r: r }
+      ];
+      let dx = 15;
+      for (const p of pattern) {
+        const half = p.type === 'bead' ? p.r : (p.type === 'flower' ? 9.5 : p.w / 2);
+        const cx = dx + half + 1;
+        if (cx + half > 176) break;
+        const y = 41 + Math.pow(cx / 172, 2) * 8;
+
+        [-1, 1].forEach(dir => {
+          const x = 190 + dir * cx;
+          if (p.type === 'tube') {
+            svgHtml += `<rect x="${(x - p.w/2).toFixed(1)}" y="${(y - 4.2).toFixed(1)}" width="${p.w}" height="8.4" rx="3" fill="url(#ancV2Gold)" stroke="#7D5408" stroke-width="0.6"/>`;
+            if (p.w >= 7) {
+              svgHtml += `<line x1="${x.toFixed(1)}" y1="${(y - 3.8).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y + 3.8).toFixed(1)}" stroke="#9E6B0C" stroke-width="0.6"/>`;
+            }
+          } else if (p.type === 'bead') {
+            svgHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.r}" fill="url(#ancV2Bead)" stroke="rgba(0,0,0,0.18)" stroke-width="0.6"/>`;
+          } else {
+            svgHtml += drawFlower(x, y, p.sc, item.mid);
+          }
+        });
+        dx = cx + half;
+      }
+      // Charm Hoa/Chủ đề ở chính giữa
+      svgHtml += drawFlower(190, 41, 1.15, item.mid);
+
+      root.querySelector('[data-el="vis-lbl"]').textContent = `Mix Xen Kẽ • ${item.name} (${st.bsz}mm)`;
+      root.querySelector('[data-el="svg-cap"]').textContent = `Vòng Mix 24K • Chủ đề: ${curTopic.name}`;
+
+      let warn = false, pTxt = '✓ Cân đối & Nổi bật', advice = '';
+      if (st.bsz === 10) {
+        warn = true; pTxt = '⚠ Hạt 10mm hơi dày';
+        advice = `Với kiểu <strong>Mix Xen Kẽ nhiều charm vàng</strong>, hạt <strong>6mm hoặc 8mm</strong> sẽ hài hòa và hạn chế va đập làm móp vàng 24K tốt hơn hạt 10mm.`;
+      } else if (!st.guard) {
+        warn = true; pTxt = 'ℹ Nên thêm khâu đệm';
+        advice = `Nên bật <strong>bi vàng / khâu đệm xen kẽ</strong> để tách các hạt đá cứng khỏi mặt charm vàng 24K.`;
+      } else {
+        advice = `Kiểu <strong>Mix Xen Kẽ bi/khâu vàng + ${item.name} ${st.bsz}mm</strong> tôn sáng vàng 24K cực tốt và giữ form chắc tay.`;
+      }
+      pill.textContent = pTxt;
+      pill.classList.toggle('warn', warn);
+      root.querySelector('[data-el="res-note"]').innerHTML = `${info.data.logic}<br>${advice}`;
+
+    } else if (st.bmode === 'bead') {
+      // CHẾ ĐỘ 2: VÒNG ĐÁ / NGỌC + 1 CHARM CHỦ ĐẠO
+      const r = rMap[st.bsz];
+      const spR = st.guard ? 4.2 : 0;
+      if (st.guard) {
+        svgHtml += `<circle cx="${190 - 15 - spR}" cy="41" r="${spR}" fill="url(#ancV2Spacer)" stroke="#7D5408" stroke-width="0.7"/>`;
+        svgHtml += `<circle cx="${190 + 15 + spR}" cy="41" r="${spR}" fill="url(#ancV2Spacer)" stroke="#7D5408" stroke-width="0.7"/>`;
+      }
+      const start = 15 + (st.guard ? spR * 2 : 0) + r + 0.8;
+      const step = r * 2 + 0.8;
+      for (let i = 0; i < 16; i++) {
+        const dx = start + i * step;
+        if (dx + r > 176) break;
+        const y = 41 + Math.pow(dx / 172, 2) * 8;
+        svgHtml += `<circle cx="${(190 - dx).toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#ancV2Bead)" stroke="rgba(0,0,0,0.18)" stroke-width="0.6"/>`;
+        svgHtml += `<circle cx="${(190 + dx).toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#ancV2Bead)" stroke="rgba(0,0,0,0.18)" stroke-width="0.6"/>`;
+      }
+      // Charm vàng 24K chủ đạo ở tâm
+      svgHtml += `<g transform="translate(190,41)">
+        <rect x="-15" y="-11" width="30" height="22" rx="10" fill="url(#ancV2Gold)" stroke="#7D5408" stroke-width="1.1"/>
+        <path d="M-8 -3.5 Q0 -8 8 -3.5 M-8 2.5 Q0 7 8 2.5" stroke="#FFF6C9" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <circle cx="0" cy="-0.5" r="2.8" fill="#FFF2B2" stroke="#9B690C" stroke-width="0.8"/>
+      </g>`;
+
+      root.querySelector('[data-el="vis-lbl"]').textContent = `Vòng ${item.name} (${st.bsz}mm) + Charm 24K`;
+      root.querySelector('[data-el="svg-cap"]').textContent = `Vòng Đá Phong Thủy • Chủ đề: ${curTopic.name}`;
+
+      let warn = false, pTxt = '✓ Cân đối & An toàn', advice = '';
+      if (st.bsz === 10 && st.gender === 'female') {
+        warn = true; pTxt = '⚠ Hạt 10mm hơi to với tay nữ';
+        advice = `Với tay nữ, hạt <strong>6mm hoặc 8mm</strong> đeo thanh thoát và tránh hạt đá nặng va đập vào charm vàng 24K.`;
+      } else if (!st.guard) {
+        warn = true; pTxt = 'ℹ Nên thêm khoen đệm';
+        advice = `Nên chêm thêm <strong>2 bi vàng hoặc khoen đệm silicon</strong> để bảo vệ cạnh lỗ xỏ charm vàng 24K.`;
+      } else {
+        advice = `Tỷ lệ hạt <strong>${st.bsz}mm kèm đệm bảo vệ</strong> giúp charm 24K nổi bật rõ nét và bền dáng lâu dài.`;
+      }
+      pill.textContent = pTxt;
+      pill.classList.toggle('warn', warn);
+      root.querySelector('[data-el="res-note"]').innerHTML = `${info.data.logic}<br>${advice}`;
+
+    } else {
+      // CHẾ ĐỘ 3: TẾT DÂY CHỈ THỦ CÔNG
+      const thick = st.cstyle === 'braid' ? 6.4 : 3.2;
+      svgHtml += `<path d="M16 48 Q190 36 364 48" stroke="${item.hex}" stroke-width="${thick}" stroke-linecap="round" fill="none"/>`;
+      if (st.cstyle === 'braid') {
+        svgHtml += `<path d="M16 48 Q190 36 364 48" stroke="rgba(255,255,255,0.28)" stroke-width="4.2" stroke-dasharray="3 4" fill="none"/>`;
+      }
+      const knotX = st.guard ? 24 : 18;
+      if (st.guard) {
+        svgHtml += `<circle cx="${190 - 19}" cy="41" r="4" fill="url(#ancV2Spacer)" stroke="#7D5408" stroke-width="0.7"/>`;
+        svgHtml += `<circle cx="${190 + 19}" cy="41" r="4" fill="url(#ancV2Spacer)" stroke="#7D5408" stroke-width="0.7"/>`;
+      }
+      svgHtml += `<rect x="${190 - knotX - 4}" y="36.5" width="5" height="9" rx="2.5" fill="${item.hex}" stroke="rgba(0,0,0,0.35)" stroke-width="0.8"/>`;
+      svgHtml += `<rect x="${190 + knotX - 1}" y="36.5" width="5" height="9" rx="2.5" fill="${item.hex}" stroke="rgba(0,0,0,0.35)" stroke-width="0.8"/>`;
+      svgHtml += `<g transform="translate(190,41)">
+        <rect x="-15" y="-11" width="30" height="22" rx="10" fill="url(#ancV2Gold)" stroke="#7D5408" stroke-width="1.1"/>
+        <path d="M-8 -3.5 Q0 -8 8 -3.5 M-8 2.5 Q0 7 8 2.5" stroke="#FFF6C9" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <circle cx="0" cy="-0.5" r="2.8" fill="#FFF2B2" stroke="#9B690C" stroke-width="0.8"/>
+      </g>`;
+
+      root.querySelector('[data-el="vis-lbl"]').textContent = `Dây ${item.name} (${st.cstyle === 'braid' ? 'Tết bện' : 'Trơn'}) + Charm`;
+      root.querySelector('[data-el="svg-cap"]').textContent = `Vòng Tết Dây Chỉ • Chủ đề: ${curTopic.name}`;
+      pill.textContent = '✓ Siêu nhẹ • Bền form 24K';
+      pill.classList.remove('warn');
+
+      const cordTip = st.cstyle === 'braid'
+        ? `<strong>Ưu điểm:</strong> Dây bện dày có nút chặn giữ charm đứng mặt không xoay lật và bảo vệ vàng 24K tối đa.`
+        : `<strong>Ưu điểm:</strong> Dây trơn mảnh nhẹ tay, rút tăng giảm linh hoạt theo mọi cỡ cổ tay (rất dễ làm quà tặng).`;
+      root.querySelector('[data-el="res-note"]').innerHTML = `${info.data.logic}<br>${cordTip}`;
+    }
+
+    layer.innerHTML = svgHtml;
+  }
+
+  // Điều khiển Năm sinh (1960 - 2040)
+  function setYear(v) {
+    const y = Math.max(1960, Math.min(2040, v));
+    st.year = y;
+    yrInp.value = y;
+    st.itemIdx = 0;
+    renderMix(true);
+  }
+  root.querySelector('[data-act="yr-dec"]').addEventListener('click', () => setYear(st.year - 1));
+  root.querySelector('[data-act="yr-inc"]').addEventListener('click', () => setYear(st.year + 1));
+  yrInp.addEventListener('input', () => {
+    const v = parseInt(yrInp.value, 10);
+    if (v >= 1960 && v <= 2040) { st.year = v; st.itemIdx = 0; renderMix(true); }
+  });
+  yrInp.addEventListener('blur', () => {
+    const v = parseInt(yrInp.value, 10);
+    setYear(isNaN(v) ? 2000 : v);
+  });
+
+  root.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => {
+    st.gender = b.dataset.gender;
+    root.querySelectorAll('[data-gender]').forEach(x => x.classList.toggle('active', x === b));
+    if (st.bmode !== 'cord') {
+      st.bsz = st.gender === 'male' ? 8 : 6;
+      root.querySelectorAll('[data-bsz]').forEach(x => x.classList.toggle('active', parseInt(x.dataset.bsz, 10) === st.bsz));
+    }
+    renderMix(false);
+  }));
+  root.querySelectorAll('[data-bmode]').forEach(b => b.addEventListener('click', () => {
+    st.bmode = b.dataset.bmode;
+    st.itemIdx = 0;
+    root.querySelectorAll('[data-bmode]').forEach(x => x.classList.toggle('active', x === b));
+    renderMix(true);
+  }));
+  root.querySelectorAll('[data-bsz]').forEach(b => b.addEventListener('click', () => {
+    st.bsz = parseInt(b.dataset.bsz, 10);
+    root.querySelectorAll('[data-bsz]').forEach(x => x.classList.toggle('active', x === b));
+    renderMix(false);
+  }));
+  root.querySelectorAll('[data-cst]').forEach(b => b.addEventListener('click', () => {
+    st.cstyle = b.dataset.cst;
+    root.querySelectorAll('[data-cst]').forEach(x => x.classList.toggle('active', x === b));
+    renderMix(false);
+  }));
+  const guardBtn = root.querySelector('[data-el="guard-btn"]');
+  guardBtn.addEventListener('click', () => {
+    st.guard = !st.guard;
+    guardBtn.classList.toggle('active', st.guard);
+    renderMix(false);
+  });
+
+  // Sao chép cấu hình gửi nhân viên
+  const copyBtn = root.querySelector('[data-el="copy-btn"]');
+  copyBtn.addEventListener('click', () => {
+    const info = getCanChiNapAm(st.year);
+    const list = st.bmode === 'cord' ? info.data.cords : info.data.beads;
+    const item = list[st.itemIdx] || list[0];
+    const topic = TOPICS.find(t => t.id === st.topicId) || TOPICS[0];
+    const gTxt = st.gender === 'female' ? 'Nữ' : 'Nam';
+    const modeName = st.bmode === 'mix' ? 'Vòng Mix Xen Kẽ' : (st.bmode === 'bead' ? 'Vòng Đá/Ngọc' : 'Tết Dây Chỉ');
+    const detail = st.bmode === 'cord'
+      ? `${modeName} màu ${item.name} (${st.cstyle === 'braid' ? 'dây bện' : 'dây trơn'})${st.guard ? ' + bi vàng chốt cạnh' : ''}`
+      : `${modeName} • ${item.name} ${st.bsz}mm${st.guard ? ' + chêm bi/khâu đệm bảo vệ' : ''}`;
+    const text = `Tư vấn phối Vòng Charm 24K | ${gTxt} ${st.year} (${info.canChi} - ${info.data.name} / ${info.napAm}) | Chủ đề: ${topic.name} | Phối: ${detail}`;
+
+    function done() {
+      copyBtn.textContent = '✓ Đã sao chép! Dán vào khung chat gửi nhân viên';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = '📋 Sao chép cấu hình gửi nhân viên tết vòng';
+        copyBtn.classList.remove('copied');
+      }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+  });
+
+  function fallbackCopy(str, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  // ==================== 6. LOGIC TAB 2: 13 CHỦ ĐỀ & 5 MỤC ĐÍCH ĐEO ====================
+  let tpState = { goal: 'wealth', id: 'tailoc' };
+
+  function renderTab2() {
+    root.querySelectorAll('.goal-btn').forEach(b => b.classList.toggle('active', b.dataset.goal === tpState.goal));
+    const inGoal = TOPICS.filter(t => t.goal === tpState.goal);
+    if (!inGoal.some(t => t.id === tpState.id)) tpState.id = inGoal[0].id;
+
+    root.querySelector('[data-el="cat-pills"]').innerHTML = inGoal.map(t =>
+      `<button type="button" class="cat-pill ${t.id === tpState.id ? 'active' : ''}" data-tpid="${t.id}">${t.name}</button>`
+    ).join('');
+    root.querySelectorAll('.cat-pill').forEach(b => b.addEventListener('click', () => {
+      tpState.id = b.dataset.tpid;
+      renderTab2();
+    }));
+
+    const cur = TOPICS.find(t => t.id === tpState.id) || TOPICS[0];
+    root.querySelector('[data-el="tp-ico"]').innerHTML = cur.ico;
+    root.querySelector('[data-el="tp-title"]').textContent = cur.name;
+    root.querySelector('[data-el="tp-sub"]').textContent = cur.sub;
+    root.querySelector('[data-el="tp-items"]').textContent = cur.items;
+    root.querySelector('[data-el="tp-pair"]').innerHTML = cur.pair;
+    root.querySelector('[data-el="tp-tip"]').innerHTML = cur.tip;
+
+    root.querySelector('[data-el="all13-wrap"]').innerHTML = TOPICS.map(t =>
+      `<button type="button" class="mini-tag ${t.id === tpState.id ? 'active' : ''}" data-allid="${t.id}">${t.name}</button>`
+    ).join('');
+    root.querySelectorAll('.mini-tag').forEach(b => b.addEventListener('click', () => {
+      const found = TOPICS.find(x => x.id === b.dataset.allid);
+      if (found) { tpState.goal = found.goal; tpState.id = found.id; renderTab2(); }
+    }));
+  }
+
+  root.querySelectorAll('.goal-btn').forEach(b => b.addEventListener('click', () => {
+    tpState.goal = b.dataset.goal;
+    renderTab2();
+  }));
+
+  // Áp dụng chủ đề từ Tab 2 sang Tab 1 (tự chuyển kiểu vòng đẹp nhất)
+  root.querySelector('[data-el="apply-topic"]').addEventListener('click', () => {
+    const cur = TOPICS.find(t => t.id === tpState.id) || TOPICS[0];
+    st.topicId = cur.id;
+    st.bmode = cur.recMode;
+    st.itemIdx = 0;
+    root.querySelectorAll('[data-bmode]').forEach(x => x.classList.toggle('active', x.dataset.bmode === st.bmode));
+    renderThemeStrip();
+    renderMix(true);
+    switchTab('mix');
+    // Cuộn chip chủ đề đang chọn vào tầm nhìn
+    const activeChip = themeStrip.querySelector('.th-chip.active');
+    if (activeChip && activeChip.scrollIntoView) {
+      activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+
+  renderThemeStrip();
+  renderMix(true);
+  renderTab2();
+})();
+</script>
+<!-- END: ANCARAT MODULE CHARM V2 -->
+
+</body>
+</html>

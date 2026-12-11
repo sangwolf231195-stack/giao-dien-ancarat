@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancarat - Hướng dẫn chọn Size &amp; Phối Dây Chuyền (Mobile-First)</title>
+</head>
+<body style="margin:0;padding:12px;background:#f2f2f2;">
+
+<!-- BEGIN: ANCARAT MODULE 3 - DÂY CHUYỀN (COMPACT MOBILE-FIRST) -->
+<div id="anc-necklace-guide" class="anc-ng">
+  <style>
+    #anc-necklace-guide {
+      --red: #7A0019;
+      --red-soft: #FAF2F4;
+      --bk: #000000;
+      --txt: #1A1A1A;
+      --muted: #5C5C5C;
+      --bd: #E5DADE;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      overflow: hidden;
+      color: var(--txt);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+      box-sizing: border-box;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #anc-necklace-guide * { box-sizing: border-box; }
+    #anc-necklace-guide button { touch-action: manipulation; font-family: inherit; }
+
+    /* Header */
+    #anc-necklace-guide .ng-hd {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 14px;
+      text-align: center;
+    }
+    #anc-necklace-guide .ng-hd h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    /* 3 Tabs */
+    #anc-necklace-guide .ng-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+    }
+    #anc-necklace-guide .ng-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #anc-necklace-guide .ng-tab.active {
+      background: #fff;
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    #anc-necklace-guide .ng-tab-t {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #anc-necklace-guide .ng-tab-s {
+      font-size: 10px;
+      color: #666;
+      background: #EFE9EB;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    #anc-necklace-guide .ng-tab.active .ng-tab-s {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    /* Body */
+    #anc-necklace-guide .ng-body { padding: 12px; }
+    #anc-necklace-guide .ng-panel { display: none; }
+    #anc-necklace-guide .ng-panel.active { display: block; animation: ancNgFade .18s ease; }
+    @keyframes ancNgFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Custom Range Slider */
+    #anc-necklace-guide input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #E7DCE0;
+      border-radius: 4px;
+      outline: none;
+      margin: 7px 0 3px;
+      cursor: pointer;
+    }
+    #anc-necklace-guide input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    #anc-necklace-guide input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* ===== TAB 1: CHỌN THEO DÁNG ===== */
+    #anc-necklace-guide .est-top {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .bust-card {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 6px 4px 5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #anc-necklace-guide .bust-cap {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bk);
+    }
+    #anc-necklace-guide .bust-svg {
+      width: 100%;
+      max-width: 114px;
+      height: auto;
+      display: block;
+      margin: 2px auto;
+    }
+    #anc-necklace-guide .bust-badge {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 1px 7px;
+      border-radius: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    #anc-necklace-guide .bust-badge.warn {
+      background: var(--bk);
+      color: #fff;
+    }
+
+    #anc-necklace-guide .est-right {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: space-between;
+    }
+    #anc-necklace-guide .lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bk);
+      margin-bottom: 3px;
+    }
+    #anc-necklace-guide .seg { display: flex; gap: 4px; }
+    #anc-necklace-guide .btn-opt {
+      flex: 1;
+      height: 28px;
+      padding: 0 3px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    #anc-necklace-guide .btn-opt.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-necklace-guide .btn-wear.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    #anc-necklace-guide .btn-cloth {
+      flex: 1;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-necklace-guide .btn-cloth.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Thanh chọn 6 độ dài chuẩn */
+    #anc-necklace-guide .len-box {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 9px;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .len-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bk);
+      margin-bottom: 6px;
+    }
+    #anc-necklace-guide .len-hd span:last-child {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--red);
+    }
+    #anc-necklace-guide .len-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    #anc-necklace-guide .len-btn {
+      position: relative;
+      height: 31px;
+      padding: 0;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: 0.15s;
+    }
+    #anc-necklace-guide .len-btn.rec {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    #anc-necklace-guide .len-btn.rec::after {
+      content: "★";
+      position: absolute;
+      top: -5px;
+      right: 2px;
+      font-size: 9px;
+      color: var(--red);
+      background: #fff;
+      line-height: 1;
+      padding: 0 1px;
+      border-radius: 4px;
+    }
+    #anc-necklace-guide .len-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    #anc-necklace-guide .len-btn.active.rec::after {
+      color: var(--bk);
+      background: #fff;
+    }
+
+    /* ===== TAB 2: PHỐI THEO CỔ ÁO ===== */
+    #anc-necklace-guide .collar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .col-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    #anc-necklace-guide .col-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-necklace-guide .collar-stage {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 10px;
+      align-items: center;
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .collar-svg {
+      width: 100%;
+      max-width: 116px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    #anc-necklace-guide .col-rules {
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    #anc-necklace-guide .col-rule { margin-bottom: 7px; }
+    #anc-necklace-guide .col-rule:last-child { margin-bottom: 0; }
+    #anc-necklace-guide .tag-ok, #anc-necklace-guide .tag-no {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    #anc-necklace-guide .tag-ok { background: var(--red); color: #fff; }
+    #anc-necklace-guide .tag-no { background: var(--bk); color: #fff; }
+
+    /* ===== TAB 3: TỰ ĐO DÂY ===== */
+    #anc-necklace-guide .mode-sw {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .mode-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--txt);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+    #anc-necklace-guide .mode-btn small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    #anc-necklace-guide .mode-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-necklace-guide .mode-btn.active small { color: #d6d6d6; }
+
+    #anc-necklace-guide .stage {
+      background: #FCFAFB;
+      border: 1px solid var(--bd);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    #anc-necklace-guide .m-guide-txt {
+      font-size: 11.5px;
+      color: var(--txt);
+      text-align: center;
+      margin: 4px 0 8px;
+      line-height: 1.4;
+    }
+    #anc-necklace-guide .ctrl-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    #anc-necklace-guide .ctrl-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bk);
+    }
+    #anc-necklace-guide .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--bk);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    #anc-necklace-guide .st-btn {
+      width: 28px;
+      height: 26px;
+      border: none;
+      background: var(--bk);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #anc-necklace-guide .st-btn:active { background: var(--red); }
+    #anc-necklace-guide .st-val {
+      min-width: 60px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--red);
+      padding: 0 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-necklace-guide .r-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hộp Kết quả chung */
+    #anc-necklace-guide .res-box {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    #anc-necklace-guide .res-box.is-warn {
+      background: #F6F6F6;
+      border-color: var(--bk);
+    }
+    #anc-necklace-guide .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    #anc-necklace-guide .res-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    #anc-necklace-guide .res-size {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-necklace-guide .res-box.is-warn .res-size { color: var(--bk); }
+    #anc-necklace-guide .res-metrics { display: flex; gap: 6px; }
+    #anc-necklace-guide .metric {
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+      min-width: 74px;
+    }
+    #anc-necklace-guide .metric span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    #anc-necklace-guide .metric strong {
+      font-size: 11.5px;
+      color: var(--bk);
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-necklace-guide .res-note {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(122, 0, 25, 0.25);
+      font-size: 11px;
+      color: #2B2B2B;
+      line-height: 1.42;
+    }
+
+    /* Footer Drawers */
+    #anc-necklace-guide .ft-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    #anc-necklace-guide .ft-btn {
+      padding: 7px 6px;
+      border: 1px solid var(--bd);
+      border-radius: 7px;
+      background: #FBF9FA;
+      color: var(--bk);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #anc-necklace-guide .ft-btn.active {
+      background: var(--bk);
+      color: #fff;
+      border-color: var(--bk);
+    }
+    #anc-necklace-guide .ft-drawer {
+      display: none;
+      margin-top: 8px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: #FCFAFB;
+      overflow: hidden;
+    }
+    #anc-necklace-guide .ft-drawer.open { display: block; animation: ancNgFade .18s ease; }
+    #anc-necklace-guide .tips-list {
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--txt);
+    }
+    #anc-necklace-guide .tips-list div { margin-bottom: 5px; }
+    #anc-necklace-guide .tips-list div:last-child { margin-bottom: 0; }
+    #anc-necklace-guide .tips-list strong { color: var(--red); }
+
+    #anc-necklace-guide .tbl-cap {
+      padding: 6px 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: #FBF9FA;
+      border-bottom: 1px solid var(--bd);
+      text-align: center;
+    }
+    #anc-necklace-guide .tbl-wrap { max-height: 195px; overflow-y: auto; }
+    #anc-necklace-guide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    #anc-necklace-guide th {
+      position: sticky;
+      top: 0;
+      background: var(--bk);
+      color: #fff;
+      padding: 6px 4px;
+      font-weight: 600;
+    }
+    #anc-necklace-guide td {
+      padding: 5px 4px;
+      text-align: center;
+      border-bottom: 1px solid #EFE7EA;
+    }
+    #anc-necklace-guide tr:nth-child(even) td { background: #fff; }
+
+    @media (max-width: 350px) {
+      #anc-necklace-guide .ng-body { padding: 10px 8px; }
+      #anc-necklace-guide .est-top { grid-template-columns: 106px 1fr; gap: 8px; }
+      #anc-necklace-guide .collar-stage { grid-template-columns: 100px 1fr; gap: 8px; }
+      #anc-necklace-guide .ng-tab-t { font-size: 11px; }
+      #anc-necklace-guide .len-btn { font-size: 10.5px; }
+    }
+  </style>
+
+  <!-- HEADER -->
+  <div class="ng-hd">
+    <h2>Hướng dẫn chọn Size &amp; Phối Dây Chuyền</h2>
+  </div>
+
+  <!-- 3 TABS -->
+  <div class="ng-tabs" role="tablist">
+    <button type="button" class="ng-tab active" data-tab="fit" role="tab">
+      <span class="ng-tab-t">1. Theo vóc dáng</span>
+      <span class="ng-tab-s">Xem điểm rơi</span>
+    </button>
+    <button type="button" class="ng-tab" data-tab="collar" role="tab">
+      <span class="ng-tab-t">2. Phối cổ áo</span>
+      <span class="ng-tab-s">Không cấn áo</span>
+    </button>
+    <button type="button" class="ng-tab" data-tab="measure" role="tab">
+      <span class="ng-tab-t">3. Tự đo dây</span>
+      <span class="ng-tab-s">Dây cũ / Chỉ</span>
+    </button>
+  </div>
+
+  <div class="ng-body">
+    <!-- ==================== TAB 1 (MẶC ĐỊNH): CHỌN THEO VÓC DÁNG ==================== -->
+    <div class="ng-panel active" data-panel="fit">
+      <div class="est-top">
+        <!-- Mô phỏng điểm rơi trực quan trên dáng cổ Nam/Nữ -->
+        <div class="bust-card">
+          <div class="bust-cap" data-el="vis-cap">42 cm • Nữ</div>
+          <svg class="bust-svg" viewBox="0 0 130 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dáng NỮ -->
+            <path data-sil="female" d="M51 8 C52 24 51 35 47 43 C36 50 18 54 11 66 L7 152 L123 152 L119 66 C112 54 94 50 83 43 C79 35 78 24 79 8" fill="#FFFDFD" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- Dáng NAM -->
+            <path data-sil="male" style="display:none;" d="M46 8 C47 24 46 35 42 42 C28 47 11 52 5 64 L3 152 L127 152 L125 64 C119 52 102 47 88 42 C84 35 83 24 84 8" fill="#FFFDFD" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+
+            <!-- Đường xương quai xanh tham chiếu -->
+            <path d="M35 61 Q52 65 61 62 M95 61 Q78 65 69 62" stroke="#BDB2B6" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="14" y1="63" x2="116" y2="63" stroke="#E0D2D7" stroke-width="0.9" stroke-dasharray="2 2"/>
+            <text x="65" y="147" font-size="8.5" fill="#777" text-anchor="middle">Đường nét đứt: Xương quai xanh</text>
+
+            <!-- Đường dây chuyền động -->
+            <path data-el="chain-path" d="M49 43 Q65 82 81 43" stroke="#7A0019" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <!-- Mặt dây (chỉ hiện khi chọn Kèm mặt chữ V) -->
+            <g data-el="pendant-gem" style="display:none;" transform="translate(65, 68)">
+              <line x1="0" y1="-2" x2="0" y2="3" stroke="#7A0019" stroke-width="1.4"/>
+              <polygon points="0,3 5,9 0,15 -5,9" fill="#7A0019" stroke="#fff" stroke-width="1"/>
+              <circle cx="0" cy="9" r="1.5" fill="#F6E5B8"/>
+            </g>
+          </svg>
+          <div class="bust-badge" data-el="vis-badge">✓ Chuẩn dáng</div>
+        </div>
+
+        <!-- Bộ chọn vóc dáng bên phải -->
+        <div class="est-right">
+          <div>
+            <div class="lbl"><span>Giới tính</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt active" data-gender="female">Nữ</button>
+              <button type="button" class="btn-opt" data-gender="male">Nam</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Kiểu đeo</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt btn-wear active" data-wear="plain">Đeo trơn (U)</button>
+              <button type="button" class="btn-opt btn-wear" data-wear="pendant">Kèm mặt (V)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Size đồ thường mặc</span></div>
+            <div class="seg">
+              <button type="button" class="btn-cloth" data-cl="XS">XS</button>
+              <button type="button" class="btn-cloth" data-cl="S">S</button>
+              <button type="button" class="btn-cloth active" data-cl="M">M</button>
+              <button type="button" class="btn-cloth" data-cl="L">L</button>
+              <button type="button" class="btn-cloth" data-cl="XL">XL</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="lbl"><span>Dáng cổ</span></div>
+            <div class="seg">
+              <button type="button" class="btn-opt" data-neck="-1.2">Thon</button>
+              <button type="button" class="btn-opt active" data-neck="0">Cân đối</button>
+              <button type="button" class="btn-opt" data-neck="1.6">Đầy / Ngắn</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh bấm thử 6 độ dài chuẩn -->
+      <div class="len-box">
+        <div class="len-hd">
+          <span>Chọn chiều dài xem thử:</span>
+          <span>★ Đẹp nhất cho dáng bạn</span>
+        </div>
+        <div class="len-grid">
+          <button type="button" class="len-btn" data-len="40">40</button>
+          <button type="button" class="len-btn active rec" data-len="42">42</button>
+          <button type="button" class="len-btn" data-len="45">45</button>
+          <button type="button" class="len-btn" data-len="50">50</button>
+          <button type="button" class="len-btn" data-len="55">55</button>
+          <button type="button" class="len-btn" data-len="60">60</button>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 1 -->
+      <div class="res-box" data-el="f-resbox">
+        <div class="res-top">
+          <div>
+            <div class="res-tag" data-el="f-tag">Vị trí rơi thực tế (42 cm)</div>
+            <div class="res-size" data-el="f-pos">Ngang xương quai xanh</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Khuyên dùng</span><strong data-el="f-rec">42 cm ★</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="f-note"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: PHỐI THEO KIỂU CỔ ÁO ==================== -->
+    <div class="ng-panel" data-panel="collar">
+      <div class="collar-grid">
+        <button type="button" class="col-btn active" data-col="crew">Cổ tròn / Áo thun</button>
+        <button type="button" class="col-btn" data-col="vneck">Cổ V / Sơ mi</button>
+        <button type="button" class="col-btn" data-col="off">Trễ vai / Cổ vuông</button>
+        <button type="button" class="col-btn" data-col="high">Áo dài / Cổ lọ</button>
+      </div>
+
+      <div class="collar-stage">
+        <!-- SVG Cổ áo trực quan thay đổi theo 4 lựa chọn -->
+        <svg class="collar-svg" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Thân cổ chung -->
+          <path d="M46 6 C47 20 46 31 42 38 C30 44 14 49 8 60 L5 128 L115 128 L112 60 C106 49 90 44 78 38 C74 31 73 20 74 6" fill="#FFFDFD" stroke="#000" stroke-width="1.4"/>
+
+          <!-- 1. Cổ tròn / Áo thun -->
+          <g data-csvg="crew">
+            <path d="M36 41 Q60 66 84 41 L112 60 L115 128 L5 128 L8 60 Z" fill="#F2ECEE" stroke="#000" stroke-width="1.3"/>
+            <path d="M36 41 Q60 66 84 41" stroke="#000" stroke-width="2" fill="none"/>
+            <!-- Dây đẹp 1: Gọn trên viền cổ -->
+            <path d="M44 37 Q60 54 76 37" stroke="#7A0019" stroke-width="2.3" fill="none"/>
+            <!-- Dây đẹp 2: Dài hẳn qua viền -->
+            <path d="M42 38 Q60 98 78 38" stroke="#7A0019" stroke-width="1.6" stroke-dasharray="3 2" fill="none"/>
+            <circle cx="60" cy="69" r="3.5" fill="#7A0019"/>
+          </g>
+
+          <!-- 2. Cổ V / Sơ mi -->
+          <g data-csvg="vneck" style="display:none;">
+            <path d="M40 39 L60 92 L80 39 L112 60 L115 128 L5 128 L8 60 Z" fill="#F2ECEE" stroke="#000" stroke-width="1.3"/>
+            <path d="M40 39 L60 92 L80 39" stroke="#000" stroke-width="2" fill="none"/>
+            <!-- Dây chữ V lọt gọn trong khoảng hở -->
+            <path d="M45 38 L60 64 L75 38" stroke="#7A0019" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
+            <polygon points="60,64 64,70 60,76 56,70" fill="#7A0019"/>
+          </g>
+
+          <!-- 3. Trễ vai / Cổ vuông -->
+          <g data-csvg="off" style="display:none;">
+            <path d="M8 76 Q60 80 112 76 L115 128 L5 128 Z" fill="#F2ECEE" stroke="#000" stroke-width="1.3"/>
+            <path d="M8 76 Q60 80 112 76" stroke="#000" stroke-width="2" fill="none"/>
+            <!-- Dây ngắn ôm xương quai xanh -->
+            <path d="M44 38 Q60 64 76 38" stroke="#7A0019" stroke-width="2.4" fill="none"/>
+            <circle cx="60" cy="52" r="4" fill="#7A0019"/>
+          </g>
+
+          <!-- 4. Áo dài / Cổ lọ -->
+          <g data-csvg="high" style="display:none;">
+            <path d="M45 24 L75 24 L78 38 L112 60 L115 128 L5 128 L8 60 L42 38 Z" fill="#F2ECEE" stroke="#000" stroke-width="1.3"/>
+            <path d="M45 24 Q60 27 75 24 M42 38 Q60 42 78 38" stroke="#000" stroke-width="1.5" fill="none"/>
+            <!-- Dây dài thả nổi trên nền vải -->
+            <path d="M43 37 Q60 116 77 37" stroke="#7A0019" stroke-width="2.3" fill="none"/>
+            <polygon points="60,77 65,84 60,91 55,84" fill="#7A0019"/>
+          </g>
+        </svg>
+
+        <div class="col-rules">
+          <div class="col-rule">
+            <span class="tag-ok">✓ Nên chọn</span>
+            <span data-el="c-ok"></span>
+          </div>
+          <div class="col-rule">
+            <span class="tag-no">✕ Cần tránh</span>
+            <span data-el="c-no"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 2 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag" data-el="c-tag">Độ dài đẹp nhất cho Cổ tròn</div>
+            <div class="res-size" data-el="c-len">40 – 42 cm (hoặc 50 cm)</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Kiểu dây</span><strong data-el="c-style">Dây mảnh</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="c-tip"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: TỰ ĐO DÂY CŨ / SỢI CHỈ ==================== -->
+    <div class="ng-panel" data-panel="measure">
+      <div class="mode-sw">
+        <button type="button" class="mode-btn active" data-mmode="old">
+          Đo dây chuyền có sẵn
+          <small>Chính xác &amp; Nhanh nhất</small>
+        </button>
+        <button type="button" class="mode-btn" data-mmode="string">
+          Đo bằng sợi chỉ
+          <small>Ướm trực tiếp lên cổ</small>
+        </button>
+      </div>
+
+      <div class="stage">
+        <!-- SVG 3A: Đo dây có sẵn (Tháo khóa trải thẳng) -->
+        <svg data-el="msvg-old" viewBox="0 0 380 86" style="width:100%;height:auto;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tháo khóa trải thẳng 100% -->
+          <circle cx="24" cy="28" r="5" fill="#fff" stroke="#7A0019" stroke-width="2"/>
+          <line x1="29" y1="28" x2="348" y2="28" stroke="#7A0019" stroke-width="2.6" stroke-dasharray="5 2"/>
+          <path d="M348 24 C355 24 358 28 355 32 C352 34 348 32 348 28" stroke="#7A0019" stroke-width="2" fill="none"/>
+          <!-- Mũi tên toàn chiều dài -->
+          <line x1="22" y1="12" x2="356" y2="12" stroke="#000" stroke-width="1.3"/>
+          <polygon points="20,12 27,9 27,15" fill="#000"/>
+          <polygon points="358,12 351,9 351,15" fill="#000"/>
+          <rect x="115" y="3" width="150" height="17" rx="8.5" fill="#000"/>
+          <text x="190" y="14.5" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">✓ THÁO KHÓA TRẢI THẲNG (cm)</text>
+          <!-- Đường gióng xuống thước -->
+          <line x1="20" y1="34" x2="20" y2="52" stroke="#7A0019" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <line x1="357" y1="34" x2="357" y2="52" stroke="#7A0019" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <!-- Thước minh họa -->
+          <rect x="14" y="48" width="352" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+          <g stroke="#000" stroke-width="1">
+            <line x1="20" y1="48" x2="20" y2="60"/><line x1="88" y1="48" x2="88" y2="60"/>
+            <line x1="156" y1="48" x2="156" y2="60"/><line x1="224" y1="48" x2="224" y2="60"/>
+            <line x1="292" y1="48" x2="292" y2="60"/><line x1="357" y1="48" x2="357" y2="60"/>
+          </g>
+          <g font-size="9" font-weight="700" fill="#000" text-anchor="middle">
+            <text x="20" y="71">0</text><text x="88" y="71">10</text><text x="156" y="71">20</text>
+            <text x="224" y="71">30</text><text x="292" y="71">40</text><text x="352" y="71">45cm</text>
+          </g>
+        </svg>
+
+        <!-- SVG 3B: Đo bằng sợi chỉ quanh cổ -->
+        <svg data-el="msvg-string" style="display:none;width:100%;height:auto;margin:0 auto;" viewBox="0 0 380 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bước 1: Quấn cổ -->
+          <g transform="translate(18, 2)">
+            <path d="M36 6 C37 18 36 27 32 33 C20 39 8 44 4 54 L2 80 L94 80 L92 54 C88 44 76 39 64 33 C60 27 59 18 60 6" fill="#fff" stroke="#000" stroke-width="1.3"/>
+            <path d="M34 32 Q48 64 62 32" stroke="#7A0019" stroke-width="2.4" fill="none"/>
+            <circle cx="48" cy="48" r="3.5" fill="#7A0019"/>
+            <text x="48" y="74" font-size="8.5" font-weight="700" fill="#7A0019" text-anchor="middle">1. Ướm điểm rơi</text>
+          </g>
+          <!-- Mũi tên chuyển -->
+          <path d="M128 42 L152 42" stroke="#000" stroke-width="1.5"/>
+          <polygon points="156,42 149,38 149,46" fill="#000"/>
+          <!-- Bước 2: Đo thước -->
+          <g transform="translate(170, 10)">
+            <rect x="0" y="10" width="194" height="12" rx="2" fill="#FAF2F4" stroke="#7A0019" stroke-width="1.3"/>
+            <rect x="0" y="28" width="194" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+            <g stroke="#000" stroke-width="1">
+              <line x1="10" y1="28" x2="10" y2="40"/><line x1="56" y1="28" x2="56" y2="40"/>
+              <line x1="102" y1="28" x2="102" y2="40"/><line x1="148" y1="28" x2="148" y2="40"/>
+              <line x1="184" y1="28" x2="184" y2="40"/>
+            </g>
+            <g font-size="8.5" font-weight="700" fill="#000" text-anchor="middle">
+              <text x="10" y="51">0</text><text x="56" y="51">15</text><text x="102" y="51">30</text>
+              <text x="148" y="51">45</text><text x="182" y="51">60cm</text>
+            </g>
+            <text x="97" y="70" font-size="8.5" font-weight="700" fill="#000" text-anchor="middle">2. Trải thẳng đo chiều dài (cm)</text>
+          </g>
+        </svg>
+
+        <p class="m-guide-txt" data-el="m-txt">
+          <strong>Lưu ý:</strong> Tháo chốt khóa trải thẳng dây từ đầu đến cuối để đo (không đo lúc gập đôi).
+        </p>
+
+        <div class="ctrl-hd">
+          <span class="ctrl-lbl">Chiều dài bạn đo được:</span>
+          <div class="stepper">
+            <button type="button" class="st-btn" data-act="m-dec">−</button>
+            <span class="st-val" data-el="m-val">44 cm</span>
+            <button type="button" class="st-btn" data-act="m-inc">+</button>
+          </div>
+        </div>
+        <input type="range" data-el="m-range" min="38" max="62" step="1" value="44">
+        <div class="r-marks">
+          <span>38 cm</span><span>42 (Nữ TB)</span><span>50–55 (Nam TB)</span><span>62 cm</span>
+        </div>
+      </div>
+
+      <!-- Kết quả Tab 3 -->
+      <div class="res-box">
+        <div class="res-top">
+          <div>
+            <div class="res-tag">Size dây tiêu chuẩn gần nhất</div>
+            <div class="res-size" data-el="m-size">Size 45 cm</div>
+          </div>
+          <div class="res-metrics">
+            <div class="metric"><span>Số đo gốc</span><strong data-el="m-raw">44 cm</strong></div>
+          </div>
+        </div>
+        <div class="res-note" data-el="m-note"></div>
+      </div>
+    </div>
+
+    <!-- FOOTER 2 NÚT MỞ GỌN -->
+    <div class="ft-bar">
+      <button type="button" class="ft-btn" data-drawer="tips">✦ Chọn kiểu dây bền</button>
+      <button type="button" class="ft-btn" data-drawer="table">▦ Bảng Size (40–60cm)</button>
+    </div>
+
+    <div class="ft-drawer" data-dbox="tips">
+      <div class="tips-list">
+        <div><strong>• Đeo hằng ngày (24/7):</strong> Ưu tiên <strong>dây chữ công, dây xoắn, dây xích</strong> vì chịu kéo tốt, ít rối và không bị gãy khi nằm ngủ.</div>
+        <div><strong>• Dây mì / Dây bản dẹt:</strong> Bắt sáng rất sang nhưng <strong>cần tháo ra khi đi ngủ</strong> để tránh đè gập gãy nếp vĩnh viễn.</div>
+        <div><strong>• Phân vân giữa 2 size?</strong> Hãy chọn cỡ dài hơn 1 bậc hoặc hỏi nhân viên gắn thêm <strong>khoen nối tăng đơ (+2–3 cm)</strong> để đeo linh hoạt theo nhiều kiểu áo.</div>
+      </div>
+    </div>
+
+    <div class="ft-drawer" data-dbox="table">
+      <div class="tbl-cap">Mốc độ dài tiêu chuẩn theo vóc dáng người Việt Nam</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Độ dài</th><th>Trên dáng Nữ</th><th>Trên dáng Nam</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>40 cm</strong></td><td>Sát chân cổ (Choker nhẹ)</td><td>Quá chật (không khuyên dùng)</td></tr>
+            <tr><td><strong>42 cm</strong></td><td><strong>Ngang xương quai xanh ★</strong></td><td>Quá sát cổ</td></tr>
+            <tr><td><strong>45 cm</strong></td><td><strong>Dưới quai xanh 2–3cm ★</strong></td><td>Ôm sát chân cổ</td></tr>
+            <tr><td><strong>50 cm</strong></td><td>Ngang phần ngực trên</td><td><strong>Ngang xương quai xanh ★</strong></td></tr>
+            <tr><td><strong>55 cm</strong></td><td>Giữa ngực trên (dáng dài)</td><td><strong>Dưới quai xanh 3–4cm ★</strong></td></tr>
+            <tr><td><strong>60 cm</strong></td><td>Phối áo dài / áo cổ lọ</td><td>Ngang ngực trên (dây bản to)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const root = document.getElementById('anc-necklace-guide');
+  if (!root) return;
+
+  const STD_LENS = [40, 42, 45, 50, 55, 60];
+
+  // Chu vi cổ trung bình người Việt theo Size đồ (cm)
+  const NECK_BASE = {
+    female: { XS: 29.5, S: 30.5, M: 31.8, L: 33.2, XL: 34.8 },
+    male:   { XS: 34.5, S: 36.0, M: 37.5, L: 39.2, XL: 41.0 }
+  };
+
+  // Chuyển Tab chính
+  const tabs = root.querySelectorAll('.ng-tab');
+  const panels = root.querySelectorAll('.ng-panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.toggle('active', x === t));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.panel === t.dataset.tab));
+  }));
+
+  // Footer Drawers
+  const ftBtns = root.querySelectorAll('.ft-btn');
+  const ftDrawers = root.querySelectorAll('.ft-drawer');
+  ftBtns.forEach(btn => btn.addEventListener('click', () => {
+    const key = btn.dataset.drawer;
+    const isOn = btn.classList.contains('active');
+    ftBtns.forEach(b => b.classList.remove('active'));
+    ftDrawers.forEach(d => d.classList.remove('open'));
+    if (!isOn) {
+      btn.classList.add('active');
+      root.querySelector(`[data-dbox="${key}"]`).classList.add('open');
+    }
+  }));
+
+  // ==================== TAB 1: CHỌN THEO VÓC DÁNG ====================
+  let st = { gender: 'female', wear: 'plain', cloth: 'M', neckOff: 0, len: 42 };
+
+  function getRecommendedLen() {
+    const neck = NECK_BASE[st.gender][st.cloth] + st.neckOff;
+    const targetSlack = (st.gender === 'female' ? 10.5 : 14.5)
+      + (st.wear === 'pendant' ? 3.0 : 0)
+      + (st.neckOff > 0 ? 1.5 : 0);
+    const ideal = neck + targetSlack;
+    return STD_LENS.reduce((a, b) => Math.abs(b - ideal) < Math.abs(a - ideal) ? b : a);
+  }
+
+  function updateFit(autoJump) {
+    const rec = getRecommendedLen();
+    if (autoJump) st.len = rec;
+
+    const neck = NECK_BASE[st.gender][st.cloth] + st.neckOff;
+    const slack = st.len - neck;
+    const isPendant = st.wear === 'pendant';
+
+    // Cập nhật nút độ dài & dấu sao khuyên dùng
+    root.querySelectorAll('.len-btn').forEach(b => {
+      const l = parseInt(b.dataset.len, 10);
+      b.classList.toggle('rec', l === rec);
+      b.classList.toggle('active', l === st.len);
+    });
+
+    // Đổi silhouette Nam / Nữ
+    root.querySelector('[data-sil="female"]').style.display = st.gender === 'female' ? '' : 'none';
+    root.querySelector('[data-sil="male"]').style.display   = st.gender === 'male' ? '' : 'none';
+    root.querySelector('[data-el="vis-cap"]').textContent = `${st.len} cm • ${st.gender === 'female' ? 'Nữ' : 'Nam'}`;
+
+    // Tính toạ độ rơi dây trên SVG (đường xương quai xanh tại y=63)
+    // slack 4cm -> y=49 (rất sát), slack 10.5cm -> y=65 (ngang quai xanh), slack 28cm -> y=126 (ngực)
+    const clampedSlack = Math.max(3, Math.min(29, slack));
+    const dropY = 46 + (clampedSlack - 3) * 3.0 + (isPendant ? 3.5 : 0);
+    const sx1 = st.gender === 'female' ? 49 : 44;
+    const sx2 = st.gender === 'female' ? 81 : 86;
+    const sy  = 43;
+
+    const chainPath = root.querySelector('[data-el="chain-path"]');
+    const gem = root.querySelector('[data-el="pendant-gem"]');
+
+    if (isPendant) {
+      const midY = sy + (dropY - sy) * 0.62;
+      chainPath.setAttribute('d', `M${sx1} ${sy} Q${sx1 + 6} ${midY.toFixed(1)} 65 ${dropY.toFixed(1)} Q${sx2 - 6} ${midY.toFixed(1)} ${sx2} ${sy}`);
+      gem.style.display = '';
+      gem.setAttribute('transform', `translate(65, ${dropY.toFixed(1)})`);
+    } else {
+      const ctrlY = sy + (dropY - sy) * 1.92;
+      chainPath.setAttribute('d', `M${sx1} ${sy} Q65 ${ctrlY.toFixed(1)} ${sx2} ${sy}`);
+      gem.style.display = 'none';
+    }
+
+    // Phân loại vị trí rơi thực tế & cảnh báo
+    let posTitle = '', badgeTxt = '✓ Chuẩn dáng', isWarn = false, noteHtml = '';
+    if (slack < 5.2) {
+      posTitle = 'Quá chật / Bó sát cổ';
+      badgeTxt = '⚠ Quá chật';
+      isWarn = true;
+      noteHtml = `Với cổ khoảng <strong>~${Math.round(neck)} cm</strong>, dây ${st.len} cm sẽ rất khó đeo. Bạn nên chọn tối thiểu từ <strong>${rec} cm</strong> trở lên.`;
+    } else if (slack < 8.8) {
+      posTitle = 'Sát chân cổ (Choker)';
+      badgeTxt = st.len === rec ? '✓ Gọn cổ' : 'Ôm sát cổ';
+      isWarn = st.neckOff > 0;
+      noteHtml = st.neckOff > 0
+        ? `Dáng cổ đầy/ngắn đeo dây sát dễ bị bí cổ. Nên tăng lên <strong>${rec} cm</strong> để tạo độ thoáng thanh mảnh hơn.`
+        : `Ôm gọn ngay chân cổ (trên xương quai xanh). Hợp đeo trơn dây mảnh hoặc phối tầng (layer) với dây dài hơn.`;
+    } else if (slack < 12.2) {
+      posTitle = 'Ngang xương quai xanh';
+      badgeTxt = '✓ Tôn dáng';
+      noteHtml = isPendant
+        ? `Mặt dây sẽ nằm ngay hõm cổ — rất tôn nét thanh mảnh. Nếu muốn mặt thả rủ sâu hơn, cân nhắc lên <strong>${Math.min(60, st.len + 3 <= 45 ? 45 : 50)} cm</strong>.`
+        : `Vị trí vàng tôn xương quai xanh cho <strong>${st.gender === 'female' ? 'nữ' : 'nam'}</strong>. Dễ phối nhất với sơ mi mở cúc, áo cổ V và cổ tròn.`;
+    } else if (slack < 16.5) {
+      posTitle = 'Dưới xương quai xanh 2–3 cm';
+      badgeTxt = '✓ Phổ biến nhất';
+      noteHtml = isPendant
+        ? `Độ dài lý tưởng nhất khi đeo <strong>kèm mặt dây</strong>: mặt nằm êm trên da ngực, không bị cọ vào xương cổ và tạo góc chữ V thon mặt.`
+        : `Độ dài thoải mái, không bị bó cổ, phù hợp đeo hằng ngày cả khi mặc áo cổ tròn hoặc sơ mi.`;
+    } else if (slack < 22.0) {
+      posTitle = 'Ngang phần ngực trên';
+      badgeTxt = '✓ Thanh lịch';
+      noteHtml = st.gender === 'male'
+        ? `Độ dài rất đẹp cho nam giới, dễ giấu gọn trong áo thun hoặc thả nổi mặt dây cá tính bên ngoài.`
+        : `Tạo dáng dài thanh lịch, giúp kéo dài phần cổ. Rất hợp mặc áo cổ cao, áo thun trơn hoặc đeo mặt bản vừa/lớn.`;
+    } else {
+      posTitle = 'Dáng dài (Giữa ngực)';
+      badgeTxt = 'Dáng dài';
+      noteHtml = `Phù hợp phối <strong>áo dài, áo cổ lọ</strong>, dây bản dày hoặc đeo mặt phong thủy lớn (có thể tròng qua đầu không cần tháo khóa).`;
+    }
+
+    const badge = root.querySelector('[data-el="vis-badge"]');
+    badge.textContent = badgeTxt;
+    badge.classList.toggle('warn', isWarn);
+
+    const resBox = root.querySelector('[data-el="f-resbox"]');
+    resBox.classList.toggle('is-warn', isWarn);
+    root.querySelector('[data-el="f-tag"]').textContent = `Điểm rơi thực tế (${st.len} cm • Cổ ~${Math.round(neck)} cm)`;
+    root.querySelector('[data-el="f-pos"]').textContent = posTitle;
+    root.querySelector('[data-el="f-rec"]').textContent = `${rec} cm ★`;
+    root.querySelector('[data-el="f-note"]').innerHTML = noteHtml;
+  }
+
+  root.querySelectorAll('[data-gender]').forEach(b => b.addEventListener('click', () => {
+    st.gender = b.dataset.gender;
+    root.querySelectorAll('[data-gender]').forEach(x => x.classList.toggle('active', x === b));
+    updateFit(true);
+  }));
+  root.querySelectorAll('[data-wear]').forEach(b => b.addEventListener('click', () => {
+    st.wear = b.dataset.wear;
+    root.querySelectorAll('[data-wear]').forEach(x => x.classList.toggle('active', x === b));
+    updateFit(true);
+  }));
+  root.querySelectorAll('.btn-cloth').forEach(b => b.addEventListener('click', () => {
+    st.cloth = b.dataset.cl;
+    root.querySelectorAll('.btn-cloth').forEach(x => x.classList.toggle('active', x === b));
+    updateFit(true);
+  }));
+  root.querySelectorAll('[data-neck]').forEach(b => b.addEventListener('click', () => {
+    st.neckOff = parseFloat(b.dataset.neck);
+    root.querySelectorAll('[data-neck]').forEach(x => x.classList.toggle('active', x === b));
+    updateFit(true);
+  }));
+  root.querySelectorAll('.len-btn').forEach(b => b.addEventListener('click', () => {
+    st.len = parseInt(b.dataset.len, 10);
+    updateFit(false);
+  }));
+  updateFit(true);
+
+  // ==================== TAB 2: PHỐI THEO CỔ ÁO ====================
+  const COLLAR_DATA = {
+    crew: {
+      tag: 'Độ dài đẹp cho Cổ tròn / Áo thun',
+      len: '40–42 cm hoặc 50 cm',
+      style: 'Mảnh / Có mặt',
+      ok: 'Chọn dây ngắn (40–42 cm) nằm gọn hẳn trên da cổ, hoặc dây dài (50 cm) thả hẳn qua viền áo.',
+      no: 'Tránh độ dài lỡ cỡ (44–45 cm) dễ bị vướng, cấn hoặc chui nửa kín nửa hở dưới viền cổ áo.',
+      tip: 'Với áo thun trơn một màu, đeo dây dài <strong>50 cm kèm mặt dây</strong> sẽ giúp tạo điểm nhấn chữ V gọn người hơn.'
+    },
+    vneck: {
+      tag: 'Độ dài đẹp cho Cổ V / Sơ mi mở cúc',
+      len: '42 – 45 cm',
+      style: 'Dáng chữ V',
+      ok: 'Dây 42–45 cm kèm mặt nhỏ/giọt nước tạo dáng chữ V đồng điệu, nằm lọt trong khoảng hở của cổ áo.',
+      no: 'Tránh dây quá dài (55–60 cm) cắt ngang chữ V của áo hoặc dây bản quá dày gây nặng vùng cổ.',
+      tip: '<strong>Nguyên tắc vàng:</strong> Điểm rơi của mặt dây nên nằm cách đáy chữ V cổ áo tối thiểu 2–3 cm.'
+    },
+    off: {
+      tag: 'Độ dài đẹp cho Trễ vai / Cổ vuông',
+      len: '40 – 42 cm',
+      style: 'Đeo trơn / Đá nhỏ',
+      ok: 'Dây ngắn ôm nhẹ xương quai xanh (40–42 cm) giúp khoe trọn phần cổ thanh mảnh và bờ vai thoáng.',
+      no: 'Tránh dây quá dài rủ xuống sát mép áo ngang ngực làm mất sự thanh thoát của kiểu áo trễ vai.',
+      tip: 'Bạn có thể phối <strong>2 sợi (40 cm + 45 cm)</strong> kiểu layer để tăng vẻ sang trọng khi đi tiệc.'
+    },
+    high: {
+      tag: 'Độ dài đẹp cho Áo dài / Cổ lọ',
+      len: '50 – 60 cm',
+      style: 'Dáng dài / Mặt lớn',
+      ok: 'Dây dài 50–60 cm (hoặc chuỗi ngọc trai) thả nổi bật trên nền vải trơn, giúp dáng người trông cao hơn.',
+      no: 'Tránh dây ngắn (40–42 cm) vì sẽ bị cổ áo đứng che khuất hoặc dễ móc xước vào vải áo dài lụa.',
+      tip: 'Nếu mặc <strong>áo dài cổ thuyền/cổ tròn rộng</strong>, bạn vẫn có thể đeo dây 42–45 cm rất duyên dáng.'
+    }
+  };
+
+  function updateCollar(key) {
+    const d = COLLAR_DATA[key];
+    root.querySelectorAll('[data-csvg]').forEach(g => {
+      g.style.display = g.getAttribute('data-csvg') === key ? '' : 'none';
+    });
+    root.querySelector('[data-el="c-ok"]').textContent = d.ok;
+    root.querySelector('[data-el="c-no"]').textContent = d.no;
+    root.querySelector('[data-el="c-tag"]').textContent = d.tag;
+    root.querySelector('[data-el="c-len"]').textContent = d.len;
+    root.querySelector('[data-el="c-style"]').textContent = d.style;
+    root.querySelector('[data-el="c-tip"]').innerHTML = d.tip;
+  }
+
+  root.querySelectorAll('.col-btn').forEach(b => b.addEventListener('click', () => {
+    root.querySelectorAll('.col-btn').forEach(x => x.classList.toggle('active', x === b));
+    updateCollar(b.dataset.col);
+  }));
+  updateCollar('crew');
+
+  // ==================== TAB 3: TỰ ĐO DÂY CŨ / SỢI CHỈ ====================
+  const mRange = root.querySelector('[data-el="m-range"]');
+  function updateMeasure() {
+    const raw = parseInt(mRange.value, 10);
+    const std = STD_LENS.reduce((a, b) => Math.abs(b - raw) < Math.abs(a - raw) ? b : a);
+    const diff = std - raw;
+
+    root.querySelector('[data-el="m-val"]').textContent = raw + ' cm';
+    root.querySelector('[data-el="m-raw"]').textContent = raw + ' cm';
+    root.querySelector('[data-el="m-size"]').textContent = `Size ${std} cm`;
+
+    let note = '';
+    if (diff === 0) {
+      note = `Khớp đúng mốc tiêu chuẩn <strong>${std} cm</strong> có sẵn tại cửa hàng.`;
+    } else if (diff > 0) {
+      note = `Số đo của bạn nằm gần mốc <strong>${std} cm</strong> (dài hơn ${diff} cm). Bạn có thể cài lùi vào khoen nối tăng đơ nếu muốn đeo gọn hơn.`;
+    } else {
+      const nextUp = STD_LENS.find(x => x > raw) || 60;
+      note = `Gần nhất là mốc <strong>${std} cm</strong>. Nếu thích đeo rộng rãi hơn một chút (hoặc có thêm mặt dây), hãy chọn lên <strong>${nextUp} cm</strong>.`;
+    }
+    root.querySelector('[data-el="m-note"]').innerHTML = note;
+  }
+
+  root.querySelectorAll('[data-mmode]').forEach(b => b.addEventListener('click', () => {
+    const isOld = b.dataset.mmode === 'old';
+    root.querySelectorAll('[data-mmode]').forEach(x => x.classList.toggle('active', x === b));
+    root.querySelector('[data-el="msvg-old"]').style.display = isOld ? 'block' : 'none';
+    root.querySelector('[data-el="msvg-string"]').style.display = isOld ? 'none' : 'block';
+    root.querySelector('[data-el="m-txt"]').innerHTML = isOld
+      ? '<strong>Lưu ý:</strong> Tháo chốt khóa trải thẳng dây từ đầu đến cuối để đo (không đo lúc gập đôi).'
+      : '<strong>Lưu ý:</strong> Quấn sợi chỉ quanh cổ thả đúng vị trí mong muốn (trừ hao +2 cm nếu đeo kèm mặt), sau đó đo chiều dài chỉ.';
+  }));
+
+  mRange.addEventListener('input', updateMeasure);
+  root.querySelector('[data-act="m-dec"]').addEventListener('click', () => {
+    mRange.value = Math.max(38, parseInt(mRange.value, 10) - 1);
+    updateMeasure();
+  });
+  root.querySelector('[data-act="m-inc"]').addEventListener('click', () => {
+    mRange.value = Math.min(62, parseInt(mRange.value, 10) + 1);
+    updateMeasure();
+  });
+  updateMeasure();
+})();
+</script>
+<!-- END: ANCARAT MODULE 3 - DÂY CHUYỀN -->
+
+</body>
+</html>
